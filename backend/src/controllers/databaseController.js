@@ -83,7 +83,8 @@ function ensureProductPageSchema() {
             await pool.query(`
                 ALTER TABLE products
                     ADD COLUMN IF NOT EXISTS special_page TEXT NULL,
-                    ADD COLUMN IF NOT EXISTS slug TEXT NULL;
+                    ADD COLUMN IF NOT EXISTS slug TEXT NULL,
+                    ADD COLUMN IF NOT EXISTS included_items JSONB NOT NULL DEFAULT '[]'::jsonb;
             `);
 
             try {
@@ -282,6 +283,31 @@ function normalizeMediaListForDb(value) {
     });
 }
 
+/** "What's included" items: image + bilingual title/description. */
+function normalizeIncludedItemsForDb(value) {
+    let raw = value;
+    if (typeof raw === 'string') {
+        try {
+            raw = JSON.parse(raw);
+        } catch {
+            raw = [];
+        }
+    }
+    if (!Array.isArray(raw)) return [];
+    return raw
+        .map((item) => {
+            if (!item || typeof item !== 'object') return null;
+            const image = item.image != null ? String(item.image).trim() : '';
+            const title_he = String(item.title_he ?? item.titleHe ?? '').trim();
+            const title_en = String(item.title_en ?? item.titleEn ?? '').trim();
+            const description_he = String(item.description_he ?? item.descriptionHe ?? '').trim();
+            const description_en = String(item.description_en ?? item.descriptionEn ?? '').trim();
+            if (!image && !title_he && !title_en && !description_he && !description_en) return null;
+            return { image, title_he, title_en, description_he, description_en };
+        })
+        .filter(Boolean);
+}
+
 /** Ensure each color has extraImages as an array before saving to DB. */
 function normalizeColorsForDb(colors) {
     if (!Array.isArray(colors)) return [];
@@ -357,8 +383,8 @@ class DatabaseController {
                     buildingtime, pieces, height, length, width,
                     recommendedage, children_playing, desktop_hero_images, colors,
                     discount_enabled, discount_type, discount_value,
-                    special_page, slug
-                ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $20, $21, $22)
+                    special_page, slug, included_items
+                ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $20, $21, $22, $23)
                 RETURNING *`,
                 [
                     productData.name_he || null,
@@ -382,7 +408,8 @@ class DatabaseController {
                     productData.discount_type || null,
                     productData.discount_value ?? null,
                     productData.special_page ?? productData.specialPage ?? null,
-                    productData.slug ?? null
+                    productData.slug ?? null,
+                    JSON.stringify(normalizeIncludedItemsForDb(productData.included_items ?? productData.includedItems))
                 ]
             );
             return result.rows[0];
@@ -426,13 +453,15 @@ class DatabaseController {
                 'discount_value',
                 'special_page',
                 'slug',
+                'included_items',
                 // camelCase variants used by API/frontend
                 'buildingTime',
                 'recommendedAge',
                 'childrenPlaying',
                 'desktopHeroImages',
                 'extraImages',
-                'specialPage'
+                'specialPage',
+                'includedItems'
             ]);
 
             // Map camelCase from frontend to DB column names (lowercase)
@@ -443,6 +472,7 @@ class DatabaseController {
                 if (key === 'desktopHeroImages') return 'desktop_hero_images';
                 if (key === 'extraImages') return 'extraimages';
                 if (key === 'specialPage') return 'special_page';
+                if (key === 'includedItems') return 'included_items';
                 return key;
             };
             Object.keys(updateData).forEach(key => {
@@ -456,6 +486,8 @@ class DatabaseController {
                     // Handle JSON/array fields
                     if (key === 'colors' && Array.isArray(updateData[key])) {
                         values.push(JSON.stringify(normalizeColorsForDb(updateData[key])));
+                    } else if (mappedKey === 'included_items') {
+                        values.push(JSON.stringify(normalizeIncludedItemsForDb(updateData[key])));
                     } else if (mappedKey === 'children_playing' || mappedKey === 'desktop_hero_images' || mappedKey === 'extraimages') {
                         const cleaned = normalizeMediaListForDb(updateData[key]);
                         values.push(cleaned.length ? JSON.stringify(cleaned) : null);

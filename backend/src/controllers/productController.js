@@ -26,6 +26,8 @@ function withPricing(product) {
         discountAmount: pricing.discountAmount,
         hasDiscount: pricing.hasDiscount,
         slug: product.slug != null && String(product.slug).trim() ? String(product.slug).trim() : null,
+        includedItems: mapIncludedItems(product),
+        included_items: mapIncludedItems(product),
         specialPage:
             product.special_page != null && String(product.special_page).trim()
                 ? String(product.special_page).trim()
@@ -39,6 +41,25 @@ function withPricing(product) {
                   ? String(product.specialPage).trim()
                   : null
     };
+}
+
+function mapIncludedItems(product) {
+    let raw = product?.included_items ?? product?.includedItems ?? [];
+    if (typeof raw === 'string') {
+        try {
+            raw = JSON.parse(raw);
+        } catch {
+            raw = [];
+        }
+    }
+    if (!Array.isArray(raw)) return [];
+    return raw.map((item) => ({
+        image: item?.image ? getStorageUrl(String(item.image)) : '',
+        title_he: item?.title_he || item?.titleHe || '',
+        title_en: item?.title_en || item?.titleEn || '',
+        description_he: item?.description_he || item?.descriptionHe || '',
+        description_en: item?.description_en || item?.descriptionEn || ''
+    }));
 }
 
 /**

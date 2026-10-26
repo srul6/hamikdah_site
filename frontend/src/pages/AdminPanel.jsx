@@ -78,7 +78,8 @@ export default function AdminPanel() {
     discount_type: 'percentage',
     discount_value: '',
     specialPage: '',
-    slug: ''
+    slug: '',
+    includedItems: []
   });
   /** When true, changing name_he no longer auto-fills the slug on create. */
   const [slugTouched, setSlugTouched] = useState(false);
@@ -327,7 +328,10 @@ export default function AdminPanel() {
       discount_type: formData.discount_type || null,
       discount_value: formData.discount_value === '' ? null : parseFloat(formData.discount_value),
       specialPage: formData.specialPage || null,
-      slug: formData.slug != null ? String(formData.slug).trim() : ''
+      slug: formData.slug != null ? String(formData.slug).trim() : '',
+      ...(formData.specialPage === 'third_temple'
+        ? { includedItems: Array.isArray(formData.includedItems) ? formData.includedItems : [] }
+        : {})
     };
 
     try {
@@ -388,7 +392,12 @@ export default function AdminPanel() {
       discount_type: product.discount_type || 'percentage',
       discount_value: product.discount_value ? String(product.discount_value) : '',
       specialPage: product.specialPage || product.special_page || '',
-      slug: product.slug || ''
+      slug: product.slug || '',
+      includedItems: Array.isArray(product.includedItems)
+        ? product.includedItems
+        : Array.isArray(product.included_items)
+          ? product.included_items
+          : []
     });
     setIsDialogOpen(true);
   };
@@ -445,7 +454,8 @@ export default function AdminPanel() {
       discount_type: 'percentage',
       discount_value: '',
       specialPage: '',
-      slug: ''
+      slug: '',
+      includedItems: []
     });
   };
 
@@ -1746,6 +1756,144 @@ export default function AdminPanel() {
                     />
                   </Grid>
                 </Grid>
+              </Box>
+            )}
+
+            {formData.specialPage === 'third_temple' && (
+              <Box sx={{
+                mb: 4,
+                p: 3,
+                backgroundColor: 'white',
+                borderRadius: '12px',
+                border: '1px solid #e0e0e0',
+                boxShadow: '0 2px 8px rgba(0, 0, 0, 0.04)'
+              }} dir="rtl">
+                <Typography variant="h5" sx={{ fontWeight: 600, mb: 1, color: '#2c3e50' }}>
+                  מה הערכה כוללת?
+                </Typography>
+                <Typography variant="body2" sx={{ mb: 3, color: '#666' }}>
+                  תמונות וטקסטים שמופיעים בדף בית המקדש השלישי. אפשר להוסיף, לערוך ולמחוק פריטים בלי לשנות קוד.
+                </Typography>
+                {(formData.includedItems || []).map((item, index) => (
+                  <Box key={index} sx={{ mb: 3, p: 2, border: '1px solid #eee', borderRadius: 2 }}>
+                    <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 1 }}>
+                      <Typography variant="subtitle2">פריט {index + 1}</Typography>
+                      <IconButton
+                        size="small"
+                        aria-label="מחיקה"
+                        onClick={() => {
+                          setFormData((prev) => ({
+                            ...prev,
+                            includedItems: prev.includedItems.filter((_, i) => i !== index)
+                          }));
+                        }}
+                      >
+                        <DeleteIcon fontSize="small" />
+                      </IconButton>
+                    </Box>
+                    <ImageUploader
+                      label="תמונה"
+                      folder="included"
+                      value={item.image || ''}
+                      onChange={(url) => {
+                        const next = Array.isArray(url) ? url[0] || '' : url || '';
+                        setFormData((prev) => ({
+                          ...prev,
+                          includedItems: prev.includedItems.map((row, i) => (
+                            i === index ? { ...row, image: next } : row
+                          ))
+                        }));
+                      }}
+                    />
+                    <Grid container spacing={2} sx={{ mt: 0.5 }}>
+                      <Grid item xs={12} sm={6}>
+                        <TextField
+                          fullWidth
+                          label="כותרת (עברית)"
+                          value={item.title_he || ''}
+                          onChange={(e) => {
+                            const value = e.target.value;
+                            setFormData((prev) => ({
+                              ...prev,
+                              includedItems: prev.includedItems.map((row, i) => (
+                                i === index ? { ...row, title_he: value } : row
+                              ))
+                            }));
+                          }}
+                          dir="rtl"
+                        />
+                      </Grid>
+                      <Grid item xs={12} sm={6}>
+                        <TextField
+                          fullWidth
+                          label="Title (English)"
+                          value={item.title_en || ''}
+                          onChange={(e) => {
+                            const value = e.target.value;
+                            setFormData((prev) => ({
+                              ...prev,
+                              includedItems: prev.includedItems.map((row, i) => (
+                                i === index ? { ...row, title_en: value } : row
+                              ))
+                            }));
+                          }}
+                        />
+                      </Grid>
+                      <Grid item xs={12} sm={6}>
+                        <TextField
+                          fullWidth
+                          multiline
+                          rows={3}
+                          label="תיאור (עברית)"
+                          value={item.description_he || ''}
+                          onChange={(e) => {
+                            const value = e.target.value;
+                            setFormData((prev) => ({
+                              ...prev,
+                              includedItems: prev.includedItems.map((row, i) => (
+                                i === index ? { ...row, description_he: value } : row
+                              ))
+                            }));
+                          }}
+                          dir="rtl"
+                        />
+                      </Grid>
+                      <Grid item xs={12} sm={6}>
+                        <TextField
+                          fullWidth
+                          multiline
+                          rows={3}
+                          label="Description (English)"
+                          value={item.description_en || ''}
+                          onChange={(e) => {
+                            const value = e.target.value;
+                            setFormData((prev) => ({
+                              ...prev,
+                              includedItems: prev.includedItems.map((row, i) => (
+                                i === index ? { ...row, description_en: value } : row
+                              ))
+                            }));
+                          }}
+                        />
+                      </Grid>
+                    </Grid>
+                  </Box>
+                ))}
+                <Button
+                  variant="outlined"
+                  startIcon={<AddIcon />}
+                  onClick={() => {
+                    setFormData((prev) => ({
+                      ...prev,
+                      includedItems: [
+                        ...(prev.includedItems || []),
+                        { image: '', title_he: '', title_en: '', description_he: '', description_en: '' }
+                      ]
+                    }));
+                  }}
+                >
+                  הוספת פריט
+                </Button>
               </Box>
             )}
 

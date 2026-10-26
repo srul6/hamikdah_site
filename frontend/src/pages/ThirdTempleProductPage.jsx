@@ -2,7 +2,7 @@ import React, { useState, useEffect, useLayoutEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
     Container, Typography, Box, Button, Grid, Card,
-    CircularProgress
+    CircularProgress, Divider
 } from '@mui/material';
 import ExtensionIcon from '@mui/icons-material/Extension';
 import StraightenIcon from '@mui/icons-material/Straighten';
@@ -14,6 +14,7 @@ import { translations } from '../translations/translations';
 import ChildrenPlayingSection from '../components/ChildrenPlayingSection';
 import PriceDisplay from '../components/PriceDisplay';
 import { computeProductPricing } from '../utils/productPricing';
+import { getImageUrl } from '../utils/imageUtils';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -102,6 +103,133 @@ function heroPiecePath(offset, closingX) {
 const HERO_LEFT_PIECE_PATH = heroPiecePath(-HERO_STRIPE.halfWidth, -20);
 const HERO_RIGHT_PIECE_PATH = heroPiecePath(HERO_STRIPE.halfWidth, HERO_FRAME.width + 20);
 const HERO_PANEL_BORDER_RADIUS = `${(HERO_CORNER_RADIUS / HERO_FRAME.width) * 100}% / ${(HERO_CORNER_RADIUS / HERO_FRAME.height) * 100}%`;
+
+const IncludedInSetSection = React.forwardRef(({ items, isHebrew }, ref) => {
+    const list = (Array.isArray(items) ? items : []).filter(
+        (item) => item && (item.image || item.title_he || item.title_en || item.description_he || item.description_en)
+    );
+    if (list.length === 0) return null;
+
+    const titleOf = (item) => (isHebrew ? item.title_he || item.title_en : item.title_en || item.title_he) || '';
+    const descriptionOf = (item) => (
+        isHebrew ? item.description_he || item.description_en : item.description_en || item.description_he
+    ) || '';
+
+    return (
+        <Box ref={ref} sx={{ backgroundColor: '#163028', pt: 8, pb: 6 }}>
+            <Container maxWidth="lg" sx={{ maxWidth: { xs: '100%', md: '800px' }, px: { xs: 2, md: 3 } }}>
+                <Box sx={{ display: { xs: 'none', md: 'block' } }}>
+                    <Box sx={{ display: 'flex', alignItems: 'center', gap: 12, mb: 4 }}>
+                        <Box sx={{ flex: '0 0 40%' }} />
+                        <Box sx={{ width: '1px' }} />
+                        <Box sx={{ flex: '0 0 60%' }}>
+                            <Typography
+                                variant="h2"
+                                sx={{
+                                    color: '#f5efe3',
+                                    fontWeight: 400,
+                                    fontSize: { md: '2.4rem', lg: '2.6rem' },
+                                    lineHeight: 1.6,
+                                    textAlign: isHebrew ? 'right' : 'left',
+                                    direction: isHebrew ? 'rtl' : 'ltr'
+                                }}
+                            >
+                                {isHebrew ? 'מה הערכה כוללת?' : 'What does the package include?'}
+                            </Typography>
+                        </Box>
+                    </Box>
+
+                    {list.map((item, index) => (
+                        <Box
+                            key={`pair-${index}`}
+                            className={`gallery-pair-${index}`}
+                            sx={{
+                                display: 'flex',
+                                alignItems: 'center',
+                                gap: 12,
+                                mb: 4,
+                                '&:hover .gallery-divider': { borderColor: ACCENT_COLOR }
+                            }}
+                        >
+                            <Box className="gallery-text" sx={{ flex: '0 0 40%', display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center' }}>
+                                <Typography variant="h6" sx={{ color: 'white', fontSize: '1.6rem', lineHeight: 1.3, fontWeight: 600, mb: 1, direction: isHebrew ? 'rtl' : 'ltr' }}>
+                                    {titleOf(item)}
+                                </Typography>
+                                <Typography variant="body1" sx={{ color: 'rgba(255, 255, 255, 0.9)', fontSize: '1.15rem', lineHeight: 1.5, direction: isHebrew ? 'rtl' : 'ltr' }}>
+                                    {descriptionOf(item)}
+                                </Typography>
+                            </Box>
+                            <Divider className="gallery-divider" orientation="vertical" flexItem sx={{ borderColor: 'rgba(255, 255, 255, 0.2)', my: '32px', transition: 'border-color 0.3s ease' }} />
+                            <Box className="gallery-image" sx={{ flex: '0 0 60%', display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
+                                {item.image ? (
+                                    <Box
+                                        component="img"
+                                        src={getImageUrl(item.image)}
+                                        alt={titleOf(item) || `${isHebrew ? 'תמונה' : 'Image'} ${index + 1}`}
+                                        sx={{
+                                            maxWidth: '100%',
+                                            height: 'auto',
+                                            objectFit: 'contain',
+                                            display: 'block',
+                                            borderRadius: '8px',
+                                            transition: 'transform 0.3s ease, box-shadow 0.3s ease',
+                                            '&:hover': {
+                                                transform: 'scale(1.05)',
+                                                boxShadow: '0 6px 18px rgba(47, 179, 193, 0.16)'
+                                            }
+                                        }}
+                                    />
+                                ) : null}
+                            </Box>
+                        </Box>
+                    ))}
+                </Box>
+
+                <Box sx={{ display: { xs: 'block', md: 'none' } }}>
+                    <Typography
+                        variant="h2"
+                        sx={{
+                            color: '#f5efe3',
+                            fontWeight: 400,
+                            fontSize: { xs: '2rem', sm: '2.2rem' },
+                            lineHeight: 1.6,
+                            textAlign: isHebrew ? 'right' : 'left',
+                            direction: isHebrew ? 'rtl' : 'ltr',
+                            mb: 2,
+                            width: '100%'
+                        }}
+                    >
+                        {isHebrew ? 'מה הערכה כוללת?' : 'What does the package include?'}
+                    </Typography>
+                    <Grid container spacing={4}>
+                        {list.map((item, index) => (
+                            <Grid item xs={12} sm={6} key={index}>
+                                <Box className="gallery-item" sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center' }}>
+                                    <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: isHebrew ? 'flex-end' : 'flex-start', width: '100%' }}>
+                                        {item.image ? (
+                                            <img
+                                                src={getImageUrl(item.image)}
+                                                alt={titleOf(item) || `${isHebrew ? 'תמונה' : 'Image'} ${index + 1}`}
+                                                style={{ maxWidth: '100%', height: 'auto', objectFit: 'contain', display: 'block', borderRadius: '8px' }}
+                                            />
+                                        ) : null}
+                                    </Box>
+                                    <Typography variant="h6" sx={{ color: 'white', textAlign: 'center', maxWidth: '100%', fontSize: '1.3rem', lineHeight: 1.3, fontWeight: 600, mt: 2, mb: 0.8, direction: isHebrew ? 'rtl' : 'ltr', pr: isHebrew ? 2 : 0, pl: isHebrew ? 0 : 2 }}>
+                                        {titleOf(item)}
+                                    </Typography>
+                                    <Typography variant="body1" sx={{ color: 'rgba(255, 255, 255, 0.9)', textAlign: 'center', maxWidth: '100%', fontSize: '1rem', lineHeight: 1.2, direction: isHebrew ? 'rtl' : 'ltr', pr: isHebrew ? 2 : 0, pl: isHebrew ? 0 : 2 }}>
+                                        {descriptionOf(item)}
+                                    </Typography>
+                                </Box>
+                            </Grid>
+                        ))}
+                    </Grid>
+                </Box>
+            </Container>
+        </Box>
+    );
+});
+IncludedInSetSection.displayName = 'IncludedInSetSection';
 
 const ProductFeaturesSection = React.forwardRef(({ product, isHebrew }, ref) => {
     return (
@@ -448,6 +576,7 @@ export default function ThirdTempleProductPage({ onAddToCart, product: productPr
     const gilImageRef = useRef(null);
     const productFeaturesRef = useRef(null);
     const galleryRef = useRef(null);
+    const includedRef = useRef(null);
     const childrenPlayingRef = useRef(null);
     const kitAdvantagesRef = useRef(null);
 
@@ -822,6 +951,58 @@ export default function ThirdTempleProductPage({ onAddToCart, product: productPr
             image.removeEventListener('load', startLogoSlide);
             if (delayTimer) clearTimeout(delayTimer);
             gsap.killTweensOf([leftPiece, rightPiece, logo]);
+        };
+    }, [product]);
+
+    useEffect(() => {
+        const isDesktop = window.innerWidth >= 900;
+        if (!isDesktop || !product) return undefined;
+
+        let ctx;
+        const timer = setTimeout(() => {
+            ctx = gsap.context(() => {
+                if (!includedRef.current) return;
+                const galleryPairs = includedRef.current.querySelectorAll('[class*="gallery-pair-"]');
+                galleryPairs.forEach((pair, index) => {
+                    const textBox = pair.querySelector('.gallery-text');
+                    const imageBox = pair.querySelector('.gallery-image');
+                    if (textBox) {
+                        gsap.set(textBox, { x: -30, opacity: 0 });
+                        gsap.to(textBox, {
+                            scrollTrigger: {
+                                trigger: pair,
+                                start: 'top 75%',
+                                toggleActions: 'play none none reverse'
+                            },
+                            x: 0,
+                            opacity: 1,
+                            duration: 1,
+                            delay: index * 0.1,
+                            ease: 'power2.out'
+                        });
+                    }
+                    if (imageBox) {
+                        gsap.set(imageBox, { x: 30, opacity: 0 });
+                        gsap.to(imageBox, {
+                            scrollTrigger: {
+                                trigger: pair,
+                                start: 'top 75%',
+                                toggleActions: 'play none none reverse'
+                            },
+                            x: 0,
+                            opacity: 1,
+                            duration: 1,
+                            delay: 0.2 + (index * 0.1),
+                            ease: 'power2.out'
+                        });
+                    }
+                });
+            });
+        }, 100);
+
+        return () => {
+            clearTimeout(timer);
+            ctx?.revert();
         };
     }, [product]);
 
@@ -1249,6 +1430,13 @@ export default function ThirdTempleProductPage({ onAddToCart, product: productPr
                 </Container>
             </Box>
 
+
+            {/* What's included — same layout as the Second Temple page, Third Temple colors */}
+            <IncludedInSetSection
+                ref={includedRef}
+                items={product?.includedItems || product?.included_items}
+                isHebrew={isHebrew}
+            />
 
             {/* Gallery — same layout and behavior as Kids Playing */}
             <ChildrenPlayingSection
