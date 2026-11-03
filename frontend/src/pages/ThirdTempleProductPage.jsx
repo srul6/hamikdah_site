@@ -40,7 +40,7 @@ const DESKTOP_HERO_IMAGE_LEFT = '-5%';
 /** Mobile: temple image width relative to the card width (100% = full width; larger overflows evenly on both sides). */
 const MOBILE_HERO_IMAGE_WIDTH = '125%';
 /** Mobile: space above the logo, relative to the card width (larger = lower). */
-const MOBILE_HERO_LOGO_TOP = '18%';
+const MOBILE_HERO_LOGO_TOP = '21%';
 /** Mobile: extra offset of the temple image below the logo (negative = higher) so the card bottom hits mid-temple. */
 const MOBILE_HERO_IMAGE_TOP = '-8%';
 

@@ -497,19 +497,34 @@ export default function AnnouncementBar() {
         };
     }, [showBar, msg, index, isMobile, reducedMotion, measureTick]);
 
-    /* Remeasure on resize / orientation */
+    /*
+     * Remeasure only when the layout *width* changes (orientation / real resize).
+     * Mobile browsers fire resize on scroll when the URL bar shows/hides (height-only);
+     * reacting to those was restarting marquee/rotation and felt like the messages “reset”.
+     */
     useEffect(() => {
+        let lastWidth = typeof window !== 'undefined' ? window.innerWidth : 0;
+        let debounceTimer = null;
+
         const onResize = () => {
-            clearTimersAndAnim();
-            setMarquee(false);
-            setFadeIn(true);
-            setMeasureTick((n) => n + 1);
+            const nextWidth = window.innerWidth;
+            if (Math.abs(nextWidth - lastWidth) < 2) return;
+            lastWidth = nextWidth;
+            if (debounceTimer != null) window.clearTimeout(debounceTimer);
+            debounceTimer = window.setTimeout(() => {
+                clearTimersAndAnim();
+                setMarquee(false);
+                /* Keep current index / fade — only remasure playback for the active message */
+                setMeasureTick((n) => n + 1);
+            }, 150);
         };
+
         window.addEventListener('resize', onResize);
         window.addEventListener('orientationchange', onResize);
         return () => {
             window.removeEventListener('resize', onResize);
             window.removeEventListener('orientationchange', onResize);
+            if (debounceTimer != null) window.clearTimeout(debounceTimer);
         };
     }, []);
 
