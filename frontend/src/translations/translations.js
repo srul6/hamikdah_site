@@ -59,7 +59,7 @@ export const translations = {
         secondTitle: 'גלו את מוצר הדגל שלנו',
         secondDescription: 'המקדש השני - המוצר שממנו הכל התחיל.',
         bundlesSectionTitle: 'באנדללללים',
-        bundlesSectionSubtitle: 'ארזנו לכם באנדלים של ערכות מבוקשות במחיר מבצע!',
+        bundlesSectionSubtitle: 'ארזנו לכם באנדלים של הערכות שלנו במחיר מיוחד!',
         whatOurCustomersSay: 'לקוחות מספרים',
         whatOurCustomersSaySubtitle: 'הלקוחות שלנו - כלומר אתם - כותבים לנו הודעות שבלעדיהן היה קשה יותר לקום בבוקר. תודה על זה :)',
 
