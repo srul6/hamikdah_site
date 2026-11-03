@@ -15,6 +15,14 @@ import ChildrenPlayingSection from '../components/ChildrenPlayingSection';
 import PriceDisplay from '../components/PriceDisplay';
 import { computeProductPricing } from '../utils/productPricing';
 import { getImageUrl } from '../utils/imageUtils';
+import {
+    templePageShellSx,
+    templeHeroSectionSx,
+    templeMobileHeroBgSx,
+    templeDesktopHeroFrameSx,
+    templeHeroMediaRectSx,
+    templeMobileHeroMediaSx,
+} from '../styles/templeHero';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -29,11 +37,11 @@ const ACCENT_COLOR = '#2fb3c1';
 
 /** Desktop: distance of the temple image from the hero panel's left edge (smaller = further left, negative allowed). */
 const DESKTOP_HERO_IMAGE_LEFT = '-5%';
-/** Mobile: temple image width relative to the screen width (100% = full width; larger overflows evenly on both sides). */
+/** Mobile: temple image width relative to the card width (100% = full width; larger overflows evenly on both sides). */
 const MOBILE_HERO_IMAGE_WIDTH = '125%';
-/** Mobile: space above the logo, relative to the screen width (larger = lower). */
-const MOBILE_HERO_LOGO_TOP = '40%';
-/** Mobile: extra offset of the temple image below the logo, relative to the screen width (negative = higher, 0 = default). */
+/** Mobile: space above the logo, relative to the card width (larger = lower). */
+const MOBILE_HERO_LOGO_TOP = '18%';
+/** Mobile: extra offset of the temple image below the logo (negative = higher) so the card bottom hits mid-temple. */
 const MOBILE_HERO_IMAGE_TOP = '-8%';
 
 /** Desktop: distance of the logo from the right edge of the hero area (larger = further left). */
@@ -53,8 +61,6 @@ function renderHighlighted(text) {
  * so both pages share the same chevron stripe, tip curve and corner rounding.
  */
 const HERO_FRAME = { width: 1890, height: 768 };
-const HERO_ASPECT_RATIO = HERO_FRAME.width / HERO_FRAME.height;
-const HERO_CORNER_RADIUS = 68;
 const HERO_STRIPE = {
     upperPoint: [820.5, 12],
     upperDirection: [1.3355, 1],
@@ -102,7 +108,6 @@ function heroPiecePath(offset, closingX) {
 
 const HERO_LEFT_PIECE_PATH = heroPiecePath(-HERO_STRIPE.halfWidth, -20);
 const HERO_RIGHT_PIECE_PATH = heroPiecePath(HERO_STRIPE.halfWidth, HERO_FRAME.width + 20);
-const HERO_PANEL_BORDER_RADIUS = `${(HERO_CORNER_RADIUS / HERO_FRAME.width) * 100}% / ${(HERO_CORNER_RADIUS / HERO_FRAME.height) * 100}%`;
 
 const IncludedInSetSection = React.forwardRef(({ items, isHebrew }, ref) => {
     const list = (Array.isArray(items) ? items : []).filter(
@@ -1047,65 +1052,25 @@ export default function ThirdTempleProductPage({ onAddToCart, product: productPr
 
     return (
         <Box sx={{
+            ...templePageShellSx,
             backgroundColor: '#1d392d',
-            minHeight: '100vh',
-            pt: { xs: 10, md: 12 },
-            pb: 8,
-            position: 'relative',
-            zIndex: 1,
-            width: '100%',
-            overflowX: 'hidden',
-            overflowY: 'visible',
         }}>
 
             <Box
                 ref={heroSectionRef}
-                sx={{
-                    position: 'relative',
-                    zIndex: 2,
-                    minHeight: '50vh',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    justifyContent: 'center',
-                    alignItems: 'center',
-                    overflow: 'visible',
-                }}
+                sx={templeHeroSectionSx}
             >
                 {/* Mobile: Single Background Rectangle */}
                 <Box
                     ref={mobileBackgroundRef}
                     sx={{
-                        position: 'absolute',
-                        top: '10px',
-                        left: '50%',
-                        transform: 'translateX(-50%)',
-                        margin: '16px auto',
-                        width: 'calc(100% - 45px)',
-                        height: { xs: '55vh', md: '100vh' },
+                        ...templeMobileHeroBgSx,
                         backgroundColor: '#f5efe3',
-                        borderRadius: 4.5,
-                        backdropFilter: 'blur(10px)',
-                        boxShadow: '0 20px 60px rgba(0, 0, 0, 0.3)',
-                        zIndex: -1,
-                        display: { xs: 'block', md: 'none' }
                     }}
                 />
 
-                {/* Desktop hero — Third Temple image (mobile unchanged) */}
-                <Box
-                    sx={{
-                        display: { xs: 'none', md: 'flex' },
-                        justifyContent: 'center',
-                        alignItems: 'center',
-                        width: '100%',
-                        height: 'calc(100vh - 140px)',
-                        px: 3,
-                        mt: 2,
-                        mb: 10,
-                        position: 'relative',
-                        overflow: 'hidden',
-                    }}
-                >
+                {/* Desktop hero — Third Temple image */}
+                <Box sx={templeDesktopHeroFrameSx}>
                     {/* Recreates the Second Temple hero video: an arrow piece carrying the model slides in from the left
                         and the right piece from the right; the gap left between them is the dark stripe */}
                     <Box
@@ -1122,15 +1087,8 @@ export default function ThirdTempleProductPage({ onAddToCart, product: productPr
                             </clipPath>
                         </defs>
                     </Box>
-                    <Box
-                        sx={{
-                            position: 'relative',
-                            width: `min(100%, calc((100vh - 140px) * ${HERO_ASPECT_RATIO}))`,
-                            aspectRatio: String(HERO_ASPECT_RATIO),
-                            borderRadius: HERO_PANEL_BORDER_RADIUS,
-                            overflow: 'hidden',
-                        }}
-                    >
+                    {/* Logo is positioned relative to this media rectangle, not the padded frame */}
+                    <Box sx={templeHeroMediaRectSx}>
                         <Box
                             ref={desktopHeroLeftRef}
                             sx={{ position: 'absolute', inset: 0, backgroundColor: '#f5efe3', clipPath: 'url(#tt-hero-left)' }}
@@ -1158,77 +1116,81 @@ export default function ThirdTempleProductPage({ onAddToCart, product: productPr
                             ref={desktopHeroRightRef}
                             sx={{ position: 'absolute', inset: 0, backgroundColor: '#f5efe3', clipPath: 'url(#tt-hero-right)' }}
                         />
-                    </Box>
-                    {/* Slides in from the right after the hero image loads — tweak size/position on the wrapper */}
-                    <Box
-                        sx={{
-                            position: 'absolute',
-                            right: DESKTOP_HERO_LOGO_RIGHT,
-                            top: '31%',
-                            transform: 'translateY(-50%)',
-                            width: { md: '17%', lg: '18%' },
-                            maxHeight: '50%',
-                            zIndex: 2,
-                            pointerEvents: 'none',
-                        }}
-                    >
+                        {/* Slides in from the right after the hero image loads — tweak size/position on the wrapper */}
                         <Box
-                            component="img"
-                            ref={desktopHeroLogoRef}
-                            src={LOGO_IMAGE}
-                            alt={isHebrew ? 'לוגו המקדש השלישי' : 'Third Temple Logo'}
                             sx={{
-                                width: '100%',
-                                height: 'auto',
-                                maxHeight: '50vh',
-                                objectFit: 'contain',
-                                display: 'block',
-                                opacity: 0, // visible after slide-in starts
+                                position: 'absolute',
+                                right: DESKTOP_HERO_LOGO_RIGHT,
+                                top: '31%',
+                                transform: 'translateY(-50%)',
+                                width: { md: '17%', lg: '18%' },
+                                maxHeight: '50%',
+                                zIndex: 2,
+                                pointerEvents: 'none',
                             }}
-                        />
-                    </Box>
-                </Box>
-
-                <Container maxWidth="lg" sx={{ textAlign: 'center', position: 'relative', zIndex: 1 }}>
-                    {/* Mobile: Single logo */}
-                    <Box
-                        ref={mobileLogoRef}
-                        sx={{
-                            position: 'relative',
-                            width: '100vw', // Full viewport width
-                            marginLeft: 'calc(-50vw + 50%)', // Break out of container
-                            marginRight: 'calc(-50vw + 50%)', // Break out of container
-                            display: { xs: 'flex', md: 'none' },
-                            justifyContent: 'center',
-                            mb: 0,
-                            mt: -10, // Move logo higher (adjust this value)
-                        }}
-                    >
-                        <Box sx={{ width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', overflowX: 'clip' }}>
+                        >
                             <Box
                                 component="img"
+                                ref={desktopHeroLogoRef}
                                 src={LOGO_IMAGE}
                                 alt={isHebrew ? 'לוגו המקדש השלישי' : 'Third Temple Logo'}
-                                fetchpriority="high"
-                                sx={{ width: '46%', height: 'auto', display: 'block', mt: MOBILE_HERO_LOGO_TOP, mb: 3 }}
-                            />
-                            <Box
-                                component="img"
-                                src={HERO_IMAGE}
-                                alt={isHebrew ? 'בית המקדש השלישי' : 'The Third Temple'}
                                 sx={{
-                                    width: MOBILE_HERO_IMAGE_WIDTH,
-                                    mt: MOBILE_HERO_IMAGE_TOP,
-                                    maxWidth: 'none',
-                                    flexShrink: 0,
+                                    width: '100%',
                                     height: 'auto',
-                                    display: 'block'
+                                    maxHeight: '50%',
+                                    objectFit: 'contain',
+                                    display: 'block',
+                                    opacity: 0, // visible after slide-in starts
                                 }}
                             />
                         </Box>
                     </Box>
+                </Box>
 
-                </Container>
+                {/* Mobile: logo + temple — temple breaks out below the cream card */}
+                <Box ref={mobileLogoRef} sx={templeMobileHeroMediaSx}>
+                    <Box
+                        sx={{
+                            width: '100%',
+                            display: 'flex',
+                            flexDirection: 'column',
+                            alignItems: 'center',
+                            overflow: 'visible',
+                        }}
+                    >
+                        <Box
+                            component="img"
+                            src={LOGO_IMAGE}
+                            alt={isHebrew ? 'לוגו המקדש השלישי' : 'Third Temple Logo'}
+                            fetchpriority="high"
+                            sx={{
+                                width: '52%',
+                                maxWidth: '52%',
+                                height: 'auto',
+                                display: 'block',
+                                mt: MOBILE_HERO_LOGO_TOP,
+                                mb: 1,
+                                flexShrink: 0,
+                            }}
+                        />
+                        <Box
+                            component="img"
+                            src={HERO_IMAGE}
+                            alt={isHebrew ? 'בית המקדש השלישי' : 'The Third Temple'}
+                            sx={{
+                                width: MOBILE_HERO_IMAGE_WIDTH,
+                                mt: MOBILE_HERO_IMAGE_TOP,
+                                maxWidth: 'none',
+                                flexShrink: 0,
+                                height: 'auto',
+                                display: 'block',
+                                objectFit: 'contain',
+                                objectPosition: 'center top',
+                                pointerEvents: 'none',
+                            }}
+                        />
+                    </Box>
+                </Box>
             </Box>
 
             {/* Text Section */}
@@ -1237,7 +1199,7 @@ export default function ThirdTempleProductPage({ onAddToCart, product: productPr
                 sx={{
                     backgroundColor: '#13271f',
                     py: 6,
-                    minHeight: { xs: 'auto', md: 'calc(100vh - 140px)' },
+                    minHeight: { xs: 'auto', md: '100vh' },
                     display: { xs: 'block', md: 'flex' },
                     alignItems: { xs: 'unset', md: 'center' }
                 }}>

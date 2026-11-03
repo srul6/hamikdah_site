@@ -57,7 +57,6 @@ export default function Navbar({ cartCount, cart, onRemoveFromCart, onUpdateQuan
     const [isBundlesExpanded, setIsBundlesExpanded] = useState(false);
     const [isCartExpanded, setIsCartExpanded] = useState(false);
     const [products, setProducts] = useState([]);
-    const [isScrolled, setIsScrolled] = useState(false);
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
     const [isMobileProductsPage, setIsMobileProductsPage] = useState(false);
     const [isMobileBundlesPage, setIsMobileBundlesPage] = useState(false);
@@ -88,22 +87,65 @@ export default function Navbar({ cartCount, cart, onRemoveFromCart, onUpdateQuan
     // Handle window resize for mobile detection
     useEffect(() => {
         const handleResize = () => {
-            setIsMobile(window.innerWidth <= 768);
+            const nextIsMobile = window.innerWidth <= 768;
+            setIsMobile(nextIsMobile);
+            // Leaving mobile: close the hamburger so body scroll lock cannot stick
+            if (!nextIsMobile) {
+                setIsMobileMenuOpen(false);
+                setIsMobileProductsPage(false);
+                setIsMobileBundlesPage(false);
+            }
         };
 
         window.addEventListener('resize', handleResize);
         return () => window.removeEventListener('resize', handleResize);
     }, []);
 
+    // Lock background page scroll while the mobile menu is open
     useEffect(() => {
-        const handleScroll = () => {
-            const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
-            setIsScrolled(scrollTop > 0);
+        if (!isMobileMenuOpen) return undefined;
+        const previousOverflow = document.body.style.overflow;
+        document.body.style.overflow = 'hidden';
+        return () => {
+            document.body.style.overflow = previousOverflow;
         };
+    }, [isMobileMenuOpen]);
 
-        window.addEventListener('scroll', handleScroll);
-        return () => window.removeEventListener('scroll', handleScroll);
-    }, []);
+    // Hide announcement strip while the mobile menu is open — navbar alone + X/back
+    useEffect(() => {
+        if (!isMobileMenuOpen) return undefined;
+
+        const root = document.documentElement;
+        const bar = document.querySelector('[data-announcement-bar]');
+        const prevAnnHeight = root.style.getPropertyValue('--announcement-height');
+        const prevNavRadius = root.style.getPropertyValue('--navbar-border-radius');
+
+        root.setAttribute('data-mobile-nav-open', '1');
+        root.style.setProperty('--announcement-height', '0px');
+        root.style.setProperty('--navbar-border-radius', 'var(--header-radius)');
+        if (bar) {
+            bar.setAttribute('hidden', '');
+            bar.style.display = 'none';
+        }
+
+        return () => {
+            root.removeAttribute('data-mobile-nav-open');
+            if (prevAnnHeight) {
+                root.style.setProperty('--announcement-height', prevAnnHeight);
+            } else {
+                root.style.removeProperty('--announcement-height');
+            }
+            if (prevNavRadius) {
+                root.style.setProperty('--navbar-border-radius', prevNavRadius);
+            } else {
+                root.style.removeProperty('--navbar-border-radius');
+            }
+            if (bar) {
+                bar.removeAttribute('hidden');
+                bar.style.display = '';
+            }
+        };
+    }, [isMobileMenuOpen]);
 
     // Close menu when clicking outside
     useEffect(() => {
@@ -348,21 +390,25 @@ export default function Navbar({ cartCount, cart, onRemoveFromCart, onUpdateQuan
         <>
             <style>{slideDownAnimation}</style>
             <AppBar
-                position="fixed"
+                position="relative"
+                elevation={0}
                 sx={{
                     backgroundColor: 'rgba(245, 240, 227, 0.9)',
                     backdropFilter: 'blur(25px)',
-                    boxShadow: isScrolled ? '0 2px 20px rgba(0, 0, 0, 0.41)' : 'none',
+                    boxShadow: 'none',
                     border: 'none',
-                    margin: '16px auto',
-                    marginTop: '8px',
-                    borderRadius: isMobile && isExpanded ? '15px 15px 0 0' : '15px',
-                    width: 'calc(100% - 45px)',
-                    top: '12px',
-                    zIndex: 1000,
-                    left: '0',
-                    right: '0',
-                    transition: 'all 0.3s ease'
+                    margin: 0,
+                    width: '100%',
+                    /* Top square merges with announcement; full radius when bar height is 0 */
+                    borderRadius: isMobile && isExpanded
+                        ? 0
+                        : 'var(--navbar-border-radius)',
+                    top: 'auto',
+                    left: 'auto',
+                    right: 'auto',
+                    transition: 'all 0.3s ease',
+                    /* Stay above the full-screen mobile menu overlay so X / back stay tappable */
+                    zIndex: isMobile && isMobileMenuOpen ? 1002 : 'auto',
                 }}
                 {...(!isMobile && { onMouseLeave: handleHeaderLeave })}
             >
@@ -421,24 +467,6 @@ export default function Navbar({ cartCount, cart, onRemoveFromCart, onUpdateQuan
                     {/* Desktop: Products Menu and Language Switcher */}
                     {!isMobile && (
                         <>
-                            <Typography
-                                variant="body1"
-                                sx={{
-                                    position: 'absolute',
-                                    top: '50%',
-                                    right: { md: 'calc(50% + 270px)', lg: 'calc(50% + 360px)' },
-                                    transform: 'translateY(-50%)',
-                                    color: 'rgba(229, 90, 61, 1)',
-                                    fontSize: { xs: '1rem', sm: '1.1rem', md: '1.2rem', lg: '1.4rem' },
-                                    fontWeight: 400,
-                                    whiteSpace: 'nowrap',
-                                    direction: isHebrew ? 'rtl' : 'ltr',
-                                    pointerEvents: 'none'
-                                }}
-                            >
-                                {t.deliveryWithin7Days}
-                            </Typography>
-
                             <Box
                                 sx={{
                                     position: 'absolute',
@@ -580,6 +608,20 @@ export default function Navbar({ cartCount, cart, onRemoveFromCart, onUpdateQuan
                                         {t.aboutUs}
                                     </Typography>
                                 </Link>
+
+                                {/* Separator — same visibility as other nav delimiters */}
+                                <Typography
+                                    variant="body1"
+                                    sx={{
+                                        color: '#86868b',
+                                        fontSize: { xs: '1rem', sm: '1.1rem', md: '1.2rem', lg: '1.4rem' },
+                                        fontWeight: 400,
+                                        mx: 0,
+                                        display: { xs: 'block', sm: 'block', md: 'block', lg: 'none' }
+                                    }}
+                                >
+                                    |
+                                </Typography>
 
                                 {/* Newsletter */}
                                 <Typography
@@ -1289,26 +1331,38 @@ export default function Navbar({ cartCount, cart, onRemoveFromCart, onUpdateQuan
                 isMobile && isMobileMenuOpen && (
                     <Box
                         sx={{
+                            /* Announcement is hidden while open — clear only the navbar */
+                            '--mobile-menu-header-offset': 'calc(var(--header-height) + 0.75rem)',
                             position: 'fixed',
                             top: 0,
                             left: 0,
                             right: 0,
                             bottom: 0,
+                            maxHeight: '100vh',
+                            '@supports (height: 100dvh)': {
+                                maxHeight: '100dvh'
+                            },
                             backgroundColor: 'rgba(245, 240, 227, 0.98)',
                             backdropFilter: 'blur(25px)',
-                            zIndex: 999,
+                            /* Below AppBar (1002) so the hamburger X / back arrow stay visible */
+                            zIndex: 1001,
                             padding: 3,
-                            paddingTop: '80px', // Account for navbar height
+                            paddingTop: 'var(--mobile-menu-header-offset)',
+                            paddingBottom: 'calc(24px + env(safe-area-inset-bottom, 0px))',
                             display: 'flex',
-                            flexDirection: 'column'
+                            flexDirection: 'column',
+                            overflowY: 'auto',
+                            WebkitOverflowScrolling: 'touch',
+                            overscrollBehavior: 'contain',
+                            pointerEvents: 'auto',
                         }}
                     >
                         {/* Main Menu or Products Page */}
                         {!isMobileSubPage ? (
                             // Main Menu
-                            <Box sx={{ height: '100%', mt: 5, ml: 1, display: 'flex', flexDirection: 'column' }}>
+                            <Box sx={{ mt: 5, ml: 1, display: 'flex', flexDirection: 'column' }}>
                                 {/* Menu Items */}
-                                <List sx={{ flex: 1 }}>
+                                <List>
                                     {/* Home */}
                                     <Link to="/" style={{ textDecoration: 'none', color: 'inherit' }} onClick={handleMobileMenuClose}>
                                         <ListItem
@@ -1515,9 +1569,9 @@ export default function Navbar({ cartCount, cart, onRemoveFromCart, onUpdateQuan
                             </Box>
                         ) : isMobileProductsPage ? (
                             // Products Page
-                            <Box sx={{ height: '100%', mt: 6, display: 'flex', flexDirection: 'column' }}>
+                            <Box sx={{ mt: 6, display: 'flex', flexDirection: 'column' }}>
                                 {/* Products List */}
-                                <List sx={{ flex: 1 }}>
+                                <List>
                                     {products.map((product, index) => (
                                         <Link
                                             key={product.id}
@@ -1559,8 +1613,8 @@ export default function Navbar({ cartCount, cart, onRemoveFromCart, onUpdateQuan
                             </Box>
                         ) : (
                             // Bundles Page — text-only list with subtle dividers
-                            <Box sx={{ height: '100%', mt: 6, display: 'flex', flexDirection: 'column' }}>
-                                <List sx={{ flex: 1 }}>
+                            <Box sx={{ mt: 6, display: 'flex', flexDirection: 'column' }}>
+                                <List>
                                     {bundles.map((bundle, index) => {
                                         const name = isHebrew ? bundle.name_he : bundle.name_en;
                                         const soldOut = bundle.available === false;

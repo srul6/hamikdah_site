@@ -1,3 +1,80 @@
+:root {
+    /* Brand */
+    --brand-orange: #d8472a;
+
+    /* Shared floating header chrome (announcement + navbar) */
+    --header-top: 12px;
+    --header-width: calc(100% - 45px);
+    --header-radius: 15px;
+    --header-shadow: 0 2px 20px rgba(0, 0, 0, 0.41);
+
+    /* Announcement tab (~24–28px). JS sets to 0px when bar is hidden/empty. */
+    --announcement-height: clamp(1.5rem, 3vh, 1.75rem);
+
+    /* Navbar toolbar height only (excludes announcement). Mobile default. */
+    --navbar-height: 3.75rem;
+    /* Legacy alias */
+    --nav-height: var(--navbar-height);
+
+    /*
+     * Full header stack from the top of the viewport (includes --header-top gap
+     * used either as padding above the connected chrome or as space between the
+     * detached strip and the navbar). ResizeObserver overwrites with real px.
+     */
+    --header-height: calc(var(--header-top) + var(--announcement-height) + var(--navbar-height));
+
+    /* Breathing space between header bottom and page content */
+    --header-gap: clamp(1rem, 3vh, 2rem);
+
+    /* Home page only — tighter gap under the header (overrides --header-gap on /) */
+    --home-hero-gap: clamp(0.25rem, 1vh, 0.75rem);
+
+    /* Total space to reserve under the fixed header (--header-height already includes top inset) */
+    --page-header-offset: calc(var(--header-height) + var(--header-gap));
+
+    /*
+     * Navbar radius. Default = full pill (no bar / detached mode).
+     * Connected scrolled mode overrides via .site-header[data-scrolled="true"]:has(...)
+     */
+    --navbar-border-radius: var(--header-radius);
+
+    /* Temple hero content clearance (bg stays full-bleed) */
+    --temple-hero-nav-clearance: calc(var(--header-height) + var(--header-gap));
+    --temple-hero-gap: var(--header-gap);
+
+    /* Temple product-page hero */
+    --temple-hero-inset: clamp(0.75rem, 2.2vw, 1.5rem);
+    /* Mobile hero card corners (screenshots ~28px; larger than navbar pill ends) */
+    --temple-hero-radius: 28px;
+    --temple-hero-content-max: 72rem;
+    /* Mobile: same width as navbar; card height so bottom edge hits mid-temple */
+    --temple-hero-mobile-gap: clamp(1.25rem, 1.5vh, 0.75rem);
+    --temple-hero-mobile-width: var(--header-width);
+    --temple-hero-mobile-height: 55vh;
+}
+
+/* MUI md — slightly taller floating navbar on desktop */
+@media (min-width: 900px) {
+    :root {
+        --navbar-height: 4.25rem;
+    }
+}
+
+/* Connected mode: square top of navbar so it merges with the orange strip */
+.site-header[data-scrolled="true"]:has([data-announcement-bar]) {
+    --navbar-border-radius: 0 0 var(--header-radius) var(--header-radius);
+}
+
+/* Detached mode (top of page): full rounded navbar under the separate strip */
+.site-header[data-scrolled="false"]:has([data-announcement-bar]) {
+    --navbar-border-radius: var(--header-radius);
+}
+
+/* Anchor / in-page section targets clear the fixed header */
+[id] {
+    scroll-margin-top: calc(var(--header-height) + var(--header-gap));
+}
+
 body {
     font-family: 'Sunday', 'Segoe UI', Arial, sans-serif;
     margin: 0;

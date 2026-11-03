@@ -26,5 +26,6 @@ export const API_ENDPOINTS = {
     faq: `${API_BASE_URL}/api/faq`,
     homepageText: `${API_BASE_URL}/api/homepage-text`,
     bundles: `${API_BASE_URL}/api/bundles`,
-    promoSlides: `${API_BASE_URL}/api/promo-slides`
+    promoSlides: `${API_BASE_URL}/api/promo-slides`,
+    announcements: `${API_BASE_URL}/api/announcements`
 };

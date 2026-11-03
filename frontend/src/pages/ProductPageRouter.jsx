@@ -144,7 +144,7 @@ export default function ProductPageRouter({ onAddToCart }) {
                 justifyContent: 'center',
                 alignItems: 'center',
                 minHeight: '50vh',
-                pt: 14
+                pt: 2
             }}>
                 <CircularProgress size={60} sx={{ color: 'rgba(199, 61, 34, 1)' }} />
             </Container>
@@ -153,7 +153,7 @@ export default function ProductPageRouter({ onAddToCart }) {
 
     if (notFound || !product) {
         return (
-            <Container sx={{ pt: 16, pb: 8, textAlign: 'center' }}>
+            <Container sx={{ pt: 2, pb: 8, textAlign: 'center' }}>
                 <Typography variant="h5" sx={{ mb: 2 }}>
                     המוצר לא נמצא
                 </Typography>

@@ -34,6 +34,8 @@ export default function Home({ onAddToCart, onAddBundle }) {
   const firstDescRef = useRef(null);
   const secondTitleRef = useRef(null);
   const secondDescRef = useRef(null);
+  const bundlesTitleRef = useRef(null);
+  const bundlesDescRef = useRef(null);
 
   useEffect(() => {
     fetchProducts()
@@ -131,15 +133,53 @@ export default function Home({ onAddToCart, onAddBundle }) {
           }
         );
       }
+
+      // Bundles section — same slide-in as other headings
+      if (bundlesTitleRef.current) {
+        gsap.fromTo(
+          bundlesTitleRef.current,
+          { x: -100, opacity: 0 },
+          {
+            x: 0,
+            opacity: 1,
+            duration: 1,
+            ease: 'power2.out',
+            scrollTrigger: {
+              trigger: bundlesTitleRef.current,
+              start: 'top 80%',
+              toggleActions: 'play none none reverse'
+            }
+          }
+        );
+      }
+
+      if (bundlesDescRef.current) {
+        gsap.fromTo(
+          bundlesDescRef.current,
+          { x: -100, opacity: 0 },
+          {
+            x: 0,
+            opacity: 1,
+            duration: 1,
+            delay: 0.2,
+            ease: 'power2.out',
+            scrollTrigger: {
+              trigger: bundlesDescRef.current,
+              start: 'top 80%',
+              toggleActions: 'play none none reverse'
+            }
+          }
+        );
+      }
     });
 
     return () => ctx.revert();
-  }, [products]);
+  }, [products, bundles]);
 
   return (
     <Box sx={{
       background: 'rgba(245, 240, 227, 0.9)', // Changed to match global background
-      pt: { xs: 9.5, sm: 10, md: 11 }, // Responsive top padding to maintain consistent distance from navbar
+      pt: 0, // Header clearance comes from App main --page-header-offset
       pb: 0,
       minHeight: '100vh'
     }}>
@@ -150,7 +190,7 @@ export default function Home({ onAddToCart, onAddBundle }) {
           justifyContent: 'center',
           alignItems: 'center',
           height: '50vh',
-          pt: 14
+          pt: 2
         }}>
           <Typography variant="h5" sx={{ color: '#86868b' }}>
             {t.loadingProducts}
@@ -308,14 +348,14 @@ export default function Home({ onAddToCart, onAddBundle }) {
             <VideoCard />
           </Box>
 
-          {/* Remaining Product Cards + Bundles - 2 columns on large screens */}
+          {/* Remaining Product Cards - 2 columns on large screens */}
           <Box
             id="home-catalog"
             sx={{
-              maxWidth: 'calc(100% - 32px)', // Match navbar width exactly
+              maxWidth: 'calc(100% - 32px)',
               margin: '0 auto',
-              px: 0, // Remove horizontal padding to match navbar width exactly
-              mb: { xs: 8, md: 12 },
+              px: 0,
+              mb: bundles.length > 0 ? { xs: 4, md: 6 } : { xs: 8, md: 12 },
               scrollMarginTop: HOME_SECTION_SCROLL_MARGIN
             }}
           >
@@ -325,16 +365,80 @@ export default function Home({ onAddToCart, onAddBundle }) {
                   <ProductCard product={product} allProducts={products} onAddToCart={onAddToCart} />
                 </Grid>
               ))}
-              {bundles.map((bundle) => (
-                <Grid item xs={12} md={6} key={`bundle-${bundle.id}`}>
-                  <BundleCard bundle={bundle} onAddBundle={onAddBundle} />
-                </Grid>
-              ))}
             </Grid>
           </Box>
 
-          {/* Optional admin-managed text (hidden when empty) */}
-          <Box id="home-homepage-text" sx={{ scrollMarginTop: HOME_SECTION_SCROLL_MARGIN }}>
+          {/* Bundles — own band, heading + subtitle, no gap before the next section */}
+          {bundles.length > 0 && (
+            <Box
+              id="home-bundles"
+              sx={{
+                width: '100%',
+                backgroundColor: 'rgba(232, 224, 208, 0.95)',
+                pt: { xs: 5, md: 7 },
+                pb: { xs: 5, md: 7 },
+                mb: 0,
+                scrollMarginTop: HOME_SECTION_SCROLL_MARGIN
+              }}
+            >
+              <Box
+                sx={{
+                  maxWidth: '100%',
+                  margin: '0 auto',
+                  px: { xs: 2, sm: 3, md: 4 },
+                  pb: { xs: 3, md: 4 },
+                  textAlign: 'center',
+                  direction: isHebrew ? 'rtl' : 'ltr'
+                }}
+              >
+                <Typography
+                  ref={bundlesTitleRef}
+                  variant="h2"
+                  sx={{
+                    fontWeight: 600,
+                    color: '#1d1d1f',
+                    fontSize: { xs: '1.8rem', sm: '3rem', md: '3.5rem' },
+                    mb: 1,
+                    lineHeight: 0.9
+                  }}
+                >
+                  {t.bundlesSectionTitle}
+                </Typography>
+                <Typography
+                  ref={bundlesDescRef}
+                  variant="h5"
+                  sx={{
+                    color: '#86868b',
+                    fontWeight: 400,
+                    mb: 0,
+                    fontSize: { xs: '1.1rem', sm: '1.3rem', md: '1.5rem' },
+                    lineHeight: 1.2
+                  }}
+                >
+                  {t.bundlesSectionSubtitle}
+                </Typography>
+              </Box>
+
+              <Box
+                sx={{
+                  maxWidth: 'calc(100% - 32px)',
+                  margin: '0 auto',
+                  px: 0
+                }}
+              >
+                <Grid container spacing={3} justifyContent="center">
+                  {bundles.map((bundle) => (
+                    <Grid item xs={12} md={6} key={`bundle-${bundle.id}`}>
+                      <BundleCard bundle={bundle} onAddBundle={onAddBundle} />
+                    </Grid>
+                  ))}
+                </Grid>
+              </Box>
+            </Box>
+          )}
+
+          {/* Optional admin-managed text (hidden when empty) — flush under bundles */}
+          <Box id="home-homepage-text" sx={{ scrollMarginTop: HOME_SECTION_SCROLL_MARGIN, mt: 0 }}>
             <HomepageTextSection />
           </Box>
 

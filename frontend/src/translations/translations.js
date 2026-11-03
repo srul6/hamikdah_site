@@ -58,6 +58,8 @@ export const translations = {
         mainDescription: 'ערכות בנייה ייחודיות, המשלבות יצירה, למידה וחיבור למסורת היהודית – חוויה מושלמת לכל המשפחה!',
         secondTitle: 'גלו את מוצר הדגל שלנו',
         secondDescription: 'המקדש השני - המוצר שממנו הכל התחיל.',
+        bundlesSectionTitle: 'באנדללללים',
+        bundlesSectionSubtitle: 'ארזנו לכם באנדלים של ערכות מבוקשות במחיר מבצע!',
         whatOurCustomersSay: 'לקוחות מספרים',
         whatOurCustomersSaySubtitle: 'הלקוחות שלנו - כלומר אתם - כותבים לנו הודעות שבלעדיהן היה קשה יותר לקום בבוקר. תודה על זה :)',
 
@@ -477,6 +479,8 @@ export const translations = {
         mainDescription: 'Unique building kits that combine creativity, learning, and connection to Jewish tradition – a perfect experience for the whole family!',
         secondTitle: 'Discover Our Products',
         secondDescription: 'Each product is carefully selected to enrich your Jewish holiday and tradition experience at home',
+        bundlesSectionTitle: 'Bundles',
+        bundlesSectionSubtitle: 'We\'ve packed popular kits into bundles at a special price!',
         whatOurCustomersSay: 'What Our Customers Say',
         promoSliderRegion: 'Promotions carousel',
         promoSliderPrev: 'Previous slide',

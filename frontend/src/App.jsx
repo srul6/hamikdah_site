@@ -1,5 +1,5 @@
 import React from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import { Box } from '@mui/material';
 import { LanguageProvider } from './contexts/LanguageContext';
 import { CartProvider, useCart } from './contexts/CartContext';
@@ -22,6 +22,8 @@ import NewsletterVerifyPage from './pages/NewsletterVerifyPage';
 import NewsletterUnsubscribePage from './pages/NewsletterUnsubscribePage';
 
 import Navbar from './components/Navbar';
+import AnnouncementBar from './components/AnnouncementBar';
+import SiteHeader from './components/SiteHeader';
 import Footer from './components/Footer';
 import WhatsAppFloatingButton from './components/WhatsAppFloatingButton';
 import ClarityAnalytics from './analytics/ClarityAnalytics';
@@ -37,6 +39,8 @@ import { trackAddToCart } from './analytics/metaTracking';
 import { trackGa4AddToCart } from './analytics/ga4Tracking';
 
 function AppContent() {
+    const location = useLocation();
+    const isHome = location.pathname === '/';
     const {
         cart,
         addToCart: addToCartContext,
@@ -102,13 +106,29 @@ function AppContent() {
 
     return (
         <Box sx={{ display: 'flex', flexDirection: 'column', minHeight: '100vh', backgroundColor: 'rgba(245, 240, 227, 0.9)' }}>
-            <Navbar
-                cartCount={cartCount}
-                cart={cart}
-                onRemoveFromCart={handleRemoveFromCart}
-                onUpdateQuantity={handleUpdateQuantity}
-            />
-            <Box sx={{ flex: 1, display: 'flex', flexDirection: 'column', minHeight: 0 }}>
+            <SiteHeader>
+                <AnnouncementBar />
+                <Navbar
+                    cartCount={cartCount}
+                    cart={cart}
+                    onRemoveFromCart={handleRemoveFromCart}
+                    onUpdateQuantity={handleUpdateQuantity}
+                />
+            </SiteHeader>
+            <Box
+                component="main"
+                sx={{
+                    flex: 1,
+                    display: 'flex',
+                    flexDirection: 'column',
+                    minHeight: 0,
+                    /* Home uses a tighter gap; other pages keep --header-gap */
+                    ...(isHome ? { '--header-gap': 'var(--home-hero-gap)' } : null),
+                    /* Single global reserve for the fixed floating header */
+                    paddingTop: 'var(--page-header-offset)',
+                    boxSizing: 'border-box',
+                }}
+            >
                 <Routes>
                     <Route path="/" element={<Home onAddToCart={handleAddToCart} onAddBundle={handleAddBundle} />} />
                     <Route path="/product/:productSlug" element={<ProductPageRouter onAddToCart={handleAddToCart} />} />

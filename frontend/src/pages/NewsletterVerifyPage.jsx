@@ -23,7 +23,7 @@ export default function NewsletterVerifyPage() {
 
     if (!token) {
         return (
-            <Container maxWidth="sm" sx={{ py: { xs: 10, md: 14 }, direction: isHebrew ? 'rtl' : 'ltr' }}>
+            <Container maxWidth="sm" sx={{ py: 4, direction: isHebrew ? 'rtl' : 'ltr' }}>
                 <Box sx={{ textAlign: 'center' }}>
                     <Typography variant="h5" sx={{ fontWeight: 700, color: '#002144', mb: 2 }}>
                         {t.newsletterVerifyFailed}
@@ -35,7 +35,7 @@ export default function NewsletterVerifyPage() {
     }
 
     return (
-        <Container maxWidth="sm" sx={{ py: { xs: 10, md: 14 }, textAlign: 'center' }}>
+        <Container maxWidth="sm" sx={{ py: 4, textAlign: 'center' }}>
             <CircularProgress sx={{ color: '#d8472a' }} />
         </Container>
     );

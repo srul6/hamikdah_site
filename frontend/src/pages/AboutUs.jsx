@@ -12,7 +12,7 @@ export default function AboutUs() {
     }, []);
 
     return (
-        <Container maxWidth="md" sx={{ py: 4, mt: 8 }}>
+        <Container maxWidth="md" sx={{ py: 4, mt: 0 }}>
             <Paper
                 elevation={3}
                 sx={{

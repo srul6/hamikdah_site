@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import {
   Container, Typography, Box, TextField, Button, Grid, Card, CardContent,
   Dialog, DialogTitle, DialogContent, DialogActions, IconButton, Alert, Paper,
@@ -28,7 +28,9 @@ import FaqsTab from './FaqsTab';
 import HomepageTextTab from './HomepageTextTab';
 import BundlesTab from './BundlesTab';
 import PromoSlidesTab from './PromoSlidesTab';
+import AnnouncementsTab from './AnnouncementsTab';
 import ImageUploader from '../components/ImageUploader';
+import CampaignOutlinedIcon from '@mui/icons-material/CampaignOutlined';
 import VideoUploader from '../components/VideoUploader';
 import { fetchComments, createComment, updateComment, deleteComment } from '../api/comments';
 import { fetchOrders, deleteOrder } from '../api/orders';
@@ -95,6 +97,39 @@ export default function AdminPanel() {
     rating: 5
   });
 
+  const tabsNavRef = useRef(null);
+  const [tabEdgeFades, setTabEdgeFades] = useState({ left: false, right: false });
+
+  const getTabsScroller = useCallback(() => (
+    tabsNavRef.current?.querySelector('.MuiTabs-scroller') || null
+  ), []);
+
+  const updateTabEdgeFades = useCallback(() => {
+    const scroller = getTabsScroller();
+    if (!scroller) {
+      setTabEdgeFades({ left: false, right: false });
+      return;
+    }
+    const flex = scroller.querySelector('.MuiTabs-flexContainer');
+    if (!flex || scroller.scrollWidth <= scroller.clientWidth + 1) {
+      setTabEdgeFades({ left: false, right: false });
+      return;
+    }
+    const sRect = scroller.getBoundingClientRect();
+    const fRect = flex.getBoundingClientRect();
+    setTabEdgeFades({
+      left: fRect.left < sRect.left - 1,
+      right: fRect.right > sRect.right + 1,
+    });
+  }, [getTabsScroller]);
+
+  const scrollActiveTabIntoView = useCallback(() => {
+    const scroller = getTabsScroller();
+    const selected = scroller?.querySelector('.MuiTab-root.Mui-selected');
+    selected?.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
+    window.setTimeout(updateTabEdgeFades, 320);
+  }, [getTabsScroller, updateTabEdgeFades]);
+
   useEffect(() => {
     window.scrollTo(0, 0);
     checkSession();
@@ -147,6 +182,75 @@ export default function AdminPanel() {
       fetchOrdersData();
     }
   }, [isAuthenticated]);
+
+  // Admin tabs: edge fades + resize observer while the nav is mounted
+  useEffect(() => {
+    if (!isAuthenticated) return undefined;
+
+    let scroller = null;
+    let ro = null;
+    let cancelled = false;
+
+    const attach = () => {
+      scroller = getTabsScroller();
+      if (!scroller || cancelled) return;
+      updateTabEdgeFades();
+      scroller.addEventListener('scroll', updateTabEdgeFades, { passive: true });
+      ro = new ResizeObserver(updateTabEdgeFades);
+      ro.observe(scroller);
+      if (scroller.firstElementChild) {
+        ro.observe(scroller.firstElementChild);
+      }
+    };
+
+    // Tabs mount after auth render — wait a frame
+    const raf = requestAnimationFrame(attach);
+
+    const onWinResize = () => updateTabEdgeFades();
+    window.addEventListener('resize', onWinResize);
+
+    return () => {
+      cancelled = true;
+      cancelAnimationFrame(raf);
+      window.removeEventListener('resize', onWinResize);
+      scroller?.removeEventListener('scroll', updateTabEdgeFades);
+      ro?.disconnect();
+    };
+  }, [isAuthenticated, getTabsScroller, updateTabEdgeFades]);
+
+  // Convert vertical wheel to horizontal scroll over the tab strip
+  useEffect(() => {
+    if (!isAuthenticated) return undefined;
+
+    let scroller = null;
+    let cancelled = false;
+
+    const onWheel = (e) => {
+      if (!scroller || scroller.scrollWidth <= scroller.clientWidth) return;
+      if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+      e.preventDefault();
+      scroller.scrollLeft += e.deltaY;
+    };
+
+    const raf = requestAnimationFrame(() => {
+      scroller = getTabsScroller();
+      if (!scroller || cancelled) return;
+      scroller.addEventListener('wheel', onWheel, { passive: false });
+    });
+
+    return () => {
+      cancelled = true;
+      cancelAnimationFrame(raf);
+      scroller?.removeEventListener('wheel', onWheel);
+    };
+  }, [isAuthenticated, getTabsScroller]);
+
+  // Keep the active tab visible after selection / mount
+  useEffect(() => {
+    if (!isAuthenticated) return undefined;
+    const raf = requestAnimationFrame(scrollActiveTabIntoView);
+    return () => cancelAnimationFrame(raf);
+  }, [isAuthenticated, activeTab, scrollActiveTabIntoView]);
 
   // Check session validity every 5 minutes
   useEffect(() => {
@@ -704,7 +808,7 @@ export default function AdminPanel() {
   // Show login form if not authenticated
   if (!isAuthenticated) {
     return (
-      <Container maxWidth="sm" sx={{ py: 8, mt: 8 }}>
+      <Container maxWidth="sm" sx={{ py: 4, mt: 0 }}>
         <Paper elevation={3} sx={{ p: 4, borderRadius: 2 }}>
           <Box sx={{ textAlign: 'center', mb: 4 }}>
             <LockIcon sx={{ fontSize: 48, color: '#0071e3', mb: 2 }} />
@@ -775,7 +879,7 @@ export default function AdminPanel() {
 
   // Show admin panel if authenticated
   return (
-    <Container maxWidth="lg" sx={{ py: 8, mt: 8 }}>
+    <Container maxWidth="lg" sx={{ py: 4, mt: 0 }}>
       <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 4 }}>
         <Typography variant="h3" sx={{ fontWeight: 600, color: '#1d1d1f' }}>
           Admin Panel
@@ -824,19 +928,57 @@ export default function AdminPanel() {
         </Box>
       </Box>
 
-      {/* Tab Navigation */}
-      <Box sx={{ borderBottom: 1, borderColor: 'divider', mb: 4 }}>
+      {/* Tab Navigation — single row, horizontal scroll when overflowing */}
+      <Box
+        ref={tabsNavRef}
+        dir="rtl"
+        sx={{
+          borderBottom: 1,
+          borderColor: 'divider',
+          mb: 4,
+          position: 'relative',
+        }}
+      >
         <Tabs
           value={activeTab}
           onChange={(e, newValue) => setActiveTab(newValue)}
+          variant="scrollable"
+          scrollButtons="auto"
+          allowScrollButtonsMobile
           sx={{
+            minHeight: 48,
+            '--tab-fade-left': tabEdgeFades.left ? '1.5rem' : '0px',
+            '--tab-fade-right': tabEdgeFades.right ? '1.5rem' : '0px',
+            '& .MuiTabs-scroller': {
+              overflowX: 'auto !important',
+              overflowY: 'hidden',
+              WebkitOverflowScrolling: 'touch',
+              overscrollBehaviorX: 'contain',
+              scrollBehavior: 'smooth',
+              scrollSnapType: 'x proximity',
+              scrollbarWidth: 'none',
+              msOverflowStyle: 'none',
+              maskImage:
+                'linear-gradient(to right, transparent 0, #000 var(--tab-fade-left), #000 calc(100% - var(--tab-fade-right)), transparent 100%)',
+              WebkitMaskImage:
+                'linear-gradient(to right, transparent 0, #000 var(--tab-fade-left), #000 calc(100% - var(--tab-fade-right)), transparent 100%)',
+              '&::-webkit-scrollbar': {
+                display: 'none',
+              },
+            },
+            '& .MuiTabs-flexContainer': {
+              flexWrap: 'nowrap',
+            },
             '& .MuiTab-root': {
+              flex: '0 0 auto',
+              whiteSpace: 'nowrap',
+              scrollSnapAlign: 'start',
               '&:hover': {
                 backgroundColor: 'rgba(102, 126, 234, 0.08)',
                 color: '#667eea',
-                transition: 'all 0.3s'
-              }
-            }
+                transition: 'all 0.3s',
+              },
+            },
           }}
         >
           <Tab
@@ -941,6 +1083,17 @@ export default function AdminPanel() {
           <Tab
             icon={<CampaignIcon />}
             label="מודעות"
+            iconPosition="start"
+            sx={{
+              textTransform: 'none',
+              fontWeight: 600,
+              borderRadius: '8px 8px 0 0',
+              mx: 0.5
+            }}
+          />
+          <Tab
+            icon={<CampaignOutlinedIcon />}
+            label="פס הודעות"
             iconPosition="start"
             sx={{
               textTransform: 'none',
@@ -1448,6 +1601,7 @@ export default function AdminPanel() {
       {activeTab === 7 && <HomepageTextTab />}
       {activeTab === 8 && <BundlesTab />}
       {activeTab === 9 && <PromoSlidesTab />}
+      {activeTab === 10 && <AnnouncementsTab />}
 
       {/* Product Dialog */}
       <Dialog

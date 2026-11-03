@@ -203,7 +203,7 @@ export default function ProductDetail({
   return (
     <Box sx={{
       backgroundColor: isMikdashProduct ? '#002144' : 'rgba(245, 240, 227, 0.9)',
-      pt: 8,
+      pt: 0,
       minHeight: '100vh',
       transition: 'background-color 0.5s ease'
     }}>

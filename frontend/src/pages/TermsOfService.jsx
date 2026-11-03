@@ -13,7 +13,7 @@ export default function TermsOfService() {
     }, []);
 
     return (
-        <Container maxWidth="md" sx={{ py: 4, mt: 8 }}>
+        <Container maxWidth="md" sx={{ py: 4, mt: 0 }}>
             <Paper elevation={3} sx={{ p: 4, borderRadius: 2, direction: isHebrew ? 'rtl' : 'ltr' }}>
                 <Typography color="rgb(229, 90, 61)" variant="h3" component="h1" align="center" sx={legalTitleSx}>
                     {t.termsOfService}

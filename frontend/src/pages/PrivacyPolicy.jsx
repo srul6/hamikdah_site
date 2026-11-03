@@ -14,7 +14,7 @@ export default function PrivacyPolicy() {
     }, []);
 
     return (
-        <Container maxWidth="md" sx={{ py: 4, mt: 8 }}>
+        <Container maxWidth="md" sx={{ py: 4, mt: 0 }}>
             <Helmet>
                 <meta name="robots" content="noindex, follow" />
             </Helmet>

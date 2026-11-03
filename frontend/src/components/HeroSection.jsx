@@ -35,12 +35,13 @@ export default function HeroSection({ products = [] }) {
         <Card
             elevation={0}
             sx={{
-                height: { xs: 'calc(87vh - 85px)', sm: '87vh' },
+                height: { xs: 'calc(84vh - 85px)', sm: '84vh' },
                 position: 'relative',
                 overflow: 'hidden',
                 borderRadius: '15px',
                 boxShadow: 'none',
-                margin: '15px 0',
+                /* No top margin — gap under the header comes only from --page-header-offset */
+                margin: '0 0 15px',
                 backgroundColor: 'transparent',
                 opacity: 1
             }}
@@ -115,30 +116,6 @@ export default function HeroSection({ products = [] }) {
                 }}
             >
                 {t.heroTagline}
-            </Typography>
-
-            {/* Mobile: delivery note below hero slogan */}
-            <Typography
-                sx={{
-                    display: { xs: 'block', md: 'none' },
-                    position: 'absolute',
-                    top: '72%',
-                    left: '50%',
-                    transform: 'translateX(-50%)',
-                    zIndex: 10,
-                    color: '#fff',
-                    fontSize: { xs: '0.9rem', sm: '0.95rem' },
-                    fontWeight: 300,
-                    textAlign: 'center',
-                    whiteSpace: 'nowrap',
-                    textDecoration: 'underline',
-                    textUnderlineOffset: '3px',
-                    direction: isHebrew ? 'rtl' : 'ltr',
-                    pointerEvents: 'none',
-                    textShadow: '0 1px 4px rgba(0,0,0,0.25)'
-                }}
-            >
-                {t.deliveryWithin7Days}
             </Typography>
 
             {/* Button Overlay - Positioned in lower quarter */}

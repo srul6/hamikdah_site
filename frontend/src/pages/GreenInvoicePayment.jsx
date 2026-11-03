@@ -590,7 +590,7 @@ export default function GreenInvoicePayment() {
                 <meta name="robots" content="noindex, follow" />
             </Helmet>
             {/* Progress Indicator */}
-            <Box sx={{ mt: 8, mb: 6, textAlign: 'center' }}>
+            <Box sx={{ mt: 2, mb: 6, textAlign: 'center' }}>
                 <Typography variant="h3" sx={{
                     color: 'rgba(229, 90, 61, 1)',
                     fontWeight: 600,

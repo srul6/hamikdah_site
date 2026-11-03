@@ -421,7 +421,7 @@ export default function CartPage({ cart, onRemove, onUpdateQuantity }) {
 
     if (cart.length === 0) {
         return (
-            <Container maxWidth="md" sx={{ pt: 15, pb: 8, textAlign: 'center' }}>
+            <Container maxWidth="md" sx={{ pt: 2, pb: 8, textAlign: 'center' }}>
                 <Helmet>
                     <meta name="robots" content="noindex, follow" />
                 </Helmet>
@@ -470,14 +470,14 @@ export default function CartPage({ cart, onRemove, onUpdateQuantity }) {
                 <Alert
                     severity="info"
                     onClose={() => setPricesChanged(false)}
-                    sx={{ mt: 8, mb: -4, mx: 'auto', maxWidth: 720, direction: isHebrew ? 'rtl' : 'ltr' }}
+                    sx={{ mt: 0, mb: -4, mx: 'auto', maxWidth: 720, direction: isHebrew ? 'rtl' : 'ltr' }}
                 >
                     {t.cartPricesUpdated}
                 </Alert>
             )}
             <Typography variant="h3" gutterBottom sx={{
                 textAlign: 'center',
-                mt: 8,
+                mt: 2,
                 mb: 4,
                 direction: isHebrew ? 'rtl' : 'ltr',
                 color: 'rgba(229, 90, 61, 1)'
@@ -514,11 +514,10 @@ export default function CartPage({ cart, onRemove, onUpdateQuantity }) {
                         display: 'flex',
                         flexDirection: 'column',
                         alignItems: 'center',
-                        position: 'sticky', // Make the Box container sticky
-                        top: 150, // Position below navbar (increased to avoid overlap)
-                        Button: 250,
-                        zIndex: 100, // Ensure it's above other content
-                        alignSelf: 'flex-start' // Important for sticky to work in flex containers
+                        position: 'sticky',
+                        top: 'var(--page-header-offset)',
+                        zIndex: 100,
+                        alignSelf: 'flex-start'
                     }}>
                         <Paper elevation={3} sx={{
                             p: 3, // Smaller padding on mobile

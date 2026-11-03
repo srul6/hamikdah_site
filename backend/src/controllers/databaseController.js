@@ -2982,6 +2982,204 @@ class DatabaseController {
         );
         return this.mapHomepageTextRow(r.rows[0]);
     }
+
+    // ===== ANNOUNCEMENT BAR =====
+
+    async ensureAnnouncementsSchema() {
+        await pool.query(`
+            CREATE TABLE IF NOT EXISTS announcements (
+                id SERIAL PRIMARY KEY,
+                text TEXT NOT NULL DEFAULT '',
+                text_en TEXT NOT NULL DEFAULT '',
+                links JSONB NOT NULL DEFAULT '[]'::jsonb,
+                icon TEXT NOT NULL DEFAULT '',
+                action TEXT NOT NULL DEFAULT '',
+                is_active BOOLEAN NOT NULL DEFAULT TRUE,
+                sort_order INTEGER NOT NULL DEFAULT 0,
+                start_date TIMESTAMPTZ NULL,
+                end_date TIMESTAMPTZ NULL,
+                created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+                updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+            );
+        `);
+        try {
+            await pool.query(`
+                CREATE INDEX IF NOT EXISTS announcements_active_sort_idx
+                ON announcements (is_active, sort_order, id);
+            `);
+        } catch (err) {
+            console.warn('announcements index:', err.message);
+        }
+    }
+
+    mapAnnouncementRow(row) {
+        if (!row) return null;
+        let links = row.links;
+        if (typeof links === 'string') {
+            try {
+                links = JSON.parse(links);
+            } catch (_) {
+                links = [];
+            }
+        }
+        if (!Array.isArray(links)) links = [];
+        return {
+            id: row.id,
+            text: row.text || '',
+            textEn: row.text_en || '',
+            text_en: row.text_en || '',
+            links: links.map((l) => ({
+                linkText: l?.linkText || l?.link_text || '',
+                link_text: l?.linkText || l?.link_text || '',
+                url: l?.url || ''
+            })),
+            icon: row.icon || '',
+            action: row.action || '',
+            isActive: !!row.is_active,
+            is_active: !!row.is_active,
+            sortOrder: row.sort_order,
+            sort_order: row.sort_order,
+            startDate: row.start_date || null,
+            start_date: row.start_date || null,
+            endDate: row.end_date || null,
+            end_date: row.end_date || null,
+            createdAt: row.created_at,
+            updatedAt: row.updated_at
+        };
+    }
+
+    normalizeAnnouncementLinks(links) {
+        if (!Array.isArray(links)) return [];
+        return links.map((l) => ({
+            linkText: String(l?.linkText || l?.link_text || '').trim(),
+            url: String(l?.url || '').trim()
+        }));
+    }
+
+    async getPublicAnnouncements() {
+        await this.ensureAnnouncementsSchema();
+        const r = await pool.query(
+            `SELECT * FROM announcements
+             WHERE is_active = TRUE
+               AND (start_date IS NULL OR start_date <= NOW())
+               AND (end_date IS NULL OR end_date >= NOW())
+             ORDER BY sort_order ASC, id ASC`
+        );
+        return r.rows.map((row) => this.mapAnnouncementRow(row));
+    }
+
+    async getAllAnnouncements() {
+        await this.ensureAnnouncementsSchema();
+        const r = await pool.query(
+            `SELECT * FROM announcements ORDER BY sort_order ASC, id ASC`
+        );
+        return r.rows.map((row) => this.mapAnnouncementRow(row));
+    }
+
+    async getAnnouncementById(id) {
+        await this.ensureAnnouncementsSchema();
+        const r = await pool.query('SELECT * FROM announcements WHERE id = $1', [id]);
+        return this.mapAnnouncementRow(r.rows[0]);
+    }
+
+    async createAnnouncement(data) {
+        await this.ensureAnnouncementsSchema();
+        const links = this.normalizeAnnouncementLinks(data.links);
+        const r = await pool.query(
+            `INSERT INTO announcements (
+                text, text_en, links, icon, action, is_active, sort_order, start_date, end_date
+             ) VALUES ($1, $2, $3::jsonb, $4, $5, $6, $7, $8, $9)
+             RETURNING *`,
+            [
+                String(data.text || '').trim(),
+                String(data.textEn || data.text_en || '').trim(),
+                JSON.stringify(links),
+                String(data.icon || '').trim(),
+                String(data.action || '').trim(),
+                data.isActive !== false && data.is_active !== false,
+                parseInt(data.sortOrder != null ? data.sortOrder : data.sort_order, 10) || 0,
+                data.startDate || data.start_date || null,
+                data.endDate || data.end_date || null
+            ]
+        );
+        return this.mapAnnouncementRow(r.rows[0]);
+    }
+
+    async updateAnnouncement(id, data) {
+        await this.ensureAnnouncementsSchema();
+        const existing = await this.getAnnouncementById(id);
+        if (!existing) return null;
+        const links =
+            data.links != null
+                ? this.normalizeAnnouncementLinks(data.links)
+                : this.normalizeAnnouncementLinks(existing.links);
+        const r = await pool.query(
+            `UPDATE announcements SET
+                text = $2,
+                text_en = $3,
+                links = $4::jsonb,
+                icon = $5,
+                action = $6,
+                is_active = $7,
+                sort_order = $8,
+                start_date = $9,
+                end_date = $10,
+                updated_at = NOW()
+             WHERE id = $1
+             RETURNING *`,
+            [
+                id,
+                data.text != null ? String(data.text).trim() : existing.text,
+                data.textEn != null || data.text_en != null
+                    ? String(data.textEn || data.text_en || '').trim()
+                    : existing.textEn,
+                JSON.stringify(links),
+                data.icon != null ? String(data.icon).trim() : existing.icon,
+                data.action != null ? String(data.action).trim() : existing.action,
+                data.isActive != null || data.is_active != null
+                    ? !!(data.isActive != null ? data.isActive : data.is_active)
+                    : existing.isActive,
+                data.sortOrder != null || data.sort_order != null
+                    ? parseInt(data.sortOrder != null ? data.sortOrder : data.sort_order, 10) || 0
+                    : existing.sortOrder,
+                data.startDate !== undefined || data.start_date !== undefined
+                    ? (data.startDate || data.start_date || null)
+                    : existing.startDate,
+                data.endDate !== undefined || data.end_date !== undefined
+                    ? (data.endDate || data.end_date || null)
+                    : existing.endDate
+            ]
+        );
+        return this.mapAnnouncementRow(r.rows[0]);
+    }
+
+    async deleteAnnouncement(id) {
+        await this.ensureAnnouncementsSchema();
+        await pool.query('DELETE FROM announcements WHERE id = $1', [id]);
+        return true;
+    }
+
+    async reorderAnnouncements(ids) {
+        await this.ensureAnnouncementsSchema();
+        const list = Array.isArray(ids) ? ids.map((id) => parseInt(id, 10)).filter((n) => Number.isFinite(n)) : [];
+        const client = await pool.connect();
+        try {
+            await client.query('BEGIN');
+            for (let i = 0; i < list.length; i += 1) {
+                await client.query(
+                    'UPDATE announcements SET sort_order = $2, updated_at = NOW() WHERE id = $1',
+                    [list[i], i]
+                );
+            }
+            await client.query('COMMIT');
+        } catch (err) {
+            await client.query('ROLLBACK');
+            throw err;
+        } finally {
+            client.release();
+        }
+        return this.getAllAnnouncements();
+    }
 }
 
 module.exports = new DatabaseController();

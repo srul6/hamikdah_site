@@ -293,7 +293,7 @@ export default function BundlePage({ onAddBundle }) {
           justifyContent: 'center',
           alignItems: 'center',
           minHeight: '50vh',
-          pt: 14
+          pt: 2
         }}
       >
         <CircularProgress size={60} sx={{ color: 'rgba(199, 61, 34, 1)' }} />
@@ -303,7 +303,7 @@ export default function BundlePage({ onAddBundle }) {
 
   if (loadError) {
     return (
-      <Container sx={{ py: 14, textAlign: 'center', direction: isHebrew ? 'rtl' : 'ltr' }}>
+      <Container sx={{ py: 4, textAlign: 'center', direction: isHebrew ? 'rtl' : 'ltr' }}>
         <Typography variant="h5" sx={{ mb: 2, color: '#1d1d1f' }}>
           {t.bundleLoadError}
         </Typography>
@@ -316,7 +316,7 @@ export default function BundlePage({ onAddBundle }) {
 
   if (notFound || !bundle) {
     return (
-      <Container sx={{ py: 14, textAlign: 'center', direction: isHebrew ? 'rtl' : 'ltr' }}>
+      <Container sx={{ py: 4, textAlign: 'center', direction: isHebrew ? 'rtl' : 'ltr' }}>
         <Typography variant="h5" sx={{ mb: 2, color: '#1d1d1f' }}>
           {t.bundleNotFound}
         </Typography>
@@ -331,7 +331,7 @@ export default function BundlePage({ onAddBundle }) {
     <Box
       sx={{
         backgroundColor: 'rgba(245, 240, 227, 0.9)',
-        pt: 8,
+        pt: 0,
         pb: { xs: 4, md: 6 },
         minHeight: '100vh'
       }}

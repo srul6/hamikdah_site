@@ -136,6 +136,7 @@ app.use('/api/faq', require('./routes/faq'));
 app.use('/api/homepage-text', require('./routes/homepageText'));
 app.use('/api/bundles', require('./routes/bundles'));
 app.use('/api/promo-slides', require('./routes/promoSlides'));
+app.use('/api/announcements', require('./routes/announcements'));
 
 const { databaseController } = require('./config/database');
 const { ensurePromoSlidesSchema } = require('./controllers/promoSlidesController');

@@ -17,10 +17,26 @@ import ChildrenPlayingSection from '../components/ChildrenPlayingSection';
 import SnakeScrollGallery from '../components/SnakeScrollGallery';
 import PriceDisplay from '../components/PriceDisplay';
 import { computeProductPricing } from '../utils/productPricing';
+import {
+    templePageShellSx,
+    templeHeroSectionSx,
+    templeMobileHeroBgSx,
+    templeDesktopHeroFrameSx,
+    templeHeroMediaRectSx,
+    templeMobileHeroMediaSx,
+    templeMobileHeroFillSx,
+} from '../styles/templeHero';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
+
+/** Mobile: composite graphic width relative to the card (100% = full card width; larger overflows evenly). */
+const MOBILE_HERO_IMAGE_WIDTH = '115%';
+/** Mobile: space above the graphic, relative to the card width (larger = lower). */
+const MOBILE_HERO_LOGO_TOP = '-33%';
+/** Mobile: extra vertical offset of the graphic (negative = higher) so the card bottom hits mid-temple. */
+const MOBILE_HERO_IMAGE_TOP = '0%';
 
 const GallerySection = React.forwardRef(({ product, selectedColor, isHebrew }, ref) => {
     const [isVisible, setIsVisible] = useState(false);
@@ -1360,141 +1376,90 @@ export default function MikdashProductPage({ onAddToCart, product: productProp =
 
     return (
         <Box sx={{
+            ...templePageShellSx,
             backgroundColor: '#00212e',
-            minHeight: '100vh',
-            pt: { xs: 10, md: 12 },
-            pb: 8,
-            position: 'relative',
-            zIndex: 1,
-            width: '100%',
-            overflowX: 'hidden',
-            overflowY: 'visible',
         }}>
 
             <Box
                 ref={heroSectionRef}
-                sx={{
-                    position: 'relative',
-                    zIndex: 2,
-                    minHeight: '50vh',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    justifyContent: 'center',
-                    alignItems: 'center',
-                    overflow: 'visible',
-                }}
+                sx={templeHeroSectionSx}
             >
                 {/* Mobile: Single Background Rectangle */}
                 <Box
                     ref={mobileBackgroundRef}
                     sx={{
-                        position: 'absolute',
-                        top: '10px',
-                        left: '50%',
-                        transform: 'translateX(-50%)',
-                        margin: '16px auto',
-                        width: 'calc(100% - 45px)',
-                        height: { xs: '55vh', md: '100vh' },
+                        ...templeMobileHeroBgSx,
                         backgroundColor: '#d8472a',
-                        borderRadius: 4.5,
-                        backdropFilter: 'blur(10px)',
-                        boxShadow: '0 20px 60px rgba(0, 0, 0, 0.3)',
-                        zIndex: -1,
-                        display: { xs: 'block', md: 'none' }
                     }}
                 />
 
-                {/* Desktop hero — video (mobile unchanged) */}
-                <Box
-                    sx={{
-                        display: { xs: 'none', md: 'flex' },
-                        justifyContent: 'center',
-                        alignItems: 'center',
-                        width: '100%',
-                        height: 'calc(100vh - 140px)',
-                        px: 3,
-                        mt: 2,
-                        mb: 10,
-                        position: 'relative',
-                        overflow: 'hidden',
-                    }}
-                >
-                    <Box
-                        ref={desktopHeroVideoRef}
-                        component="video"
-                        src="/mikdash_2_hero.webm"
-                        autoPlay
-                        muted
-                        playsInline
-                        preload="auto"
-                        sx={{
-                            width: '100%',
-                            height: '100%',
-                            objectFit: 'contain',
-                            borderRadius: '28px',
-                            display: 'block',
-                            backgroundColor: 'transparent',
-                        }}
-                    />
-                    {/* Slides in from the right 1s after video starts — tweak size/position on the wrapper */}
-                    <Box
-                        sx={{
-                            position: 'absolute',
-                            right: { md: '4%', lg: '6%' },
-                            top: '25%',
-                            transform: 'translateY(-50%)',
-                            width: { md: '22%', lg: '24%' },
-                            maxHeight: '50%',
-                            zIndex: 2,
-                            pointerEvents: 'none',
-                        }}
-                    >
+                {/* Desktop hero — video */}
+                <Box sx={templeDesktopHeroFrameSx}>
+                    {/* Logo is positioned relative to this media rectangle, not the padded frame */}
+                    <Box sx={templeHeroMediaRectSx}>
                         <Box
-                            component="img"
-                            ref={desktopHeroLogoRef}
-                            src="/mikdash_2_logo.webp"
-                            alt={isHebrew ? 'לוגו המקדש השני' : 'Second Temple Logo'}
+                            ref={desktopHeroVideoRef}
+                            component="video"
+                            src="/mikdash_2_hero.webm"
+                            autoPlay
+                            muted
+                            playsInline
+                            preload="auto"
                             sx={{
                                 width: '100%',
-                                height: 'auto',
-                                maxHeight: '50vh',
-                                objectFit: 'contain',
+                                height: '100%',
+                                objectFit: 'cover',
                                 display: 'block',
-                                opacity: 0, // visible after slide-in starts
+                                backgroundColor: 'transparent',
                             }}
                         />
+                        {/* Slides in from the right 1s after video starts — tweak size/position on the wrapper */}
+                        <Box
+                            sx={{
+                                position: 'absolute',
+                                right: { md: '4%', lg: '6%' },
+                                top: '25%',
+                                transform: 'translateY(-50%)',
+                                width: { md: '22%', lg: '24%' },
+                                maxHeight: '50%',
+                                zIndex: 2,
+                                pointerEvents: 'none',
+                            }}
+                        >
+                            <Box
+                                component="img"
+                                ref={desktopHeroLogoRef}
+                                src="/mikdash_2_logo.webp"
+                                alt={isHebrew ? 'לוגו המקדש השני' : 'Second Temple Logo'}
+                                sx={{
+                                    width: '100%',
+                                    height: 'auto',
+                                    maxHeight: '50%',
+                                    objectFit: 'contain',
+                                    display: 'block',
+                                    opacity: 0, // visible after slide-in starts
+                                }}
+                            />
+                        </Box>
                     </Box>
                 </Box>
 
-                <Container maxWidth="lg" sx={{ textAlign: 'center', position: 'relative', zIndex: 1 }}>
-                    {/* Mobile: Single logo */}
+                {/* Mobile: composite graphic — lower temple breaks out below the orange card.
+                    Tweak MOBILE_HERO_* constants at the top of this file (same idea as Third Temple). */}
+                <Box ref={mobileLogoRef} sx={templeMobileHeroMediaSx}>
                     <Box
-                        ref={mobileLogoRef}
+                        component="img"
+                        src="/mikdash_logo_2.webp"
+                        alt={isHebrew ? 'לוגו המקדש השני' : 'Second Temple Logo'}
+                        fetchpriority="high"
                         sx={{
-                            position: 'relative',
-                            width: '100vw', // Full viewport width
-                            marginLeft: 'calc(-50vw + 50%)', // Break out of container
-                            marginRight: 'calc(-50vw + 50%)', // Break out of container
-                            display: { xs: 'flex', md: 'none' },
-                            justifyContent: 'center',
-                            mb: 0,
-                            mt: -10, // Move logo higher (adjust this value)
+                            ...templeMobileHeroFillSx,
+                            width: MOBILE_HERO_IMAGE_WIDTH,
+                            maxWidth: 'none',
+                            mt: `calc(${MOBILE_HERO_LOGO_TOP} + ${MOBILE_HERO_IMAGE_TOP})`,
                         }}
-                    >
-                        <img
-                            src="/mikdash_logo_2.webp"
-                            alt={isHebrew ? '   לוגו המקדש השני' : 'Second Temple Logo'}
-                            fetchpriority="high"
-                            style={{
-                                maxWidth: '100%',
-                                width: 'auto',
-                                height: 'auto',
-                                maxHeight: '20%',
-                            }}
-                        />
-                    </Box>
-
-                </Container>
+                    />
+                </Box>
             </Box>
 
             {/* Text Section */}
@@ -1503,7 +1468,7 @@ export default function MikdashProductPage({ onAddToCart, product: productProp =
                 sx={{
                     backgroundColor: 'rgb(1, 20, 29)',
                     py: 6,
-                    minHeight: { xs: 'auto', md: 'calc(100vh - 140px)' },
+                    minHeight: { xs: 'auto', md: '100vh' },
                     display: { xs: 'block', md: 'flex' },
                     alignItems: { xs: 'unset', md: 'center' }
                 }}>

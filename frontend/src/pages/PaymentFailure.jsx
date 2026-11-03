@@ -52,7 +52,7 @@ export default function PaymentFailure() {
 
     if (isLoading) {
         return (
-            <Container maxWidth="md" sx={{ pt: 15, pb: 8, textAlign: 'center' }}>
+            <Container maxWidth="md" sx={{ pt: 2, pb: 8, textAlign: 'center' }}>
                 <CircularProgress size={60} />
                 <Typography variant="h6" sx={{ mt: 2, direction: isHebrew ? 'rtl' : 'ltr' }}>
                     {t.processing}
@@ -63,7 +63,7 @@ export default function PaymentFailure() {
 
     if (error) {
         return (
-            <Container maxWidth="md" sx={{ pt: 15, pb: 8 }}>
+            <Container maxWidth="md" sx={{ pt: 2, pb: 8 }}>
                 <Paper elevation={3} sx={{ p: 4, textAlign: 'center' }}>
                     <Alert severity="error" sx={{ mb: 3 }}>
                         {error}
@@ -81,7 +81,7 @@ export default function PaymentFailure() {
     }
 
     return (
-        <Container maxWidth="md" sx={{ pt: 15, pb: 8 }}>
+        <Container maxWidth="md" sx={{ pt: 2, pb: 8 }}>
             <Paper elevation={3} sx={{ p: 4, textAlign: 'center' }}>
                 {/* Error Icon */}
                 <Error
