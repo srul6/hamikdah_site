@@ -3,13 +3,42 @@
  * Validates admin session from HttpOnly cookies
  */
 
+const crypto = require('crypto');
 const jwt = require('jsonwebtoken');
 
-const JWT_SECRET = process.env.JWT_SECRET;
-if (!JWT_SECRET && process.env.NODE_ENV === 'production') {
-    console.warn('⚠️  JWT_SECRET not set. Set JWT_SECRET in .env for production.');
+const PLACEHOLDER_SECRET = 'your-super-secret-key-change-in-production';
+const MIN_SECRET_LENGTH = 32;
+
+/**
+ * Resolve the JWT signing secret.
+ * - Production: JWT_SECRET is mandatory; refuse to start without it (a known
+ *   fallback would let anyone forge an admin session cookie).
+ * - Development: if unset, use a random per-process secret (admin sessions
+ *   reset on restart, but the key is never guessable).
+ */
+function resolveJwtSecret() {
+    const secret = (process.env.JWT_SECRET || '').trim();
+    const isProduction = process.env.NODE_ENV === 'production';
+
+    if (!secret || secret === PLACEHOLDER_SECRET) {
+        if (isProduction) {
+            throw new Error(
+                'JWT_SECRET is not set (or is the placeholder value). ' +
+                'Refusing to start in production. Generate one with: ' +
+                "node -e \"console.log(require('crypto').randomBytes(48).toString('hex'))\""
+            );
+        }
+        console.warn('⚠️  JWT_SECRET not set — using a random dev-only secret (admin sessions reset on restart).');
+        return crypto.randomBytes(48).toString('hex');
+    }
+
+    if (secret.length < MIN_SECRET_LENGTH) {
+        console.warn(`⚠️  JWT_SECRET is shorter than ${MIN_SECRET_LENGTH} characters — consider a longer random value.`);
+    }
+    return secret;
 }
-const JWT_SECRET_OR_FALLBACK = JWT_SECRET || 'your-super-secret-key-change-in-production';
+
+const JWT_SECRET_OR_FALLBACK = resolveJwtSecret();
 const SESSION_DURATION = 24 * 60 * 60 * 1000; // 24 hours in milliseconds
 
 /**
@@ -19,6 +48,7 @@ const SESSION_DURATION = 24 * 60 * 60 * 1000; // 24 hours in milliseconds
  */
 function generateToken(payload) {
     return jwt.sign(payload, JWT_SECRET_OR_FALLBACK, {
+        algorithm: 'HS256',
         expiresIn: '24h',
         issuer: 'hamikdash-admin',
         audience: 'hamikdash-panel'
@@ -33,6 +63,7 @@ function generateToken(payload) {
 function verifyToken(token) {
     try {
         return jwt.verify(token, JWT_SECRET_OR_FALLBACK, {
+            algorithms: ['HS256'],
             issuer: 'hamikdash-admin',
             audience: 'hamikdash-panel'
         });
