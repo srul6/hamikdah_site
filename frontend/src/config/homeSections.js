@@ -17,9 +17,17 @@ export const HOME_SECTIONS = [
   },
   {
     key: 'catalog',
-    label_he: 'מוצרים נוספים ובאנדלים',
-    label_en: 'More products & bundles',
+    label_he: 'מוצרים נוספים (אחרי הסרטון)',
+    label_en: 'More products (after the video)',
     elementId: 'home-catalog'
+  },
+  {
+    key: 'bundles',
+    label_he: 'באנדלים',
+    label_en: 'Bundles',
+    elementId: 'home-bundles',
+    // Bundles band is only rendered when there are active bundles
+    fallbackElementId: 'home-catalog'
   },
   {
     key: 'homepage-text',
@@ -56,4 +64,15 @@ export function getHomeSectionByKey(key) {
 export function getHomeSectionElementId(key) {
   const section = getHomeSectionByKey(key);
   return section ? section.elementId : null;
+}
+
+/** DOM element to scroll to for a section key, honouring the fallback when the primary isn't on the page. */
+export function findHomeSectionElement(key) {
+  if (typeof document === 'undefined') return null;
+  const section = getHomeSectionByKey(key);
+  if (!section) return null;
+  return (
+    document.getElementById(section.elementId) ||
+    (section.fallbackElementId ? document.getElementById(section.fallbackElementId) : null)
+  );
 }

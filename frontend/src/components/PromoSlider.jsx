@@ -4,7 +4,7 @@ import { Link as RouterLink } from 'react-router-dom';
 import { useLanguage } from '../contexts/LanguageContext';
 import { translations } from '../translations/translations';
 import { getImageUrl } from '../utils/imageUtils';
-import { getHomeSectionElementId } from '../config/homeSections';
+import { getHomeSectionElementId, findHomeSectionElement } from '../config/homeSections';
 
 /** Layout + timing — single source of truth (also used for admin size hints). */
 export const PROMO_SLIDER_CONFIG = {
@@ -126,7 +126,7 @@ function SlideLinkShell({ slide, children, onNavigate, suppressRef }) {
           e.preventDefault();
           if (suppressRef?.current) return;
           if (!elementId) return;
-          const el = document.getElementById(elementId);
+          const el = findHomeSectionElement(target);
           if (!el) return;
           onNavigate?.(slide);
           el.scrollIntoView({ behavior: 'smooth', block: 'start' });
