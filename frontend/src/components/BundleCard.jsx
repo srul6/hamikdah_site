@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Link as RouterLink } from 'react-router-dom';
 import {
   Card, CardContent, Box, Button
 } from '@mui/material';
@@ -58,13 +58,18 @@ export default function BundleCard({ bundle, onAddBundle }) {
     };
   }, []);
 
-  const handleCardClick = () => {
-    navigate(getBundlePath(bundle));
+  const bundlePath = getBundlePath(bundle);
+
+  const handleCardClick = (e) => {
+    // Clicks on the real <a href> (image area) are handled by the link itself
+    // (incl. ctrl/cmd-click → new tab); don't navigate a second time.
+    if (e?.target?.closest?.('a')) return;
+    navigate(bundlePath);
   };
 
   const handleLearnMoreClick = (e) => {
     e.stopPropagation();
-    navigate(getBundlePath(bundle));
+    navigate(bundlePath);
   };
 
   const inset = STROKE_WIDTH / 2;
@@ -178,11 +183,17 @@ export default function BundleCard({ bundle, onAddBundle }) {
           </Button>
         ) : null}
 
+        {/* Real <a href> so search engines can crawl bundle pages from the home page */}
         <Box
+          component={RouterLink}
+          to={bundlePath}
           className="bundle-card-image-primary"
           sx={{
             position: 'absolute',
             inset: 0,
+            display: 'block',
+            color: 'inherit',
+            textDecoration: 'none',
             overflow: 'hidden',
             transform: 'scale(1)',
             transformOrigin: 'center center',

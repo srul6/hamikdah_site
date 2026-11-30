@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { Container, Typography, Paper } from '@mui/material';
 import { useLanguage } from '../contexts/LanguageContext';
+import PageSeo from '../components/PageSeo';
 import { translations } from '../translations/translations';
 import { legalTitleSx, legalSectionHeadingSx, legalBodySx, legalBodySecondarySx } from '../styles/legalPageTypography';
 
@@ -14,6 +15,7 @@ export default function Returns() {
 
     return (
         <Container maxWidth="md" sx={{ py: 4, mt: 0 }}>
+            <PageSeo title={t.returnsTitle} path="/returns" noindex />
             <Paper elevation={3} sx={{ p: 4, borderRadius: 2, direction: isHebrew ? 'rtl' : 'ltr' }}>
                 <Typography color="rgb(229, 90, 61)" variant="h3" component="h1" align="center" sx={legalTitleSx}>
                     {t.returnsTitle}

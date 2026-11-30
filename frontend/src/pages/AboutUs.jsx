@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { Container, Typography, Box, Paper } from '@mui/material';
 import { useLanguage } from '../contexts/LanguageContext';
+import PageSeo from '../components/PageSeo';
 import { translations } from '../translations/translations';
 
 export default function AboutUs() {
@@ -13,6 +14,7 @@ export default function AboutUs() {
 
     return (
         <Container maxWidth="md" sx={{ py: 4, mt: 0 }}>
+            <PageSeo title={t.aboutUs} path="/about" />
             <Paper
                 elevation={3}
                 sx={{

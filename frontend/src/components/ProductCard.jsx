@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Link as RouterLink } from 'react-router-dom';
 import {
   Card, CardMedia, CardContent, Box, Button
 } from '@mui/material';
@@ -113,13 +113,18 @@ export default function ProductCard({ product, onAddToCart, allProducts = null }
     };
   }, []);
 
-  const handleCardClick = () => {
-    navigate(getProductPath(product, allProducts));
+  const productPath = getProductPath(product, allProducts);
+
+  const handleCardClick = (e) => {
+    // Clicks on the real <a href> (image area) are handled by the link itself
+    // (incl. ctrl/cmd-click → new tab); don't navigate a second time.
+    if (e?.target?.closest?.('a')) return;
+    navigate(productPath);
   };
 
   const handleLearnMoreClick = (e) => {
     e.stopPropagation(); // Prevent card click when clicking Learn More
-    navigate(getProductPath(product, allProducts));
+    navigate(productPath);
   };
 
   // Stroke is centered on the path — place path so the stroke sits on the card edge
@@ -249,11 +254,17 @@ export default function ProductCard({ product, onAddToCart, allProducts = null }
             <CardGiftcardIcon sx={{ fontSize: { xs: 18, sm: 20, md: 24 } }} />
           </Box>
         ) : null}
+        {/* Real <a href> so search engines can crawl product pages from the home page */}
         <Box
+          component={RouterLink}
+          to={productPath}
           sx={{
             position: 'absolute',
             inset: 0,
-            overflow: 'hidden'
+            overflow: 'hidden',
+            display: 'block',
+            color: 'inherit',
+            textDecoration: 'none'
           }}
         >
           <CardMedia
