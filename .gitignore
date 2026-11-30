@@ -92,3 +92,6 @@ jspm_packages/
 
 # TernJS port file
 .tern-port
+
+# Image WebP migration backups (local only)
+.image-migration-backup/

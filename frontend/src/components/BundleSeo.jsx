@@ -69,7 +69,7 @@ export default function BundleSeo({ bundle }) {
             firstProduct?.homepageimage;
         const imageUrl = imagePath
             ? getImageUrl(imagePath)
-            : `${SITE_URL}/mikdash.jpg`;
+            : 'https://cdn.bmikdash.com/products/1-ariel-hamikdash-kit/homepage/mikdash.jpg';
         const absoluteImage = String(imageUrl || '').startsWith('http')
             ? imageUrl
             : `${SITE_URL.replace(/\/$/, '')}${String(imageUrl || '').startsWith('/') ? '' : '/'}${imageUrl || ''}`;

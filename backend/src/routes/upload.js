@@ -2,8 +2,9 @@ const express = require('express');
 const router = express.Router();
 const rateLimit = require('express-rate-limit');
 const multer = require('multer');
-const { storageController } = require('../config/database');
+const { storageController, databaseController } = require('../config/database');
 const { requireAuth } = require('../middleware/authMiddleware');
+const { isManagedUploadKey } = require('../utils/storageKeys');
 
 // --- Constants (security) ---
 const MAX_IMAGE_SIZE_BYTES = 10 * 1024 * 1024;  // 10MB
@@ -52,6 +53,27 @@ function validatePresignBody(body) {
     return { ok: true };
 }
 
+/**
+ * Where should this upload go? Client sends only the image's role (folder) and,
+ * for product images, the product id / color name. The product is looked up in
+ * the DB so its folder name comes from trusted data. Never throws.
+ */
+async function resolveKeyOptions(src) {
+    const body = src || {};
+    const folder = typeof body.folder === 'string' ? body.folder.slice(0, 40) : '';
+    const colorName = typeof body.colorName === 'string' ? body.colorName.slice(0, 80) : '';
+    let product = null;
+    const productId = Number(body.productId);
+    if (Number.isInteger(productId) && productId > 0) {
+        try {
+            product = await databaseController.getProductById(productId);
+        } catch (_) {
+            product = null;
+        }
+    }
+    return { folder, colorName, product: product || null };
+}
+
 // Presigned upload: authenticated only; short-lived PUT URL; backend generates key; type/size validated.
 // R2 CORS must allow only your app origin and methods PUT, GET (no wildcard in production).
 router.post('/presign', requireAuth, presignLimiter, async (req, res) => {
@@ -62,7 +84,8 @@ router.post('/presign', requireAuth, presignLimiter, async (req, res) => {
         }
         const { contentType } = req.body;
         const userId = req.admin?.username || 'admin';
-        const { uploadUrl, publicUrl, key } = await storageController.getPresignedPutUrlSecure(userId, contentType);
+        const keyOptions = await resolveKeyOptions(req.body);
+        const { uploadUrl, publicUrl, key } = await storageController.getPresignedPutUrlSecure(userId, contentType, keyOptions);
         res.json({ success: true, uploadUrl, publicUrl, key });
     } catch (error) {
         console.error('❌ Presign error:', error);
@@ -90,7 +113,8 @@ router.post('/proxy', requireAuth, presignLimiter, (req, res, next) => {
         const maxSize = isVideo ? MAX_VIDEO_SIZE_BYTES : MAX_IMAGE_SIZE_BYTES;
         if (size > maxSize) return res.status(400).json({ success: false, error: isVideo ? 'Video size must be at most 100MB' : 'Image size must be at most 10MB' });
         const userId = req.admin?.username || 'admin';
-        const { publicUrl, key } = await storageController.uploadFromBuffer(userId, buffer, mimetype);
+        const keyOptions = await resolveKeyOptions(req.body);
+        const { publicUrl, key } = await storageController.uploadFromBuffer(userId, buffer, mimetype, keyOptions);
         res.json({ success: true, publicUrl, key });
     } catch (error) {
         console.error('❌ Proxy upload error:', error);
@@ -106,9 +130,7 @@ router.post('/confirm', requireAuth, async (req, res) => {
             return res.status(400).json({ success: false, error: 'key, size, and mimeType are required' });
         }
         const userId = req.admin?.username || 'admin';
-        const sanitizedUserId = String(userId).replace(/[^a-zA-Z0-9_-]/g, '_').slice(0, 64);
-        const expectedPrefix = `uploads/${sanitizedUserId}/`;
-        if (!key.startsWith(expectedPrefix)) {
+        if (!isManagedUploadKey(key, userId)) {
             return res.status(403).json({ success: false, error: 'Key does not belong to your uploads' });
         }
         res.json({ success: true });

@@ -12,7 +12,7 @@ const router = express.Router();
 const newsletterService = new NewsletterService();
 
 const UNSUBSCRIBE_IMAGE =
-    'https://cdn.bmikdash.com/moshe-bateva.png';
+    'https://cdn.bmikdash.com/products/5-moshe-in-the-basket/homepage/moshe-bateva.png';
 
 function homeUrl() {
     return siteOrigin();

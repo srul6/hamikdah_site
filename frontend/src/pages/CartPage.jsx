@@ -85,7 +85,7 @@ function CartPageProductCard({ item, isHebrew, t, onRemove, onUpdateQuantity }) 
                     image={
                         (item.selectedColor && item.selectedColor.mainImage)
                             ? item.selectedColor.mainImage
-                            : (item.homepageimage || '/logo.png')
+                            : (item.homepageimage || '/logo.webp')
                     }
                     alt={displayName}
                     sx={{

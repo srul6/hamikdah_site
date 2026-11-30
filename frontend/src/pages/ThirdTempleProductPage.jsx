@@ -28,8 +28,8 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const TEXT_SECTION_IMAGE = 'https://cdn.bmikdash.com/3mikdash_5.jpeg';
-const HERO_IMAGE = '/3th_mikdash_white.png';
+const TEXT_SECTION_IMAGE = 'https://cdn.bmikdash.com/products/3-the-third-temple/gallery/3mikdash_5.webp';
+const HERO_IMAGE = '/3th_mikdash_white.webp';
 const LOGO_IMAGE = '/3th_mikdash_logo.webp';
 
 /** Light blue accent: highlighted words, borders and outline buttons. */

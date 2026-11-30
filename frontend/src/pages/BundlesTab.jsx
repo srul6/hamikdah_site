@@ -460,7 +460,7 @@ export default function BundlesTab() {
 
           <Typography variant="subtitle2">תמונת כרטיס (אופציונלי)</Typography>
           <ImageUploader
-            folder="homepage"
+            folder="bundles"
             value={form.image || null}
             onChange={(url) => setForm({ ...form, image: url || '' })}
             helperText="השאירו ריק כדי לייצר אוטומטית את תמונת הכרטיס מתמונות המוצרים"

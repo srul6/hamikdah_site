@@ -251,12 +251,14 @@ class NewsletterService {
 
         const list = picked.length >= 4 ? picked : all.slice(0, 4);
 
-        return list.map((product) => {
+        const { emailSafeImageUrl } = require('../utils/emailSafeImage');
+        return Promise.all(list.map(async (product) => {
             const slug = getProductSlug(product, all);
             const rawImage = product.homepageimage || product.homepageImage || '';
             const imageUrl = getStorageUrl(rawImage) || '';
             // Avoid cache-busting query in emails (some clients break on ?t=)
-            const cleanImage = String(imageUrl).replace(/\?t=\d+$/, '');
+            // and prefer the JPG/PNG original — Outlook can't display WebP.
+            const cleanImage = await emailSafeImageUrl(String(imageUrl).replace(/\?t=\d+$/, ''));
             const priceNum = parseFloat(product.price);
             return {
                 nameHe: product.name_he || product.name_en || '',
@@ -265,7 +267,7 @@ class NewsletterService {
                 imageUrl: cleanImage,
                 url: `${origin}/product/${encodeURIComponent(slug)}`
             };
-        });
+        }));
     }
 
     async _insertInactiveCouponWithRetry(client, subscriberId) {

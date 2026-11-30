@@ -1,6 +1,7 @@
 const https = require('https');
 const crypto = require('crypto');
 const { S3Client, PutObjectCommand, DeleteObjectCommand, GetObjectCommand } = require('@aws-sdk/client-s3');
+const { buildUploadKey } = require('../utils/storageKeys');
 const { getSignedUrl } = require('@aws-sdk/s3-request-presigner');
 const { NodeHttpHandler } = require('@smithy/node-http-handler');
 
@@ -77,14 +78,13 @@ class StorageController {
     }
 
     /**
-     * Generate a presigned PUT-only URL. Key is always server-generated: uploads/{userId}/{uuid}.{ext}.
+     * Generate a presigned PUT-only URL. Key is always server-generated (see utils/storageKeys.js):
+     * products/<id>-<name>/<role>/{uuid}.{ext}, reviews/…, gifts/…, or uploads/{userId}/… for unknown folders.
      * Content-Type is enforced in the signature so the client cannot change MIME type.
      */
-    async getPresignedPutUrlSecure(userId, contentType) {
+    async getPresignedPutUrlSecure(userId, contentType, keyOptions = {}) {
         const ext = ALLOWED_MIME_TO_EXT[contentType] || 'bin';
-        const sanitizedUserId = String(userId).replace(/[^a-zA-Z0-9_-]/g, '_').slice(0, 64) || 'anonymous';
-        const uuid = crypto.randomUUID();
-        const key = `uploads/${sanitizedUserId}/${uuid}.${ext}`;
+        const key = buildUploadKey({ ...keyOptions, userId, ext, uuid: crypto.randomUUID() });
 
         const command = new PutObjectCommand({
             Bucket: BUCKET_NAME,
@@ -108,11 +108,9 @@ class StorageController {
      * @param {string} contentType
      * @returns {Promise<{ publicUrl: string, key: string }>}
      */
-    async uploadFromBuffer(userId, buffer, contentType) {
+    async uploadFromBuffer(userId, buffer, contentType, keyOptions = {}) {
         const ext = ALLOWED_MIME_TO_EXT[contentType] || 'bin';
-        const sanitizedUserId = String(userId).replace(/[^a-zA-Z0-9_-]/g, '_').slice(0, 64) || 'anonymous';
-        const uuid = crypto.randomUUID();
-        const key = `uploads/${sanitizedUserId}/${uuid}.${ext}`;
+        const key = buildUploadKey({ ...keyOptions, userId, ext, uuid: crypto.randomUUID() });
         const command = new PutObjectCommand({
             Bucket: BUCKET_NAME,
             Key: key,

@@ -181,7 +181,7 @@ export default function HomepageTextTab() {
               value={form.imageUrl}
               onChange={(url) => setField('imageUrl', url || '')}
               helperText="Shown to the left of the text on desktop. Delete to remove. Leave empty for text-only layout."
-              folder="homepage"
+              folder="homepage-text"
             />
             <TextField
               label="Image description (Hebrew)"

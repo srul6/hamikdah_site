@@ -807,12 +807,12 @@ export default function MikdashProductPage({ onAddToCart, product: productProp =
 
     // Product gallery images - stored in public/2mikdash_product_images/
     const productGalleryImages = [
-        '/2mikdash_product_images/candle.png',
-        '/2mikdash_product_images/hamikdash.png',
-        '/2mikdash_product_images/kruvim.png',
-        '/2mikdash_product_images/lehem.png',
-        '/2mikdash_product_images/pnimi.png',
-        '/2mikdash_product_images/hamikdash2.png'
+        '/2mikdash_product_images/candle.webp',
+        '/2mikdash_product_images/hamikdash.webp',
+        '/2mikdash_product_images/kruvim.webp',
+        '/2mikdash_product_images/lehem.webp',
+        '/2mikdash_product_images/pnimi.webp',
+        '/2mikdash_product_images/hamikdash2.webp'
         // Add more images as needed
     ];
 
@@ -1523,7 +1523,7 @@ export default function MikdashProductPage({ onAddToCart, product: productProp =
                                 <Box
                                     component="img"
                                     className="gil-snake-img"
-                                    src="/gil_image.jpg"
+                                    src="/gil_image.webp"
                                     alt={isHebrew ? 'ילד משחק עם דגם המקדש' : 'Child playing with Temple model'}
                                     sx={{
                                         display: 'block',

@@ -392,7 +392,7 @@ export default function PaymentSuccess() {
                 >
                     <Box
                         component="img"
-                        src={`${process.env.PUBLIC_URL || ''}/confetti.png`}
+                        src={`${process.env.PUBLIC_URL || ''}/confetti.webp`}
                         alt=""
                         aria-hidden
                         sx={{

@@ -83,7 +83,7 @@ export default function HeroSection({ products = [] }) {
             >
                 <Box
                     component="img"
-                    src="/miluim.jpeg"
+                    src="/miluim.webp"
                     alt="Miluim"
                     sx={{
                         width: { xs: '180px', sm: '220px', md: '400px', lg: '400px' },

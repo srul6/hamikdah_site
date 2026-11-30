@@ -451,7 +451,7 @@ export default function Navbar({ cartCount, cart, onRemoveFromCart, onUpdateQuan
                         >
                             <Box
                                 component="img"
-                                src="/logo.png"
+                                src="/logo.webp"
                                 alt="Store"
                                 sx={{
                                     height: '30px',
@@ -1186,7 +1186,7 @@ export default function Navbar({ cartCount, cart, onRemoveFromCart, onUpdateQuan
                                                                 src={
                                                                     (item.selectedColor && item.selectedColor.mainImage)
                                                                         ? item.selectedColor.mainImage
-                                                                        : (item.homepageimage || '/logo.png')
+                                                                        : (item.homepageimage || '/logo.webp')
                                                                 }
                                                                 alt={getCartItemDisplayName(item, isHebrew)}
                                                                 style={{

@@ -60,7 +60,7 @@ export default function ProductSeo({ product, allProducts = null }) {
         const pathForUrl = path.startsWith('/') ? path : `/${path}`;
         const canonicalUrl = `${SITE_URL.replace(/\/$/, '')}${pathForUrl}`;
         const imagePath = product.homepageImage || product.homepageimage;
-        const imageUrl = imagePath ? getImageUrl(imagePath) : `${SITE_URL}/mikdash.jpg`;
+        const imageUrl = imagePath ? getImageUrl(imagePath) : 'https://cdn.bmikdash.com/products/1-ariel-hamikdash-kit/homepage/mikdash.jpg';
         const absoluteImage = imageUrl.startsWith('http')
             ? imageUrl
             : `${SITE_URL.replace(/\/$/, '')}${imageUrl.startsWith('/') ? '' : '/'}${imageUrl}`;

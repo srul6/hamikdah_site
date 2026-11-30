@@ -52,7 +52,7 @@
     <meta property="og:title" content="חנות המקדש | ערכות לילדים ומוצרים יהודיים" />
     <meta property="og:description"
         content="ערכות בית המקדש לילדים, מיני מקדש, קופות צדקה, פמוט לשבת ועוד. משלוח לכל הארץ." />
-    <meta property="og:image" content="https://cdn.bmikdash.com/mikdash.jpg" />
+    <meta property="og:image" content="https://cdn.bmikdash.com/products/1-ariel-hamikdash-kit/homepage/mikdash.jpg" />
     <meta property="og:locale" content="he_IL" />
     <meta property="og:site_name" content="חנות המקדש" />
 
@@ -61,10 +61,39 @@
     <meta name="twitter:title" content="חנות המקדש | ערכות לילדים ומוצרים יהודיים" />
     <meta name="twitter:description"
         content="ערכת בית המקדש לילדים, מיני מקדש, קופות צדקה, פמוט לשבת ועוד. משלוח לכל הארץ." />
-    <meta name="twitter:image" content="https://cdn.bmikdash.com/mikdash.jpg" />
+    <meta name="twitter:image" content="https://cdn.bmikdash.com/products/1-ariel-hamikdash-kit/homepage/mikdash.jpg" />
 
     <!-- Canonical -->
     <link rel="canonical" href="https://bmikdash.com" />
+
+    <!-- Site name + organization (helps Google show "חנות המקדש" as the site name) -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "WebSite",
+                "@id": "https://bmikdash.com/#website",
+                "url": "https://bmikdash.com/",
+                "name": "חנות המקדש",
+                "alternateName": ["Hamikdash Store", "bmikdash"],
+                "inLanguage": "he-IL",
+                "publisher": { "@id": "https://bmikdash.com/#organization" }
+            },
+            {
+                "@type": "Organization",
+                "@id": "https://bmikdash.com/#organization",
+                "name": "חנות המקדש",
+                "alternateName": "Hamikdash Store",
+                "url": "https://bmikdash.com/",
+                "logo": "https://bmikdash.com/logo.webp",
+                "sameAs": [
+                    "https://www.instagram.com/b_mikdash/"
+                ]
+            }
+        ]
+    }
+    </script>
 
 </head>
 

@@ -1861,6 +1861,7 @@ export default function AdminPanel() {
                         onChange={(url) => handleInputChange('homepageimage', url)}
                         helperText="Main image shown on the product listing page (drag & drop or click to upload)"
                         folder="homepage"
+                        productId={editingProduct?.id}
                       />
                     </Grid>
                     <Grid item xs={12}>
@@ -1870,6 +1871,7 @@ export default function AdminPanel() {
                         onChange={(urls) => handleInputChange('extraimages', urls)}
                         helperText="Additional product images - drag & drop multiple images at once"
                         folder="gallery"
+                        productId={editingProduct?.id}
                         multiple={true}
                       />
                     </Grid>
@@ -1906,6 +1908,7 @@ export default function AdminPanel() {
                       onChange={(urls) => handleInputChange('desktop_hero_images', urls)}
                       helperText="Upload 2 images for the desktop hero section (left and right squares)"
                       folder="hero"
+                        productId={editingProduct?.id}
                       multiple={true}
                     />
                   </Grid>
@@ -1948,6 +1951,7 @@ export default function AdminPanel() {
                     <ImageUploader
                       label="תמונה"
                       folder="included"
+                        productId={editingProduct?.id}
                       value={item.image || ''}
                       onChange={(url) => {
                         const next = Array.isArray(url) ? url[0] || '' : url || '';
@@ -2082,6 +2086,7 @@ export default function AdminPanel() {
                     onChange={(urls) => handleInputChange('children_playing', urls)}
                     helperText="Multiple images and videos supported. Leave empty to hide the section."
                     folder="children"
+                        productId={editingProduct?.id}
                     multiple={true}
                     acceptVideos={true}
                   />
@@ -2167,6 +2172,8 @@ export default function AdminPanel() {
                               onChange={(url) => updateColor(index, 'mainImage', url)}
                               helperText="Main image for this color variation"
                               folder="colors"
+                              productId={editingProduct?.id}
+                              colorName={color.name_en || color.name || ''}
                             />
                           </Grid>
                           <Grid item xs={12}>
@@ -2176,6 +2183,8 @@ export default function AdminPanel() {
                               onChange={(urls) => updateColor(index, 'extraImages', urls)}
                               helperText="Additional images for this color variation"
                               folder="colors"
+                              productId={editingProduct?.id}
+                              colorName={color.name_en || color.name || ''}
                               multiple={true}
                             />
                           </Grid>

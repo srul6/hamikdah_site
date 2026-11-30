@@ -4,6 +4,7 @@ import CloudUploadIcon from '@mui/icons-material/CloudUpload';
 import DeleteIcon from '@mui/icons-material/Delete';
 import ImageIcon from '@mui/icons-material/Image';
 import { API_ENDPOINTS } from '../config';
+import { compressImageToWebp, formatBytes, BLOCKING_REASONS } from '../utils/compressImage';
 
 export default function ImageUploader({
     label,
@@ -12,12 +13,17 @@ export default function ImageUploader({
     helperText,
     folder = 'products',
     multiple = false,
-    acceptVideos = false
+    acceptVideos = false,
+    // Storage folder context (server builds the key): product the image belongs to, color variant name
+    productId = null,
+    colorName = ''
 }) {
     const [isDragging, setIsDragging] = useState(false);
     const [isUploading, setIsUploading] = useState(false);
     const [error, setError] = useState(null);
     const [uploadProgress, setUploadProgress] = useState(0);
+    const [isOptimizing, setIsOptimizing] = useState(false);
+    const [notice, setNotice] = useState(null);
     const fileInputRef = useRef(null);
 
     // Parse existing URLs - handle arrays, JSON-stringified arrays, or comma-separated strings
@@ -90,10 +96,41 @@ export default function ImageUploader({
         }
 
         setError(null);
+        setNotice(null);
         setIsUploading(true);
         setUploadProgress(0);
 
         try {
+            // Convert images to WebP in the browser before upload (original dimensions,
+            // gentle compression). Sequential on purpose: decoding many large photos at
+            // once can exhaust memory. Images that can't become WebP are NOT uploaded.
+            setIsOptimizing(true);
+            const preparedFiles = [];
+            let before = 0;
+            let after = 0;
+            let convertedCount = 0;
+            for (const original of validFiles) {
+                if (!original.type.startsWith('image/')) {
+                    preparedFiles.push(original);
+                    continue;
+                }
+                const result = await compressImageToWebp(original);
+                if (BLOCKING_REASONS.includes(result.reason)) {
+                    throw new Error(
+                        result.reason === 'no-webp-support'
+                            ? 'This browser cannot convert images to WebP (e.g. Safari). Please upload from Chrome, Edge or Firefox.'
+                            : `"${original.name}" could not be converted to WebP. Try saving it as JPG or PNG and upload again.`
+                    );
+                }
+                preparedFiles.push(result.file);
+                if (result.converted) {
+                    convertedCount += 1;
+                    before += result.originalSize;
+                    after += result.newSize;
+                }
+            }
+            setIsOptimizing(false);
+
             // Presigned upload: auth required; backend generates key and enforces type/size
             const uploadOne = async (file) => {
                 const contentType = file.type || 'application/octet-stream';
@@ -105,7 +142,10 @@ export default function ImageUploader({
                         headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify({
                             contentType,
-                            contentLength: file.size
+                            contentLength: file.size,
+                            folder,
+                            productId: productId ?? undefined,
+                            colorName: colorName || undefined
                         })
                     });
                 } catch (e) {
@@ -121,6 +161,10 @@ export default function ImageUploader({
                 // Try presigned PUT first; on SSL/network error, fall back to proxy (backend uploads to R2).
                 const tryProxyUpload = async () => {
                     const form = new FormData();
+                    // Text fields before the file so multer has them when it handles the upload
+                    form.append('folder', folder || '');
+                    if (productId != null) form.append('productId', String(productId));
+                    if (colorName) form.append('colorName', colorName);
                     form.append('file', file);
                     const res = await fetch(`${API_ENDPOINTS.upload}/proxy`, {
                         method: 'POST',
@@ -167,11 +211,11 @@ export default function ImageUploader({
             };
 
             if (multiple) {
-                const newUrls = await Promise.all(validFiles.map(uploadOne));
+                const newUrls = await Promise.all(preparedFiles.map(uploadOne));
                 const allUrls = [...existingUrls, ...newUrls];
                 onChange(allUrls);
             } else {
-                const publicUrl = await uploadOne(validFiles[0]);
+                const publicUrl = await uploadOne(preparedFiles[0]);
                 if (multiple) {
                     onChange([...existingUrls, publicUrl]);
                 } else {
@@ -180,6 +224,13 @@ export default function ImageUploader({
             }
 
             setUploadProgress(100);
+
+            if (convertedCount > 0) {
+                setNotice({
+                    severity: 'success',
+                    text: `Converted ${convertedCount} image${convertedCount > 1 ? 's' : ''} to WebP (original size kept): ${formatBytes(before)} → ${formatBytes(after)}`
+                });
+            }
         } catch (error) {
             console.error('Upload error:', error);
             let msg = error.message || 'Failed to upload image. Please try again.';
@@ -187,6 +238,7 @@ export default function ImageUploader({
             if (msg.includes('Authentication')) msg = 'Please log in to the admin panel and try again.';
             setError(msg);
         } finally {
+            setIsOptimizing(false);
             setTimeout(() => {
                 setIsUploading(false);
                 setUploadProgress(0);
@@ -357,7 +409,7 @@ export default function ImageUploader({
                             sx={{ color: 'rgba(229, 90, 61, 1)', mb: 1 }}
                         />
                         <Typography variant="body2" color="text.secondary">
-                            Uploading... {uploadProgress}%
+                            {isOptimizing ? 'Optimizing images...' : `Uploading... ${uploadProgress}%`}
                         </Typography>
                     </Box>
                 ) : !multiple && value ? (
@@ -444,6 +496,12 @@ export default function ImageUploader({
             {error && (
                 <Alert severity="error" sx={{ mt: 1 }} onClose={() => setError(null)}>
                     {error}
+                </Alert>
+            )}
+
+            {notice && !error && (
+                <Alert severity={notice.severity} sx={{ mt: 1 }} onClose={() => setNotice(null)}>
+                    {notice.text}
                 </Alert>
             )}
         </Box>
