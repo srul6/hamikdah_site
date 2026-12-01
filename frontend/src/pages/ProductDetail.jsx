@@ -464,6 +464,9 @@ export default function ProductDetail({
                   borderRadius: 2,
                   overflow: 'hidden',
                   boxShadow: '0 4px 12px rgba(0,0,0,0.1)',
+                  // Subtle frame, matching the main image
+                  border: '1px solid rgba(197, 60, 33, 0.35)',
+                  boxSizing: 'border-box',
                   cursor: 'pointer',
                   transition: 'transform 0.2s ease',
                   '&:hover': { transform: 'scale(1.02)' }
@@ -489,6 +492,10 @@ export default function ProductDetail({
             position: 'relative',
             overflow: 'hidden',
             borderRadius: 2,
+            // Subtle frame, matching the product name's frame
+            // Even softer on phones
+            border: { xs: '1px solid rgba(197, 60, 33, 0.25)', md: '1px solid rgba(197, 60, 33, 0.35)' },
+            boxSizing: 'border-box',
             cursor: 'pointer'
           }}
           {...buttonProps(() => openLightbox(0))}
@@ -532,6 +539,13 @@ export default function ProductDetail({
                 minHeight: 0,
                 flexShrink: 1,
                 mb: 3,
+                // Rounded frame around the vertical name
+                border: '1px solid rgba(197, 60, 33, 0.35)',
+                borderRadius: '999px',
+                px: 1,
+                py: 4,
+                boxSizing: 'border-box',
+                maxWidth: '100%',
                 color: '#c53c21',
                 fontWeight: 600,
                 fontSize: { md: '1.6rem', lg: '1.9rem' },
@@ -612,6 +626,10 @@ export default function ProductDetail({
                     borderRadius: 2,
                     overflow: 'hidden',
                     boxShadow: '0 4px 12px rgba(0,0,0,0.1)',
+                    // Subtle frame, matching the main image
+                    // Even softer on phones
+                    border: { xs: '1px solid rgba(197, 60, 33, 0.25)', md: '1px solid rgba(197, 60, 33, 0.35)' },
+                    boxSizing: 'border-box',
                     cursor: 'pointer',
                     transition: 'transform 0.2s ease',
                     display: 'flex',
