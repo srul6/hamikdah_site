@@ -435,8 +435,8 @@ export default function ProductDetail({
               display: { xs: 'none', md: 'flex' },
               flexDirection: 'column',
               alignItems: 'center',
-              // Swatches line up with the bottom edge of the main image
-              justifyContent: 'flex-end',
+              // Name at the top edge of the main image, swatches at its bottom edge
+              justifyContent: 'space-between',
               flexShrink: 0,
               width: 88,
               height: '65vh',
