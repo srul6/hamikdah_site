@@ -5,6 +5,7 @@ import { useLanguage } from '../contexts/LanguageContext';
 import { translations } from '../translations/translations';
 import { getImageUrl } from '../utils/imageUtils';
 import { getHomeSectionElementId, findHomeSectionElement } from '../config/homeSections';
+import { useReducedMotion } from '../contexts/AccessibilityContext';
 
 /** Layout + timing — single source of truth (also used for admin size hints). */
 export const PROMO_SLIDER_CONFIG = {
@@ -23,19 +24,6 @@ export const PROMO_SLIDER_CONFIG = {
 
 const DRAG_THRESHOLD = 40;
 const CLICK_SUPPRESS_PX = 8;
-
-function usePrefersReducedMotion() {
-  const [reduced, setReduced] = useState(false);
-  useEffect(() => {
-    if (typeof window === 'undefined' || !window.matchMedia) return undefined;
-    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const apply = () => setReduced(!!mq.matches);
-    apply();
-    mq.addEventListener?.('change', apply);
-    return () => mq.removeEventListener?.('change', apply);
-  }, []);
-  return reduced;
-}
 
 function SlideMedia({ slide, alt, isMobile }) {
   const src =
@@ -182,7 +170,7 @@ export default function PromoSlider({ slides = [] }) {
   const t = translations[language] || translations.HE;
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('md'));
-  const reducedMotion = usePrefersReducedMotion();
+  const reducedMotion = useReducedMotion();
 
   const list = Array.isArray(slides) ? slides.filter(Boolean) : [];
   const count = list.length;

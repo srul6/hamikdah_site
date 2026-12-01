@@ -1,8 +1,30 @@
-import React, { useEffect, useRef } from 'react';
-import { Card, CardMedia } from '@mui/material';
+import React, { useEffect, useRef, useState } from 'react';
+import { Card, CardMedia, IconButton } from '@mui/material';
+import PauseIcon from '@mui/icons-material/Pause';
+import PlayArrowIcon from '@mui/icons-material/PlayArrow';
+import { useLanguage } from '../contexts/LanguageContext';
+import { translations } from '../translations/translations';
+import { useReducedMotion } from '../contexts/AccessibilityContext';
 
 export default function VideoCard() {
   const cardRef = useRef(null);
+  const videoRef = useRef(null);
+  const { language } = useLanguage();
+  const t = translations[language] || translations.HE;
+  const reducedMotion = useReducedMotion();
+  // null = follow the default (play unless reduced motion); true/false = visitor's choice
+  const [userPaused, setUserPaused] = useState(null);
+  const paused = userPaused ?? reducedMotion;
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (paused) {
+      video.pause();
+    } else {
+      video.play()?.catch?.(() => {});
+    }
+  }, [paused]);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -51,6 +73,8 @@ export default function VideoCard() {
     >
       <CardMedia
         component="video"
+        ref={videoRef}
+        aria-hidden="true"
         sx={{
           width: '100%', // Full width - no padding needed
           height: '100%', // Full height - no padding needed
@@ -58,7 +82,7 @@ export default function VideoCard() {
           borderRadius: '15px', // More rounded corners
           display: 'block'
         }}
-        autoPlay
+        autoPlay={!paused}
         muted
         loop
         playsInline
@@ -66,6 +90,20 @@ export default function VideoCard() {
         <source src="/video.mp4" type="video/mp4" />
         Your browser does not support the video tag.
       </CardMedia>
+      <IconButton
+        onClick={() => setUserPaused(!paused)}
+        aria-label={paused ? t.a11yPlayVideo : t.a11yPauseVideo}
+        sx={{
+          position: 'absolute',
+          bottom: 12,
+          left: 12,
+          backgroundColor: 'rgba(0, 0, 0, 0.5)',
+          color: 'white',
+          '&:hover': { backgroundColor: 'rgba(0, 0, 0, 0.7)' }
+        }}
+      >
+        {paused ? <PlayArrowIcon /> : <PauseIcon />}
+      </IconButton>
     </Card>
   );
 } 

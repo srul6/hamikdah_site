@@ -15,6 +15,7 @@ import PromoSlider from '../components/PromoSlider';
 import { useLanguage } from '../contexts/LanguageContext';
 import { useBundles } from '../contexts/BundlesContext';
 import { translations } from '../translations/translations';
+import { visuallyHiddenSx } from '../utils/a11y';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -184,6 +185,7 @@ export default function Home({ onAddToCart, onAddBundle }) {
       minHeight: '100vh'
     }}>
       <BannerSlot placement="site_entry" />
+      <Box component="h1" sx={visuallyHiddenSx}>{t.a11yHomeHeading}</Box>
       {products.length === 0 ? (
         <Box sx={{
           display: 'flex',

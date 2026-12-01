@@ -26,6 +26,7 @@ import { useBundles } from '../contexts/BundlesContext';
 import BundleImage from './BundleImage';
 import BundleCartLine from './BundleCartLine';
 import { isBundleCartItem, cartHasUnavailableItems } from '../utils/bundleCart';
+import { buttonProps } from '../utils/a11y';
 
 // Add CSS animation for smooth slide-down
 const slideDownAnimation = `
@@ -189,6 +190,23 @@ export default function Navbar({ cartCount, cart, onRemoveFromCart, onUpdateQuan
             document.removeEventListener('mousedown', handleClickOutside);
             document.removeEventListener('touchstart', handleClickOutside);
         };
+    }, [isExpanded, isBundlesExpanded, isCartExpanded]);
+
+    // Escape closes the desktop dropdowns and returns focus to the button that opened them
+    useEffect(() => {
+        if (!isExpanded && !isBundlesExpanded && !isCartExpanded) return undefined;
+        const handleKeyDown = (event) => {
+            if (event.key !== 'Escape') return;
+            const opener = isExpanded ? buttonRef.current
+                : isBundlesExpanded ? bundlesButtonRef.current
+                    : cartButtonRef.current?.querySelector('button');
+            setIsExpanded(false);
+            setIsBundlesExpanded(false);
+            setIsCartExpanded(false);
+            opener?.focus?.();
+        };
+        document.addEventListener('keydown', handleKeyDown);
+        return () => document.removeEventListener('keydown', handleKeyDown);
     }, [isExpanded, isBundlesExpanded, isCartExpanded]);
 
     const handleProductsHover = () => {
@@ -452,7 +470,7 @@ export default function Navbar({ cartCount, cart, onRemoveFromCart, onUpdateQuan
                             <Box
                                 component="img"
                                 src="/logo.webp"
-                                alt="Store"
+                                alt={t.a11yLogo}
                                 sx={{
                                     height: '30px',
                                     width: '70px',
@@ -502,6 +520,7 @@ export default function Navbar({ cartCount, cart, onRemoveFromCart, onUpdateQuan
 
                                 {/* Separator */}
                                 <Typography
+                                    aria-hidden="true"
                                     variant="body1"
                                     sx={{
                                         color: '#86868b',
@@ -517,7 +536,10 @@ export default function Navbar({ cartCount, cart, onRemoveFromCart, onUpdateQuan
                                 <Box
                                     ref={buttonRef}
                                     onMouseEnter={handleProductsHover}
-                                    onClick={handleProductsClick}
+                                    {...buttonProps(handleProductsClick, {
+                                        'aria-haspopup': 'true',
+                                        'aria-expanded': isExpanded
+                                    })}
                                 >
                                     <Typography
                                         variant="body1"
@@ -540,6 +562,7 @@ export default function Navbar({ cartCount, cart, onRemoveFromCart, onUpdateQuan
                                     <>
                                         {/* Separator */}
                                         <Typography
+                                            aria-hidden="true"
                                             variant="body1"
                                             sx={{
                                                 color: '#86868b',
@@ -555,7 +578,10 @@ export default function Navbar({ cartCount, cart, onRemoveFromCart, onUpdateQuan
                                         <Box
                                             ref={bundlesButtonRef}
                                             onMouseEnter={handleBundlesHover}
-                                            onClick={handleBundlesClick}
+                                            {...buttonProps(handleBundlesClick, {
+                                                'aria-haspopup': 'true',
+                                                'aria-expanded': isBundlesExpanded
+                                            })}
                                         >
                                             <Typography
                                                 variant="body1"
@@ -578,6 +604,7 @@ export default function Navbar({ cartCount, cart, onRemoveFromCart, onUpdateQuan
 
                                 {/* Separator */}
                                 <Typography
+                                    aria-hidden="true"
                                     variant="body1"
                                     sx={{
                                         color: '#86868b',
@@ -611,6 +638,7 @@ export default function Navbar({ cartCount, cart, onRemoveFromCart, onUpdateQuan
 
                                 {/* Separator — same visibility as other nav delimiters */}
                                 <Typography
+                                    aria-hidden="true"
                                     variant="body1"
                                     sx={{
                                         color: '#86868b',
@@ -626,7 +654,7 @@ export default function Navbar({ cartCount, cart, onRemoveFromCart, onUpdateQuan
                                 {/* Newsletter */}
                                 <Typography
                                     variant="body1"
-                                    onClick={openNewsletterModal}
+                                    {...buttonProps(openNewsletterModal)}
                                     sx={{
                                         color: '#1d1d1f',
                                         fontSize: { xs: '1rem', sm: '1.1rem', md: '1.2rem', lg: '1.4rem' },
@@ -643,6 +671,7 @@ export default function Navbar({ cartCount, cart, onRemoveFromCart, onUpdateQuan
 
                                 {/* Separator */}
                                 <Typography
+                                    aria-hidden="true"
                                     variant="body1"
                                     sx={{
                                         color: '#86868b',
@@ -676,6 +705,7 @@ export default function Navbar({ cartCount, cart, onRemoveFromCart, onUpdateQuan
 
                                 {/* Separator */}
                                 <Typography
+                                    aria-hidden="true"
                                     variant="body1"
                                     sx={{
                                         color: '#86868b',
@@ -690,7 +720,10 @@ export default function Navbar({ cartCount, cart, onRemoveFromCart, onUpdateQuan
 
                                 {/* Language Switcher */}
                                 <Typography
-                                    onClick={toggleLanguage}
+                                    {...buttonProps(toggleLanguage, {
+                                        'aria-label': t.a11ySwitchLanguage,
+                                        lang: isHebrew ? 'en' : 'he'
+                                    })}
                                     variant="body1"
                                     sx={{
                                         color: '#1d1d1f',
@@ -715,6 +748,8 @@ export default function Navbar({ cartCount, cart, onRemoveFromCart, onUpdateQuan
                         {isMobile && isHebrew && (
                             <IconButton
                                 onClick={isMobileSubPage ? handleBackToMainMenu : handleMobileMenuToggle}
+                                aria-label={isMobileMenuOpen ? (isMobileSubPage ? t.a11yBack : t.a11yCloseMenu) : t.a11yOpenMenu}
+                                aria-expanded={isMobileMenuOpen}
                                 sx={{
                                     color: 'rgba(173, 153, 103, 0.9)',
                                     transition: 'color 0.2s ease',
@@ -738,8 +773,10 @@ export default function Navbar({ cartCount, cart, onRemoveFromCart, onUpdateQuan
                         {/* Cart Icon - Hidden when mobile menu is open */}
                         {(!isMobile || !isMobileMenuOpen) && (
                             isMobile ? (
-                                <Link to="/cart" style={{ textDecoration: 'none', color: 'inherit' }}>
-                                    <IconButton
+                                <IconButton
+                                        component={Link}
+                                        to="/cart"
+                                        aria-label={t.a11yCartWithCount.replace('{count}', cartCount)}
                                         disableRipple
                                         sx={{
                                             color: 'rgba(173, 153, 103, 0.9)',
@@ -755,7 +792,6 @@ export default function Navbar({ cartCount, cart, onRemoveFromCart, onUpdateQuan
                                             <ShoppingCartIcon />
                                         </Badge>
                                     </IconButton>
-                                </Link>
                             ) : (
                                 <Box
                                     ref={cartButtonRef}
@@ -764,6 +800,9 @@ export default function Navbar({ cartCount, cart, onRemoveFromCart, onUpdateQuan
                                     style={{ textDecoration: 'none', color: 'inherit' }}
                                 >
                                     <IconButton
+                                        aria-label={t.a11yCartWithCount.replace('{count}', cartCount)}
+                                        aria-haspopup="true"
+                                        aria-expanded={isCartExpanded}
                                         disableRipple
                                         sx={{
                                             color: 'rgba(173, 153, 103, 0.9)',
@@ -787,6 +826,8 @@ export default function Navbar({ cartCount, cart, onRemoveFromCart, onUpdateQuan
                         {isMobile && !isHebrew && (
                             <IconButton
                                 onClick={isMobileSubPage ? handleBackToMainMenu : handleMobileMenuToggle}
+                                aria-label={isMobileMenuOpen ? (isMobileSubPage ? t.a11yBack : t.a11yCloseMenu) : t.a11yOpenMenu}
+                                aria-expanded={isMobileMenuOpen}
                                 sx={{
                                     color: 'rgba(173, 153, 103, 0.9)',
                                     transition: 'color 0.2s ease',
@@ -1080,7 +1121,7 @@ export default function Navbar({ cartCount, cart, onRemoveFromCart, onUpdateQuan
                                 <Box
                                     component="img"
                                     src="/empty_bag.webp"
-                                    alt="Empty cart"
+                                    alt=""
                                     sx={{
                                         width: '80px',
                                         height: 'auto',
@@ -1116,6 +1157,7 @@ export default function Navbar({ cartCount, cart, onRemoveFromCart, onUpdateQuan
                                                 <IconButton
                                                     size="small"
                                                     onClick={() => handleQuantityChange(item.uniqueId || item.id, item.quantity - 1)}
+                                                    aria-label={t.a11yDecreaseQty}
                                                     sx={{
                                                         width: 20,
                                                         height: 20,
@@ -1131,6 +1173,7 @@ export default function Navbar({ cartCount, cart, onRemoveFromCart, onUpdateQuan
                                                 <IconButton
                                                     size="small"
                                                     onClick={() => handleQuantityChange(item.uniqueId || item.id, item.quantity + 1)}
+                                                    aria-label={t.a11yIncreaseQty}
                                                     sx={{
                                                         width: 20,
                                                         height: 20,
@@ -1146,6 +1189,7 @@ export default function Navbar({ cartCount, cart, onRemoveFromCart, onUpdateQuan
                                             <IconButton
                                                 size="small"
                                                 onClick={() => onRemoveFromCart(item.uniqueId || item.id)}
+                                                aria-label={t.a11yRemoveItem}
                                                 sx={{
                                                     color: '#999',
                                                     '&:hover': { color: 'rgba(199, 61, 34, 1)' }
@@ -1491,10 +1535,10 @@ export default function Navbar({ cartCount, cart, onRemoveFromCart, onUpdateQuan
 
                                     {/* Newsletter */}
                                     <ListItem
-                                        onClick={() => {
+                                        {...buttonProps(() => {
                                             handleMobileMenuClose();
                                             openNewsletterModal();
-                                        }}
+                                        })}
                                         sx={{
                                             borderRadius: 0,
                                             backgroundColor: 'transparent',

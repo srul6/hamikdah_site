@@ -348,6 +348,7 @@ export default function BundlePage({ onAddBundle }) {
         >
           <Typography
             variant="h3"
+            component="h1"
             sx={{
               fontWeight: 600,
               color: '#1d1d1f',

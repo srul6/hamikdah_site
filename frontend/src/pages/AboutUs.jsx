@@ -26,7 +26,7 @@ export default function AboutUs() {
                     mx: { xs: 0, sm: 'auto' },
                 }}
             >
-                <Typography variant="h3" sx={{ fontWeight: 600, color: 'rgb(229, 90, 61)', mb: 2.5, textAlign: 'center', fontSize: { xs: '1.85rem', sm: '2.25rem', md: '2.75rem' }, lineHeight: 1.25 }}>
+                <Typography variant="h3" component="h1" sx={{ fontWeight: 600, color: 'rgb(229, 90, 61)', mb: 2.5, textAlign: 'center', fontSize: { xs: '1.85rem', sm: '2.25rem', md: '2.75rem' }, lineHeight: 1.25 }}>
                     {isHebrew ? 'קצת עלינו' : 'About Us'}
                 </Typography>
 

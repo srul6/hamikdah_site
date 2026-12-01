@@ -196,7 +196,7 @@ app.get('/sitemap.xml', async (req, res) => {
         const slugMap = buildProductSlugMap(list);
 
         // Legal pages (terms/returns/privacy) are noindex — keep them out of the sitemap
-        const staticPaths = ['/', '/about'];
+        const staticPaths = ['/', '/about', '/accessibility'];
         const urls = staticPaths.map((p) => ({
             loc: `${SITE_ORIGIN}${p === '/' ? '' : p}`,
             priority: p === '/' ? '1.0' : '0.6'

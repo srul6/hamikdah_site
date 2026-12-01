@@ -19,12 +19,16 @@ import PaymentFailure from './pages/PaymentFailure';
 import PaymentCancel from './pages/PaymentCancel';
 import NewsletterVerifyPage from './pages/NewsletterVerifyPage';
 import NewsletterUnsubscribePage from './pages/NewsletterUnsubscribePage';
+import AccessibilityStatement from './pages/AccessibilityStatement';
 
 import Navbar from './components/Navbar';
 import AnnouncementBar from './components/AnnouncementBar';
 import SiteHeader from './components/SiteHeader';
 import Footer from './components/Footer';
 import WhatsAppFloatingButton from './components/WhatsAppFloatingButton';
+import AccessibilityMenu from './components/AccessibilityMenu';
+import SkipToContentLink from './components/SkipToContentLink';
+import { AccessibilityProvider } from './contexts/AccessibilityContext';
 import ClarityAnalytics from './analytics/ClarityAnalytics';
 import MetaPixelAnalytics from './analytics/MetaPixelAnalytics';
 import GA4Analytics from './analytics/GA4Analytics';
@@ -108,6 +112,7 @@ function AppContent() {
 
     return (
         <Box sx={{ display: 'flex', flexDirection: 'column', minHeight: '100vh', backgroundColor: 'rgba(245, 240, 227, 0.9)' }}>
+            <SkipToContentLink targetId="main-content" />
             <SiteHeader>
                 <AnnouncementBar />
                 <Navbar
@@ -119,7 +124,10 @@ function AppContent() {
             </SiteHeader>
             <Box
                 component="main"
+                id="main-content"
+                tabIndex={-1}
                 sx={{
+                    outline: 'none',
                     flex: 1,
                     display: 'flex',
                     flexDirection: 'column',
@@ -141,6 +149,7 @@ function AppContent() {
                     <Route path="/site-terms" element={<SiteTerms />} />
                     <Route path="/privacy" element={<PrivacyPolicy />} />
                     <Route path="/returns" element={<Returns />} />
+                    <Route path="/accessibility" element={<AccessibilityStatement />} />
                     <Route path="/payment" element={<GreenInvoicePayment />} />
                     <Route path="/payment/success" element={<PaymentSuccess />} />
                     <Route path="/payment/failure" element={<PaymentFailure />} />
@@ -151,6 +160,7 @@ function AppContent() {
             </Box>
             <Footer />
             <WhatsAppFloatingButton />
+            <AccessibilityMenu />
             <NewsletterModal />
         </Box>
     );
@@ -178,13 +188,13 @@ export default function App() {
                                             <Route
                                                 path="*"
                                                 element={(
-                                                    <>
+                                                    <AccessibilityProvider>
                                                         <ClarityAnalytics />
                                                         <MetaPixelAnalytics />
                                                         <GA4Analytics />
                                                         <AppContent />
                                                         <CookieConsentUI />
-                                                    </>
+                                                    </AccessibilityProvider>
                                                 )}
                                             />
                                         </Routes>

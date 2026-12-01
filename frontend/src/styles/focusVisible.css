@@ -1,0 +1,20 @@
+/*
+ * Keyboard focus marker (WCAG 2.4.7).
+ * :focus-visible only matches keyboard navigation on buttons and links, so
+ * mouse and touch users never see it. Text fields are left out: browsers match
+ * them on mouse clicks too, and MUI fields already show their own focus border.
+ * The dark outline with a light inner ring stays visible on the cream page, the
+ * red footer and dark images alike. !important beats the `outline: none` that
+ * some components set for mouse clicks.
+ */
+:focus-visible:not(input):not(textarea):not(select):not([contenteditable="true"]) {
+    outline: 3px solid #1d1d1f !important;
+    outline-offset: 2px !important;
+    box-shadow: 0 0 0 2px rgb(245, 240, 227) !important;
+}
+
+/* Programmatic focus targets (main content after "skip to content") need no ring */
+[tabindex="-1"]:focus-visible {
+    outline: none !important;
+    box-shadow: none !important;
+}

@@ -399,6 +399,7 @@ export default function CommentsSection() {
 
                                             <IconButton
                                                 onClick={() => handleVideoClick(comment.id)}
+                                                aria-label={playingVideos[comment.id] ? t.a11yPauseVideo : t.a11yPlayVideo}
                                                 sx={{
                                                     position: 'absolute',
                                                     top: '50%',

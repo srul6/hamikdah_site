@@ -7,6 +7,9 @@ import ThirdTempleProductPage from './ThirdTempleProductPage';
 import ProductSeo from '../components/ProductSeo';
 import { Container, CircularProgress, Typography, Button } from '@mui/material';
 import { Link as RouterLink } from 'react-router-dom';
+import { Box } from '@mui/material';
+import { useLanguage } from '../contexts/LanguageContext';
+import { visuallyHiddenSx } from '../utils/a11y';
 import { subscribe } from '../consent/consentManager';
 import { trackViewContent, resetViewContentDedupe } from '../analytics/metaTracking';
 import { trackGa4ViewItem, resetGa4ViewItemDedupe } from '../analytics/ga4Tracking';
@@ -23,6 +26,7 @@ import {
  * Resolves Hebrew SEO slug (or legacy numeric ID) → product → UI.
  */
 export default function ProductPageRouter({ onAddToCart }) {
+    const { isHebrew } = useLanguage();
     const { productSlug } = useParams();
     const [allProducts, setAllProducts] = useState([]);
     const [product, setProduct] = useState(null);
@@ -170,6 +174,10 @@ export default function ProductPageRouter({ onAddToCart }) {
     return (
         <>
             <ProductSeo product={product} allProducts={allProducts} />
+            {/* Page heading for screen readers and SEO; the design shows the name in other ways */}
+            <Box component="h1" sx={visuallyHiddenSx}>
+                {(isHebrew ? product.name_he : product.name_en) || product.name_he || product.name_en}
+            </Box>
             {showMikdash ? (
                 <MikdashProductPage product={product} onAddToCart={onAddToCart} />
             ) : showThirdTemple ? (

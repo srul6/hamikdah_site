@@ -11,6 +11,7 @@ import {
     isExternalAnnouncementUrl,
     isNewsletterUrl,
 } from '../utils/announcementLinks';
+import { useReducedMotion } from '../contexts/AccessibilityContext';
 
 const ROTATE_MS = 4500;
 const FADE_MS = 280;
@@ -77,23 +78,6 @@ const messageTextBaseSx = {
     whiteSpace: 'nowrap',
     verticalAlign: 'baseline',
 };
-
-function usePrefersReducedMotion() {
-    const [reduced, setReduced] = useState(() => {
-        if (typeof window === 'undefined' || !window.matchMedia) return false;
-        return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    });
-
-    useEffect(() => {
-        if (!window.matchMedia) return undefined;
-        const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
-        const onChange = () => setReduced(mq.matches);
-        mq.addEventListener?.('change', onChange);
-        return () => mq.removeEventListener?.('change', onChange);
-    }, []);
-
-    return reduced;
-}
 
 function useIsMobileAnnouncement() {
     const [isMobile, setIsMobile] = useState(() => {
@@ -303,7 +287,7 @@ function MessageBody({ msg, isHebrew, openNewsletterModal, naturalWidth }) {
 export default function AnnouncementBar() {
     const { isHebrew } = useLanguage();
     const { openNewsletterModal } = useNewsletter();
-    const reducedMotion = usePrefersReducedMotion();
+    const reducedMotion = useReducedMotion();
     const isMobile = useIsMobileAnnouncement();
     const [messages, setMessages] = useState(null);
     const [index, setIndex] = useState(0);

@@ -1,10 +1,23 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { Box, IconButton, Typography } from '@mui/material';
 import CloseIcon from '@mui/icons-material/Close';
 import ChevronLeftIcon from '@mui/icons-material/ChevronLeft';
 import ChevronRightIcon from '@mui/icons-material/ChevronRight';
+import { useLanguage } from '../contexts/LanguageContext';
+import { translations } from '../translations/translations';
 
 export default function Lightbox({ images, currentIndex, onClose, onNavigate }) {
+    const { language } = useLanguage();
+    const t = translations[language] || translations.HE;
+    const closeButtonRef = useRef(null);
+
+    // Move focus into the dialog when it opens and back to where it was on close
+    useEffect(() => {
+        const previouslyFocused = document.activeElement;
+        closeButtonRef.current?.focus();
+        return () => previouslyFocused?.focus?.();
+    }, []);
+
     useEffect(() => {
         const handleKeyDown = (e) => {
             if (e.key === 'Escape') {
@@ -34,6 +47,9 @@ export default function Lightbox({ images, currentIndex, onClose, onNavigate }) 
     return (
         <Box
             onClick={handleBackdropClick}
+            role="dialog"
+            aria-modal="true"
+            aria-label={t.a11yImageN.replace('{n}', currentIndex + 1)}
             sx={{
                 position: 'fixed',
                 top: 0,
@@ -50,7 +66,9 @@ export default function Lightbox({ images, currentIndex, onClose, onNavigate }) 
         >
             {/* Close Button */}
             <IconButton
+                ref={closeButtonRef}
                 onClick={onClose}
+                aria-label={t.a11yClose}
                 sx={{
                     position: 'absolute',
                     top: 20,
@@ -71,6 +89,7 @@ export default function Lightbox({ images, currentIndex, onClose, onNavigate }) 
                 <>
                     <IconButton
                         onClick={() => onNavigate('prev')}
+                        aria-label={t.a11yPrevImage}
                         disabled={currentIndex === 0}
                         sx={{
                             position: 'absolute',
@@ -92,6 +111,7 @@ export default function Lightbox({ images, currentIndex, onClose, onNavigate }) 
                     </IconButton>
                     <IconButton
                         onClick={() => onNavigate('next')}
+                        aria-label={t.a11yNextImage}
                         disabled={currentIndex === images.length - 1}
                         sx={{
                             position: 'absolute',
@@ -128,7 +148,7 @@ export default function Lightbox({ images, currentIndex, onClose, onNavigate }) 
             >
                 <img
                     src={images[currentIndex]}
-                    alt={`Image ${currentIndex + 1}`}
+                    alt={t.a11yImageN.replace('{n}', currentIndex + 1)}
                     style={{
                         maxWidth: '100%',
                         maxHeight: '100%',

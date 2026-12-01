@@ -192,6 +192,7 @@ function CartPageCardShell({
                             }}>
                                 <IconButton
                                     onClick={() => onUpdateQuantity(item.uniqueId || item.id, item.quantity - 1)}
+                                    aria-label={t.a11yDecreaseQty}
                                     disabled={item.quantity <= 1}
                                     size="small"
                                     sx={{ '&:hover': { color: ' #d8472a' } }}
@@ -210,6 +211,7 @@ function CartPageCardShell({
 
                                 <IconButton
                                     onClick={() => onUpdateQuantity(item.uniqueId || item.id, item.quantity + 1)}
+                                    aria-label={t.a11yIncreaseQty}
                                     size="small"
                                     sx={{ '&:hover': { color: '#d8472a' } }}
                                 >
@@ -251,6 +253,7 @@ function CartPageCardShell({
 
                                 <IconButton
                                     onClick={() => onRemove(item.uniqueId || item.id)}
+                                    aria-label={t.a11yRemoveItem}
                                     size="small"
                                     sx={{
                                         color: '#d8472a',
@@ -475,7 +478,7 @@ export default function CartPage({ cart, onRemove, onUpdateQuantity }) {
                     {t.cartPricesUpdated}
                 </Alert>
             )}
-            <Typography variant="h3" gutterBottom sx={{
+            <Typography variant="h3" component="h1" gutterBottom sx={{
                 textAlign: 'center',
                 mt: 2,
                 mb: 4,
@@ -551,6 +554,7 @@ export default function CartPage({ cart, onRemove, onUpdateQuantity }) {
 
                                             size="small"
                                             placeholder={t.enterCouponCode}
+                                            inputProps={{ 'aria-label': t.a11yCouponCode }}
                                             value={couponCode}
                                             onChange={(e) => setCouponCode(e.target.value)}
                                             onKeyPress={(e) => e.key === 'Enter' && handleApplyCoupon()}

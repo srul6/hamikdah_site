@@ -237,6 +237,7 @@ export default function Footer() {
                                 <IconButton
                                     component="a"
                                     href="https://www.facebook.com/share/1CGo7JT8ka/"
+                                    aria-label={t.a11yFacebook}
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     disableRipple
@@ -254,6 +255,7 @@ export default function Footer() {
                                 <IconButton
                                     component="a"
                                     href="https://www.instagram.com/b_mikdash/profilecard/?igsh=enMwZ21yZ3h4MGpt"
+                                    aria-label={t.a11yInstagram}
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     disableRipple
@@ -383,6 +385,18 @@ export default function Footer() {
                             }}
                         >
                             {returnsText}
+                        </Link>
+                        <Link
+                            component={RouterLink}
+                            to="/accessibility"
+                            sx={{
+                                color: 'rgb(245, 240, 227)',
+                                textDecoration: 'none',
+                                fontSize: '0.875rem',
+                                '&:hover': { color: '#222222' }
+                            }}
+                        >
+                            {t.a11yStatement}
                         </Link>
                         <Link
                             component="button"

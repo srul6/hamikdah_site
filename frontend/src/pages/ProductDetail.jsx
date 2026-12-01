@@ -22,6 +22,7 @@ import { getProductPath, isMikdashProduct as checkIsMikdashProduct } from '../ut
 import ChildrenPlayingSection from '../components/ChildrenPlayingSection';
 import PriceDisplay from '../components/PriceDisplay';
 import { computeProductPricing } from '../utils/productPricing';
+import { buttonProps } from '../utils/a11y';
 
 export default function ProductDetail({
   onAddToCart,
@@ -218,7 +219,7 @@ export default function ProductDetail({
             borderRadius: 2,
             cursor: 'pointer'
           }}
-          onClick={() => openLightbox(0)}
+          {...buttonProps(() => openLightbox(0))}
         >
           <CardMedia
             component="img"
@@ -267,7 +268,10 @@ export default function ProductDetail({
               {getCurrentImages().slice(1).map((img, idx) => (
                 <Card
                   key={idx}
-                  onClick={() => openLightbox(idx + 1)} // +1 because main image is at index 0
+                  // +1 because main image is at index 0
+                  {...buttonProps(() => openLightbox(idx + 1), {
+                    'aria-label': t.a11yImageN.replace('{n}', idx + 2)
+                  })}
                   sx={{
                     minWidth: { xs: 230, sm: 300, md: 400 },
                     height: { xs: 230, sm: 300, md: 400 }, // Reduced gallery height
@@ -358,7 +362,11 @@ export default function ProductDetail({
             {product.colors.map((color, index) => (
               <Box
                 key={index}
-                onClick={() => handleColorSelect(color)}
+                {...buttonProps(() => handleColorSelect(color), {
+                  'aria-pressed': selectedColor === color,
+                  'aria-label': (isHebrew ? (color.name_he || color.name_en) : (color.name_en || color.name_he))
+                    || `${t.colors} ${index + 1}`
+                })}
                 sx={{
                   position: 'relative',
                   cursor: 'pointer',
@@ -922,7 +930,7 @@ export default function ProductDetail({
               {relatedProducts.map(relatedProduct => (
                 <Card
                   key={relatedProduct.id}
-                  onClick={() => handleRelatedProductClick(relatedProduct)}
+                  {...buttonProps(() => handleRelatedProductClick(relatedProduct))}
                   sx={{
                     minWidth: { xs: 240, sm: 280 },
                     maxWidth: { xs: 240, sm: 280 },
