@@ -26,12 +26,12 @@ export default function AboutUs() {
                     mx: { xs: 0, sm: 'auto' },
                 }}
             >
-                <Typography variant="h3" component="h1" sx={{ fontWeight: 600, color: 'rgb(229, 90, 61)', mb: 2.5, textAlign: 'center', fontSize: { xs: '1.85rem', sm: '2.25rem', md: '2.75rem' }, lineHeight: 1.25 }}>
+                <Typography variant="h3" component="h1" sx={{ fontWeight: 600, color: '#c53c21', mb: 2.5, textAlign: 'center', fontSize: { xs: '1.85rem', sm: '2.25rem', md: '2.75rem' }, lineHeight: 1.25 }}>
                     {isHebrew ? 'קצת עלינו' : 'About Us'}
                 </Typography>
 
                 <Box sx={{ mb: 2.5 }}>
-                    <Typography variant="h5" sx={{ fontWeight: 600, color: 'rgb(229, 90, 61)', mb: 1, fontSize: { xs: '1.25rem', sm: '1.4rem', md: '1.5rem' }, lineHeight: 1.3 }}>
+                    <Typography variant="h5" sx={{ fontWeight: 600, color: '#c53c21', mb: 1, fontSize: { xs: '1.25rem', sm: '1.4rem', md: '1.5rem' }, lineHeight: 1.3 }}>
                         {isHebrew ? 'חנות המקדש' : 'Hamikdash Store'}
                     </Typography>
                     <Typography variant="body1" sx={{ mb: 1.25, lineHeight: 1.45, fontSize: { xs: '1.05rem', sm: '1.125rem', md: '1.2rem' } }}>
@@ -43,7 +43,7 @@ export default function AboutUs() {
                 </Box>
 
                 <Box sx={{ mb: 2.5 }}>
-                    <Typography variant="h5" sx={{ fontWeight: 600, color: 'rgb(229, 90, 61)', mb: 1, fontSize: { xs: '1.25rem', sm: '1.4rem', md: '1.5rem' }, lineHeight: 1.3 }}>
+                    <Typography variant="h5" sx={{ fontWeight: 600, color: '#c53c21', mb: 1, fontSize: { xs: '1.25rem', sm: '1.4rem', md: '1.5rem' }, lineHeight: 1.3 }}>
                         {isHebrew ? 'המשימה שלנו' : 'Our Mission'}
                     </Typography>
                     <Typography variant="body1" sx={{ mb: 1.25, lineHeight: 1.45, fontSize: { xs: '1.05rem', sm: '1.125rem', md: '1.2rem' } }}>
@@ -55,7 +55,7 @@ export default function AboutUs() {
                 </Box>
 
                 <Box sx={{ mb: 2.5 }}>
-                    <Typography variant="h5" sx={{ fontWeight: 600, color: 'rgb(229, 90, 61)', mb: 1, fontSize: { xs: '1.25rem', sm: '1.4rem', md: '1.5rem' }, lineHeight: 1.3 }}>
+                    <Typography variant="h5" sx={{ fontWeight: 600, color: '#c53c21', mb: 1, fontSize: { xs: '1.25rem', sm: '1.4rem', md: '1.5rem' }, lineHeight: 1.3 }}>
                         {isHebrew ? 'הערכים שלנו' : 'Our Values'}
                     </Typography>
                     <Typography variant="body1" sx={{ mb: 1.25, lineHeight: 1.45, fontSize: { xs: '1.05rem', sm: '1.125rem', md: '1.2rem' } }}>
@@ -67,7 +67,7 @@ export default function AboutUs() {
                 </Box>
 
                 <Box sx={{ mb: 2.5 }}>
-                    <Typography variant="h5" sx={{ fontWeight: 600, color: 'rgb(229, 90, 61)', mb: 1, fontSize: { xs: '1.25rem', sm: '1.4rem', md: '1.5rem' }, lineHeight: 1.3 }}>
+                    <Typography variant="h5" sx={{ fontWeight: 600, color: '#c53c21', mb: 1, fontSize: { xs: '1.25rem', sm: '1.4rem', md: '1.5rem' }, lineHeight: 1.3 }}>
                         {isHebrew ? 'צור קשר' : 'Contact Us'}
                     </Typography>
                     <Typography variant="body1" sx={{ mb: 0.25, lineHeight: 1.4, fontSize: { xs: '1.05rem', sm: '1.125rem', md: '1.2rem' } }}>

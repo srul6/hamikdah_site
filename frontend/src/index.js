@@ -16,11 +16,11 @@ const theme = createTheme({
             main: '#0071e3',
         },
         secondary: {
-            main: '#86868b',
+            main: '#66666b',
         },
         text: {
             primary: '#1d1d1f',
-            secondary: '#86868b',
+            secondary: '#66666b',
         },
         background: {
             default: '#ffffff',

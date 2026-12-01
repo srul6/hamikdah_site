@@ -39,7 +39,7 @@ export default function Footer() {
         <Box
             id="site-footer"
             sx={{
-                backgroundColor: 'rgba(229, 90, 61, 1)',
+                backgroundColor: '#c53c21',
                 borderTop: '1px solid #e0e0e0',
                 py: 4,
                 mt: 'auto',

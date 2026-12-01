@@ -54,7 +54,7 @@ export default function GiftSelectionPanel({
                 <Typography
                     sx={{
                         fontWeight: 700,
-                        color: '#d8472a',
+                        color: '#c53c21',
                         mb: 1.25,
                         fontSize: compact ? '0.9rem' : '0.98rem',
                         display: 'flex',
@@ -105,7 +105,7 @@ export default function GiftSelectionPanel({
                                     }}
                                 />
                             ) : (
-                                <CardGiftcardIcon sx={{ color: '#d8472a', fontSize: 36 }} />
+                                <CardGiftcardIcon sx={{ color: '#c53c21', fontSize: 36 }} />
                             )}
                         </Box>
                         <Typography
@@ -134,7 +134,7 @@ export default function GiftSelectionPanel({
             <GiftOrnamentLabel
                 sx={{ mb: 1.25 }}
                 typographySx={{
-                    color: '#d8472a',
+                    color: '#c53c21',
                     fontSize: compact ? '0.9rem' : '0.98rem'
                 }}
             >

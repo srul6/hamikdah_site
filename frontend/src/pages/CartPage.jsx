@@ -108,7 +108,7 @@ function CartPageCardShell({
         <Card sx={{
             mb: 2,
             backgroundColor: 'transparent',
-            border: '1px solid rgba(229, 90, 61, 1)',
+            border: '1px solid #c53c21',
             boxShadow: 'none',
             borderRadius: 2,
             overflow: 'hidden',
@@ -176,7 +176,7 @@ function CartPageCardShell({
                                             textDecoration: 'none',
                                             color: 'inherit',
                                             display: 'block',
-                                            '&:hover': { color: '#d8472a' }
+                                            '&:hover': { color: '#c53c21' }
                                         }}
                                     >
                                         {displayName}
@@ -195,7 +195,7 @@ function CartPageCardShell({
                                     aria-label={t.a11yDecreaseQty}
                                     disabled={item.quantity <= 1}
                                     size="small"
-                                    sx={{ '&:hover': { color: ' #d8472a' } }}
+                                    sx={{ '&:hover': { color: ' #c53c21' } }}
                                 >
                                     <RemoveIcon />
                                 </IconButton>
@@ -213,7 +213,7 @@ function CartPageCardShell({
                                     onClick={() => onUpdateQuantity(item.uniqueId || item.id, item.quantity + 1)}
                                     aria-label={t.a11yIncreaseQty}
                                     size="small"
-                                    sx={{ '&:hover': { color: '#d8472a' } }}
+                                    sx={{ '&:hover': { color: '#c53c21' } }}
                                 >
                                     <AddIcon />
                                 </IconButton>
@@ -240,7 +240,7 @@ function CartPageCardShell({
                                     }}>
                                         {t.total}
                                     </Typography>
-                                    <Typography variant="h6" color="#d8472a" fontWeight="bold" sx={{
+                                    <Typography variant="h6" color="#c53c21" fontWeight="bold" sx={{
                                         fontSize: { xs: '1.1rem', sm: '1.5rem' }
                                     }}>
                                         <PriceDisplay
@@ -256,9 +256,9 @@ function CartPageCardShell({
                                     aria-label={t.a11yRemoveItem}
                                     size="small"
                                     sx={{
-                                        color: '#d8472a',
+                                        color: '#c53c21',
                                         '&:hover': {
-                                            backgroundColor: 'rgba(229, 90, 61, 1)',
+                                            backgroundColor: '#c53c21',
                                             color: 'rgb(236, 230, 229)',
                                         }
                                     }}
@@ -453,8 +453,8 @@ export default function CartPage({ cart, onRemove, onUpdateQuantity }) {
                     startIcon={isHebrew ? <ArrowBackIcon /> : null}
                     endIcon={!isHebrew ? <ArrowForwardIcon /> : null}
                     sx={{
-                        backgroundColor: 'rgba(229, 90, 61, 1)',
-                        '&:hover': { backgroundColor: 'rgba(199, 61, 34, 1)' }
+                        backgroundColor: '#c53c21',
+                        '&:hover': { backgroundColor: '#c53c21' }
                     }}
                 >
                     {t.continueShopping}
@@ -483,7 +483,7 @@ export default function CartPage({ cart, onRemove, onUpdateQuantity }) {
                 mt: 2,
                 mb: 4,
                 direction: isHebrew ? 'rtl' : 'ltr',
-                color: 'rgba(229, 90, 61, 1)'
+                color: '#c53c21'
             }}>
                 {t.shoppingCart}
             </Typography>
@@ -533,7 +533,7 @@ export default function CartPage({ cart, onRemove, onUpdateQuantity }) {
                                 mb: { xs: 2, md: 3 },
                                 textAlign: 'center', // Smaller margin on mobile
                                 direction: isHebrew ? 'rtl' : 'ltr',
-                                color: 'rgba(229, 90, 61, 1)',
+                                color: '#c53c21',
                                 fontSize: { xs: '1.5rem', md: '2rem' } // Smaller font on mobile
                             }}>
                                 {t.orderSummary}
@@ -562,13 +562,13 @@ export default function CartPage({ cart, onRemove, onUpdateQuantity }) {
                                                 direction: isHebrew ? 'rtl' : 'ltr',
                                                 '& .MuiOutlinedInput-root': {
                                                     '& fieldset': {
-                                                        borderColor: couponCode ? '#d8472a' : '#ccc', // Orange when typing, gray when empty
+                                                        borderColor: couponCode ? '#c53c21' : '#ccc', // Orange when typing, gray when empty
                                                     },
                                                     '&:hover fieldset': {
-                                                        borderColor: '#d8472a', // Orange on hover
+                                                        borderColor: '#c53c21', // Orange on hover
                                                     },
                                                     '&.Mui-focused fieldset': {
-                                                        borderColor: '#d8472a', // Orange when focused
+                                                        borderColor: '#c53c21', // Orange when focused
                                                     }
                                                 }
                                             }}
@@ -580,8 +580,8 @@ export default function CartPage({ cart, onRemove, onUpdateQuantity }) {
                                             size="small"
                                             sx={{
                                                 direction: isHebrew ? 'rtl' : 'ltr',
-                                                color: '#d8472a', // Orange color for the checkmark
-                                                borderColor: '#d8472a', // Orange border
+                                                color: '#c53c21', // Orange color for the checkmark
+                                                borderColor: '#c53c21', // Orange border
                                                 minWidth: '40px', // Reduce button width
                                                 width: '40px', // Fixed width for compact appearance
                                                 '&:hover': {
@@ -682,7 +682,7 @@ export default function CartPage({ cart, onRemove, onUpdateQuantity }) {
                                             <Box sx={{ display: 'flex', justifyContent: 'center', mt: 2.5, mb: 1.5 }}>
                                                 <Box
                                                     sx={{
-                                                        backgroundColor: 'rgba(229, 90, 61, 1)',
+                                                        backgroundColor: '#c53c21',
                                                         borderRadius: 2,
                                                         px: 2,
                                                         py: 1,
@@ -751,11 +751,11 @@ export default function CartPage({ cart, onRemove, onUpdateQuantity }) {
                                                 size="small"
                                                 onClick={() => setHomeDelivery(!homeDelivery)}
                                                 sx={{
-                                                    backgroundColor: homeDelivery ? '#d8472a' : 'transparent',
-                                                    color: homeDelivery ? 'white' : '#d8472a',
-                                                    borderColor: '#d8472a',
+                                                    backgroundColor: homeDelivery ? '#c53c21' : 'transparent',
+                                                    color: homeDelivery ? 'white' : '#c53c21',
+                                                    borderColor: '#c53c21',
                                                     '&:hover': {
-                                                        backgroundColor: homeDelivery ? 'rgba(229, 90, 61, 1)' : 'rgba(216, 71, 42, 0.1)',
+                                                        backgroundColor: homeDelivery ? '#c53c21' : 'rgba(216, 71, 42, 0.1)',
                                                         borderColor: '#b83a22'
                                                     },
                                                     fontSize: { xs: '0.8rem', md: '0.9rem' },
@@ -842,7 +842,7 @@ export default function CartPage({ cart, onRemove, onUpdateQuantity }) {
                                     flexDirection: isHebrew ? 'row-reverse' : 'row' // Reverse order for Hebrew
                                 }}>
                                     <Typography variant="h6" fontWeight="bold" sx={{ direction: isHebrew ? 'rtl' : 'ltr' }}>{t.total}:</Typography>
-                                    <Typography variant="h6" fontWeight="bold" color="rgba(229, 90, 61, 1)" sx={{ direction: isHebrew ? 'rtl' : 'ltr' }}>
+                                    <Typography variant="h6" fontWeight="bold" color="#c53c21" sx={{ direction: isHebrew ? 'rtl' : 'ltr' }}>
                                         ₪{(total + (homeDelivery && subtotal < 350 ? 35 : 0)).toFixed(2)}
                                     </Typography>
                                 </Box>
@@ -862,8 +862,8 @@ export default function CartPage({ cart, onRemove, onUpdateQuantity }) {
                                 disabled={cart.length === 0 || cartHasUnavailableItems(cart)}
                                 startIcon={<PaymentIcon />}
                                 sx={{
-                                    backgroundColor: 'rgba(229, 90, 61, 1)',
-                                    '&:hover': { backgroundColor: 'rgba(199, 61, 34, 1)' },
+                                    backgroundColor: '#c53c21',
+                                    '&:hover': { backgroundColor: '#c53c21' },
                                     py: 1.5,
                                     '&:disabled': {
                                         backgroundColor: '#ccc',

@@ -106,12 +106,12 @@ export default function FaqSection() {
     };
 
     const whatsAppLinkSx = {
-        color: '#25D366',
+        color: '#0b7a4b',
         fontWeight: 600,
         textDecoration: 'underline',
         textUnderlineOffset: '2px',
         '&:hover': {
-            color: '#1ebe57'
+            color: '#08734a'
         },
         '&:focus-visible': {
             outline: '2px solid rgba(229, 90, 61, 0.55)',
@@ -121,7 +121,7 @@ export default function FaqSection() {
     };
 
     const defaultLinkSx = {
-        color: 'rgba(229, 90, 61, 1)',
+        color: '#c53c21',
         fontWeight: 600,
         textDecoration: 'underline',
         textUnderlineOffset: '2px',
@@ -202,7 +202,7 @@ export default function FaqSection() {
                 rel="noopener noreferrer"
                 startIcon={<WhatsAppIcon />}
                 sx={{
-                    color: '#25D366',
+                    color: '#0b7a4b',
                     textTransform: 'none',
                     fontWeight: 600,
                     fontSize: { xs: '1.05rem', md: '1.15rem' },
@@ -220,7 +220,7 @@ export default function FaqSection() {
                     },
                     '&:hover': {
                         backgroundColor: 'transparent',
-                        color: '#1ebe57',
+                        color: '#08734a',
                         textDecoration: 'underline',
                         textUnderlineOffset: '3px'
                     },
@@ -236,7 +236,7 @@ export default function FaqSection() {
 
             <Typography
                 sx={{
-                    color: 'rgba(229, 90, 61, 1)',
+                    color: '#c53c21',
                     fontWeight: 600,
                     fontSize: { xs: '1rem', md: '1.1rem' },
                     lineHeight: 1.35
@@ -302,7 +302,7 @@ export default function FaqSection() {
 
                         <Typography
                             sx={{
-                                color: '#86868b',
+                                color: '#66666b',
                                 fontWeight: 400,
                                 fontSize: { xs: '1.05rem', md: '1.2rem' },
                                 lineHeight: 1.4,
@@ -372,7 +372,7 @@ export default function FaqSection() {
                                                 display: 'flex',
                                                 alignItems: 'center',
                                                 justifyContent: 'center',
-                                                color: 'rgba(229, 90, 61, 1)',
+                                                color: '#c53c21',
                                                 transition: 'background-color 0.2s ease, border-color 0.2s ease',
                                                 backgroundColor: 'transparent'
                                             }}
@@ -411,7 +411,7 @@ export default function FaqSection() {
                                         '&:hover:not(.Mui-expanded)': {
                                             backgroundColor: 'transparent',
                                             '& .faq-question-text': {
-                                                color: 'rgba(229, 90, 61, 1)'
+                                                color: '#c53c21'
                                             },
                                             '& .faq-expand-circle': {
                                                 backgroundColor: '#fff',

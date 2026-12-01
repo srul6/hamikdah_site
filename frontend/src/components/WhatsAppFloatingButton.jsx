@@ -41,7 +41,7 @@ function GiftStarButton({ line1, line2, ariaLabel, isHebrew, onClick }) {
                 m: 0,
                 background: 'transparent',
                 backgroundColor: 'transparent',
-                color: '#d8472a',
+                color: '#c53c21',
                 boxShadow: 'none',
                 display: 'flex',
                 flexDirection: 'column',
@@ -56,12 +56,12 @@ function GiftStarButton({ line1, line2, ariaLabel, isHebrew, onClick }) {
                     boxShadow: 'none',
                     color: '#f5f0e3',
                     '& .gift-star-shape': {
-                        fill: '#d8472a',
-                        stroke: '#d8472a'
+                        fill: '#c53c21',
+                        stroke: '#c53c21'
                     }
                 },
                 '&:focus-visible': {
-                    outline: '2px solid #d8472a',
+                    outline: '2px solid #c53c21',
                     outlineOffset: 3,
                     borderRadius: '50%'
                 }
@@ -83,7 +83,7 @@ function GiftStarButton({ line1, line2, ariaLabel, isHebrew, onClick }) {
                     className="gift-star-shape"
                     d={ROUNDED_STAR_PATH}
                     fill="transparent"
-                    stroke="#d8472a"
+                    stroke="#c53c21"
                     strokeWidth="1.5"
                     strokeLinejoin="round"
                     style={{ transition: 'fill 0.15s ease, stroke 0.15s ease' }}

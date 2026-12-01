@@ -456,7 +456,7 @@ export default function Navbar({ cartCount, cart, onRemoveFromCart, onUpdateQuan
                                     right: 0,
                                     bottom: 0,
                                     height: '2px',
-                                    backgroundColor: 'rgba(199, 61, 34, 1)',
+                                    backgroundColor: '#c53c21',
                                     transform: 'scaleX(0)',
                                     transformOrigin: isHebrew ? '100% 50%' : '0% 50%',
                                     transition: 'transform 0.4s cubic-bezier(0.22, 1, 0.36, 1)',
@@ -511,7 +511,7 @@ export default function Navbar({ cartCount, cart, onRemoveFromCart, onUpdateQuan
                                         textDecoration: 'none',
                                         transition: 'color 0.2s ease',
                                         '&:hover': {
-                                            color: 'rgba(199, 61, 34, 1)'
+                                            color: '#c53c21'
                                         }
                                     }}
                                 >
@@ -550,7 +550,7 @@ export default function Navbar({ cartCount, cart, onRemoveFromCart, onUpdateQuan
                                             cursor: 'pointer',
                                             transition: 'color 0.2s ease',
                                             '&:hover': {
-                                                color: 'rgba(199, 61, 34, 1)'
+                                                color: '#c53c21'
                                             }
                                         }}
                                     >
@@ -592,7 +592,7 @@ export default function Navbar({ cartCount, cart, onRemoveFromCart, onUpdateQuan
                                                     cursor: 'pointer',
                                                     transition: 'color 0.2s ease',
                                                     '&:hover': {
-                                                        color: 'rgba(199, 61, 34, 1)'
+                                                        color: '#c53c21'
                                                     }
                                                 }}
                                             >
@@ -628,7 +628,7 @@ export default function Navbar({ cartCount, cart, onRemoveFromCart, onUpdateQuan
                                             cursor: 'pointer',
                                             transition: 'color 0.2s ease',
                                             '&:hover': {
-                                                color: 'rgba(199, 61, 34, 1)'
+                                                color: '#c53c21'
                                             }
                                         }}
                                     >
@@ -662,7 +662,7 @@ export default function Navbar({ cartCount, cart, onRemoveFromCart, onUpdateQuan
                                         cursor: 'pointer',
                                         transition: 'color 0.2s ease',
                                         '&:hover': {
-                                            color: 'rgba(199, 61, 34, 1)'
+                                            color: '#c53c21'
                                         }
                                     }}
                                 >
@@ -695,7 +695,7 @@ export default function Navbar({ cartCount, cart, onRemoveFromCart, onUpdateQuan
                                             cursor: 'pointer',
                                             transition: 'color 0.2s ease',
                                             '&:hover': {
-                                                color: 'rgba(199, 61, 34, 1)'
+                                                color: '#c53c21'
                                             }
                                         }}
                                     >
@@ -732,7 +732,7 @@ export default function Navbar({ cartCount, cart, onRemoveFromCart, onUpdateQuan
                                         cursor: 'pointer',
                                         transition: 'color 0.2s ease',
                                         '&:hover': {
-                                            color: 'rgba(199, 61, 34, 1)'
+                                            color: '#c53c21'
                                         }
                                     }}
                                 >
@@ -751,10 +751,10 @@ export default function Navbar({ cartCount, cart, onRemoveFromCart, onUpdateQuan
                                 aria-label={isMobileMenuOpen ? (isMobileSubPage ? t.a11yBack : t.a11yCloseMenu) : t.a11yOpenMenu}
                                 aria-expanded={isMobileMenuOpen}
                                 sx={{
-                                    color: 'rgba(173, 153, 103, 0.9)',
+                                    color: '#8a7845',
                                     transition: 'color 0.2s ease',
                                     '&:hover': {
-                                        color: 'rgba(199, 61, 34, 1)'
+                                        color: '#c53c21'
                                     },
                                     '& .MuiSvgIcon-root': {
                                         fontSize: '1.5rem',
@@ -779,11 +779,11 @@ export default function Navbar({ cartCount, cart, onRemoveFromCart, onUpdateQuan
                                         aria-label={t.a11yCartWithCount.replace('{count}', cartCount)}
                                         disableRipple
                                         sx={{
-                                            color: 'rgba(173, 153, 103, 0.9)',
+                                            color: '#8a7845',
                                             backgroundColor: 'transparent',
                                             transition: 'color 0.2s ease',
                                             '&:hover': {
-                                                color: 'rgba(199, 61, 34, 1)',
+                                                color: '#c53c21',
                                                 backgroundColor: 'transparent'
                                             }
                                         }}
@@ -805,11 +805,11 @@ export default function Navbar({ cartCount, cart, onRemoveFromCart, onUpdateQuan
                                         aria-expanded={isCartExpanded}
                                         disableRipple
                                         sx={{
-                                            color: 'rgba(173, 153, 103, 0.9)',
+                                            color: '#8a7845',
                                             backgroundColor: 'transparent',
                                             transition: 'color 0.2s ease',
                                             '&:hover': {
-                                                color: 'rgba(199, 61, 34, 1)',
+                                                color: '#c53c21',
                                                 backgroundColor: 'transparent'
                                             }
                                         }}
@@ -829,10 +829,10 @@ export default function Navbar({ cartCount, cart, onRemoveFromCart, onUpdateQuan
                                 aria-label={isMobileMenuOpen ? (isMobileSubPage ? t.a11yBack : t.a11yCloseMenu) : t.a11yOpenMenu}
                                 aria-expanded={isMobileMenuOpen}
                                 sx={{
-                                    color: 'rgba(173, 153, 103, 0.9)',
+                                    color: '#8a7845',
                                     transition: 'color 0.2s ease',
                                     '&:hover': {
-                                        color: 'rgba(199, 61, 34, 1)'
+                                        color: '#c53c21'
                                     },
                                     '& .MuiSvgIcon-root': {
                                         fontSize: '1.5rem',
@@ -1093,7 +1093,7 @@ export default function Navbar({ cartCount, cart, onRemoveFromCart, onUpdateQuan
                         sx={{
                             backgroundColor: 'rgba(245, 240, 227, 1)',
                             backdropFilter: 'blur(25px)',
-                            border: '1px solid rgba(199, 61, 34, 1)',
+                            border: '1px solid #c53c21',
                             borderTop: '1px solid rgba(245, 240, 227, 0)',
                             height: 'auto',
                             maxHeight: '500px',
@@ -1137,7 +1137,7 @@ export default function Navbar({ cartCount, cart, onRemoveFromCart, onUpdateQuan
                                     <Typography
                                         variant="body2"
                                         sx={{
-                                            color: 'rgba(199, 61, 34, 1)',
+                                            color: '#c53c21',
                                             cursor: 'pointer',
                                             '&:hover': { textDecoration: 'underline' }
                                         }}
@@ -1192,7 +1192,7 @@ export default function Navbar({ cartCount, cart, onRemoveFromCart, onUpdateQuan
                                                 aria-label={t.a11yRemoveItem}
                                                 sx={{
                                                     color: '#999',
-                                                    '&:hover': { color: 'rgba(199, 61, 34, 1)' }
+                                                    '&:hover': { color: '#c53c21' }
                                                 }}
                                             >
                                                 <DeleteIcon sx={{ fontSize: 16 }} />
@@ -1290,7 +1290,7 @@ export default function Navbar({ cartCount, cart, onRemoveFromCart, onUpdateQuan
                                         <Typography variant="h6" sx={{ fontWeight: 600, color: '#1d1d1f', fontSize: '0.9rem' }}>
                                             {isHebrew ? 'סה״כ:' : 'Total:'}
                                         </Typography>
-                                        <Typography variant="h6" sx={{ fontWeight: 600, color: 'rgba(199, 61, 34, 1)', fontSize: '0.9rem' }}>
+                                        <Typography variant="h6" sx={{ fontWeight: 600, color: '#c53c21', fontSize: '0.9rem' }}>
                                             ₪{calculateDiscountedTotal().toFixed(2)}
                                         </Typography>
                                     </Box>
@@ -1317,7 +1317,7 @@ export default function Navbar({ cartCount, cart, onRemoveFromCart, onUpdateQuan
                                             });
                                         }}
                                         sx={{
-                                            backgroundColor: 'rgba(229, 90, 61, 1)',
+                                            backgroundColor: '#c53c21',
                                             color: 'white',
                                             py: 1.2,
                                             mb: 1,
@@ -1339,7 +1339,7 @@ export default function Navbar({ cartCount, cart, onRemoveFromCart, onUpdateQuan
                                             sx={{
                                                 display: 'block',
                                                 mb: 1,
-                                                color: '#d8472a',
+                                                color: '#c53c21',
                                                 textAlign: 'center',
                                                 direction: isHebrew ? 'rtl' : 'ltr'
                                             }}
@@ -1354,7 +1354,7 @@ export default function Navbar({ cartCount, cart, onRemoveFromCart, onUpdateQuan
                                             variant="body2"
                                             sx={{
                                                 textAlign: 'center',
-                                                color: 'rgba(199, 61, 34, 1)',
+                                                color: '#c53c21',
                                                 cursor: 'pointer',
                                                 '&:hover': { textDecoration: 'underline' }
                                             }}
@@ -1419,7 +1419,7 @@ export default function Navbar({ cartCount, cart, onRemoveFromCart, onUpdateQuan
                                                 '&:hover': {
                                                     backgroundColor: 'transparent',
                                                     '& .MuiListItemText-primary': {
-                                                        color: 'rgba(199, 61, 34, 1)'
+                                                        color: '#c53c21'
                                                     }
                                                 }
                                             }}
@@ -1451,7 +1451,7 @@ export default function Navbar({ cartCount, cart, onRemoveFromCart, onUpdateQuan
                                             '&:hover': {
                                                 backgroundColor: 'transparent',
                                                 '& .MuiListItemText-primary': {
-                                                    color: 'rgba(199, 61, 34, 1)'
+                                                    color: '#c53c21'
                                                 }
                                             }
                                         }}
@@ -1483,7 +1483,7 @@ export default function Navbar({ cartCount, cart, onRemoveFromCart, onUpdateQuan
                                                 '&:hover': {
                                                     backgroundColor: 'transparent',
                                                     '& .MuiListItemText-primary': {
-                                                        color: 'rgba(199, 61, 34, 1)'
+                                                        color: '#c53c21'
                                                     }
                                                 }
                                             }}
@@ -1514,7 +1514,7 @@ export default function Navbar({ cartCount, cart, onRemoveFromCart, onUpdateQuan
                                                 '&:hover': {
                                                     backgroundColor: 'transparent',
                                                     '& .MuiListItemText-primary': {
-                                                        color: 'rgba(199, 61, 34, 1)'
+                                                        color: '#c53c21'
                                                     }
                                                 }
                                             }}
@@ -1548,7 +1548,7 @@ export default function Navbar({ cartCount, cart, onRemoveFromCart, onUpdateQuan
                                             '&:hover': {
                                                 backgroundColor: 'transparent',
                                                 '& .MuiListItemText-primary': {
-                                                    color: 'rgba(199, 61, 34, 1)'
+                                                    color: '#c53c21'
                                                 }
                                             }
                                         }}
@@ -1579,7 +1579,7 @@ export default function Navbar({ cartCount, cart, onRemoveFromCart, onUpdateQuan
                                             '&:hover': {
                                                 backgroundColor: 'transparent',
                                                 '& .MuiListItemText-primary': {
-                                                    color: 'rgba(199, 61, 34, 1)'
+                                                    color: '#c53c21'
                                                 }
                                             },
                                             '&:active': {
@@ -1595,9 +1595,9 @@ export default function Navbar({ cartCount, cart, onRemoveFromCart, onUpdateQuan
                                         <ListItemText
                                             primary={
                                                 <span>
-                                                    <span style={{ color: isHebrew ? 'rgba(199, 61, 34, 1)' : '#1d1d1f' }}>HE</span>
+                                                    <span style={{ color: isHebrew ? '#c53c21' : '#1d1d1f' }}>HE</span>
                                                     <span style={{ color: '#86868b' }}> | </span>
-                                                    <span style={{ color: !isHebrew ? 'rgba(199, 61, 34, 1)' : '#1d1d1f' }}>EN</span>
+                                                    <span style={{ color: !isHebrew ? '#c53c21' : '#1d1d1f' }}>EN</span>
                                                 </span>
                                             }
                                             primaryTypographyProps={{
@@ -1635,7 +1635,7 @@ export default function Navbar({ cartCount, cart, onRemoveFromCart, onUpdateQuan
                                                     '&:hover': {
                                                         backgroundColor: 'transparent',
                                                         '& .MuiListItemText-primary': {
-                                                            color: 'rgba(199, 61, 34, 1)'
+                                                            color: '#c53c21'
                                                         }
                                                     }
                                                 }}
@@ -1682,7 +1682,7 @@ export default function Navbar({ cartCount, cart, onRemoveFromCart, onUpdateQuan
                                                             '&:hover': {
                                                                 backgroundColor: 'transparent',
                                                                 '& .MuiListItemText-primary': {
-                                                                    color: 'rgba(199, 61, 34, 1)'
+                                                                    color: '#c53c21'
                                                                 }
                                                             }
                                                         }}

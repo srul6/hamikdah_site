@@ -182,7 +182,7 @@ export default function ProductCard({ product, onAddToCart, allProducts = null }
           overflow: 'hidden',
           borderRadius: `${CARD_RADIUS}px`,
           boxShadow: '0 8px 32px rgba(0, 0, 0, 0.1)',
-          border: `${STROKE_WIDTH}px solid rgba(199, 61, 34, 1)`,
+          border: `${STROKE_WIDTH}px solid #c53c21`,
           boxSizing: 'border-box'
         }}
       >
@@ -202,7 +202,7 @@ export default function ProductCard({ product, onAddToCart, allProducts = null }
               top: { xs: 14, sm: 18, md: 18 },
               left: { xs: 14, sm: 18, md: 18 },
               zIndex: 10,
-              backgroundColor: 'rgba(199, 61, 34, 1)',
+              backgroundColor: '#c53c21',
               color: 'rgb(245, 240, 227)',
               px: 1.5,
               py: 0.60,
@@ -213,7 +213,7 @@ export default function ProductCard({ product, onAddToCart, allProducts = null }
               boxShadow: 'none',
               '&:hover': {
                 backgroundColor: 'rgb(245, 240, 227)',
-                color: 'rgba(199, 61, 34, 1)',
+                color: '#c53c21',
                 boxShadow: 'none',
                 transition: 'background-color 0.3s ease'
               },
@@ -242,7 +242,7 @@ export default function ProductCard({ product, onAddToCart, allProducts = null }
               width: { xs: 32, sm: 36, md: 42 },
               height: { xs: 32, sm: 36, md: 42 },
               borderRadius: '50%',
-              backgroundColor: '#d8472a',
+              backgroundColor: '#c53c21',
               color: '#f5f0e3',
               display: 'flex',
               alignItems: 'center',

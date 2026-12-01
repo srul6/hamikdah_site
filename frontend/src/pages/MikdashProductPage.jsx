@@ -289,7 +289,7 @@ const StaticGallerySection = React.forwardRef(({ product, selectedColor, isHebre
                             mb: 4,
                             flexDirection: isHebrew ? 'row' : 'row',
                             '&:hover .gallery-divider': {
-                                borderColor: 'rgb(229, 90, 61)',
+                                borderColor: '#c53c21',
                             }
                         }}>
                             {/* Text side */}
@@ -1389,7 +1389,7 @@ export default function MikdashProductPage({ onAddToCart, product: productProp =
                     ref={mobileBackgroundRef}
                     sx={{
                         ...templeMobileHeroBgSx,
-                        backgroundColor: '#d8472a',
+                        backgroundColor: '#c53c21',
                     }}
                 />
 
@@ -1501,7 +1501,7 @@ export default function MikdashProductPage({ onAddToCart, product: productProp =
                                     overflow: 'visible',
                                     cursor: 'pointer',
                                     '& .gil-snake-img': {
-                                        borderColor: 'rgb(229, 90, 61)',
+                                        borderColor: '#c53c21',
                                         transition: 'border-color 0.08s linear'
                                     },
                                     '&:hover .gil-snake-img': {
@@ -1530,7 +1530,7 @@ export default function MikdashProductPage({ onAddToCart, product: productProp =
                                         maxWidth: '100%',
                                         height: 'auto',
                                         borderRadius: `${GIL_SNAKE_RADIUS}px`,
-                                        border: `${GIL_SNAKE_STROKE}px solid rgb(229, 90, 61)`,
+                                        border: `${GIL_SNAKE_STROKE}px solid #c53c21`,
                                         boxSizing: 'border-box',
                                         padding: '25px',
                                         boxShadow: '0 10px 30px rgba(0, 0, 0, 0.3)'
@@ -1564,7 +1564,7 @@ export default function MikdashProductPage({ onAddToCart, product: productProp =
                                             ry={gilSnakeRx}
                                             pathLength={1}
                                             fill="none"
-                                            stroke="rgb(229, 90, 61)"
+                                            stroke="#c53c21"
                                             strokeWidth={GIL_SNAKE_STROKE}
                                             strokeLinecap="butt"
                                             strokeLinejoin="round"
@@ -1617,25 +1617,25 @@ export default function MikdashProductPage({ onAddToCart, product: productProp =
                             >
                                 {isHebrew ? (
                                     <>
-                                        <span style={{ color: 'rgb(229, 90, 61)', fontWeight: 700 }}>במו</span> עיני ראיתי כשנכנסו לגבאליה, בתים עם תמונת המסגד שלהם ברחבת הר הבית שלנו.{' '}
-                                        <span style={{ color: 'rgb(229, 90, 61)', fontWeight: 700 }}>במלחמה</span> הזאת ירושלים נמצאת במרכז העולם.{' '}
-                                        <span style={{ color: 'rgb(229, 90, 61)', fontWeight: 700 }}>ובבית</span> שלנו צריך לעמוד בגאון דגם בית המקדש – צלמו ושתפו את התמונה של כל המשפחה עם בית המקדש בבית – שכולם יידעו שדוד המלך בדרך לנצח את המלחמה!{' '}
+                                        <span style={{ color: '#c53c21', fontWeight: 700 }}>במו</span> עיני ראיתי כשנכנסו לגבאליה, בתים עם תמונת המסגד שלהם ברחבת הר הבית שלנו.{' '}
+                                        <span style={{ color: '#c53c21', fontWeight: 700 }}>במלחמה</span> הזאת ירושלים נמצאת במרכז העולם.{' '}
+                                        <span style={{ color: '#c53c21', fontWeight: 700 }}>ובבית</span> שלנו צריך לעמוד בגאון דגם בית המקדש – צלמו ושתפו את התמונה של כל המשפחה עם בית המקדש בבית – שכולם יידעו שדוד המלך בדרך לנצח את המלחמה!{' '}
                                         <br />
-                                        <span style={{ color: 'rgb(229, 90, 61)', fontWeight: 700 }}>בית המקדש</span> הוא מקור של קדושה, יציבות, אהבת ישראל ואהבת התורה.{' '}
+                                        <span style={{ color: '#c53c21', fontWeight: 700 }}>בית המקדש</span> הוא מקור של קדושה, יציבות, אהבת ישראל ואהבת התורה.{' '}
                                         <br />
-                                        <span style={{ color: 'rgb(229, 90, 61)', fontWeight: 700 }}>בשנות</span> הגלות, הקב"ה רואה בכל יהודי בית מקדש קטן מהלך, שמביא ערכים של קדושה לכל מקום אליו מגיע.{' '}
-                                        <span style={{ color: 'rgb(229, 90, 61)', fontWeight: 700 }}>ועכשיו,</span> עם דגם כזה בסלון, כל הילדים בבית חיים את בית המקדש!
+                                        <span style={{ color: '#c53c21', fontWeight: 700 }}>בשנות</span> הגלות, הקב"ה רואה בכל יהודי בית מקדש קטן מהלך, שמביא ערכים של קדושה לכל מקום אליו מגיע.{' '}
+                                        <span style={{ color: '#c53c21', fontWeight: 700 }}>ועכשיו,</span> עם דגם כזה בסלון, כל הילדים בבית חיים את בית המקדש!
                                     </>
                                 ) : (
                                     <>
-                                        <span style={{ color: 'rgb(229, 90, 61)', fontWeight: 700 }}>With</span> my own eyes, I saw that when they entered Jabalia, there were homes displaying pictures of their mosque in the plaza of our Temple Mount.{' '}
-                                        <span style={{ color: 'rgb(229, 90, 61)', fontWeight: 700 }}>In</span> this war, Jerusalem stands at the center of the world.{' '}
-                                        <span style={{ color: 'rgb(229, 90, 61)', fontWeight: 700 }}>And</span> in our home, a Beit Hamikdash model should stand proudly — photograph and share a family picture with the Temple at home — so everyone knows that King David is on the way to win this war!{' '}
+                                        <span style={{ color: '#c53c21', fontWeight: 700 }}>With</span> my own eyes, I saw that when they entered Jabalia, there were homes displaying pictures of their mosque in the plaza of our Temple Mount.{' '}
+                                        <span style={{ color: '#c53c21', fontWeight: 700 }}>In</span> this war, Jerusalem stands at the center of the world.{' '}
+                                        <span style={{ color: '#c53c21', fontWeight: 700 }}>And</span> in our home, a Beit Hamikdash model should stand proudly — photograph and share a family picture with the Temple at home — so everyone knows that King David is on the way to win this war!{' '}
                                         <br />
-                                        <span style={{ color: 'rgb(229, 90, 61)', fontWeight: 700 }}>The</span> Beit Hamikdash is a source of holiness, stability, love of Israel, and love of Torah.{' '}
+                                        <span style={{ color: '#c53c21', fontWeight: 700 }}>The</span> Beit Hamikdash is a source of holiness, stability, love of Israel, and love of Torah.{' '}
                                         <br />
-                                        <span style={{ color: 'rgb(229, 90, 61)', fontWeight: 700 }}>During</span> the years of exile, Hashem sees every Jew as a small, walking Temple, bringing values of holiness wherever they go.{' '}
-                                        <span style={{ color: 'rgb(229, 90, 61)', fontWeight: 700 }}>Now,</span> with a model like this in the living room, every child at home lives the Beit Hamikdash!
+                                        <span style={{ color: '#c53c21', fontWeight: 700 }}>During</span> the years of exile, Hashem sees every Jew as a small, walking Temple, bringing values of holiness wherever they go.{' '}
+                                        <span style={{ color: '#c53c21', fontWeight: 700 }}>Now,</span> with a model like this in the living room, every child at home lives the Beit Hamikdash!
                                     </>
                                 )}
                             </Typography>
@@ -1679,25 +1679,25 @@ export default function MikdashProductPage({ onAddToCart, product: productProp =
                         >
                             {isHebrew ? (
                                 <>
-                                    <span style={{ color: 'rgb(229, 90, 61)', fontWeight: 700 }}>במו</span> עיני ראיתי כשנכנסו לגבאליה, בתים עם תמונת המסגד שלהם ברחבת הר הבית שלנו.{' '}
-                                    <span style={{ color: 'rgb(229, 90, 61)', fontWeight: 700 }}>במלחמה</span> הזאת ירושלים נמצאת במרכז העולם.{' '}
-                                    <span style={{ color: 'rgb(229, 90, 61)', fontWeight: 700 }}>ובבית שלנו</span> צריך לעמוד בגאון דגם בית המקדש – צלמו ושתפו את התמונה של כל המשפחה עם בית המקדש בבית – שכולם יידעו שדוד המלך בדרך לנצח את המלחמה!{' '}
+                                    <span style={{ color: '#c53c21', fontWeight: 700 }}>במו</span> עיני ראיתי כשנכנסו לגבאליה, בתים עם תמונת המסגד שלהם ברחבת הר הבית שלנו.{' '}
+                                    <span style={{ color: '#c53c21', fontWeight: 700 }}>במלחמה</span> הזאת ירושלים נמצאת במרכז העולם.{' '}
+                                    <span style={{ color: '#c53c21', fontWeight: 700 }}>ובבית שלנו</span> צריך לעמוד בגאון דגם בית המקדש – צלמו ושתפו את התמונה של כל המשפחה עם בית המקדש בבית – שכולם יידעו שדוד המלך בדרך לנצח את המלחמה!{' '}
                                     <br />
-                                    <span style={{ color: 'rgb(229, 90, 61)', fontWeight: 700 }}>בית המקדש</span> הוא מקור של קדושה, יציבות, אהבת ישראל ואהבת התורה.{' '}
+                                    <span style={{ color: '#c53c21', fontWeight: 700 }}>בית המקדש</span> הוא מקור של קדושה, יציבות, אהבת ישראל ואהבת התורה.{' '}
                                     <br />
-                                    <span style={{ color: 'rgb(229, 90, 61)', fontWeight: 700 }}>בשנות</span> הגלות, הקב"ה רואה בכל יהודי בית מקדש קטן מהלך, שמביא ערכים של קדושה לכל מקום אליו מגיע.{' '}
-                                    <span style={{ color: 'rgb(229, 90, 61)', fontWeight: 700 }}>ועכשיו,</span> עם דגם כזה בסלון, כל הילדים בבית חיים את בית המקדש!
+                                    <span style={{ color: '#c53c21', fontWeight: 700 }}>בשנות</span> הגלות, הקב"ה רואה בכל יהודי בית מקדש קטן מהלך, שמביא ערכים של קדושה לכל מקום אליו מגיע.{' '}
+                                    <span style={{ color: '#c53c21', fontWeight: 700 }}>ועכשיו,</span> עם דגם כזה בסלון, כל הילדים בבית חיים את בית המקדש!
                                 </>
                             ) : (
                                 <>
-                                    <span style={{ color: 'rgb(229, 90, 61)', fontWeight: 700 }}>With</span> my own eyes, I saw that when they entered Jabalia, there were homes displaying pictures of their mosque in the plaza of our Temple Mount.{` `}
-                                    <span style={{ color: 'rgb(229, 90, 61)', fontWeight: 700 }}>In</span> this war, Jerusalem stands at the center of the world.{` `}
-                                    <span style={{ color: 'rgb(229, 90, 61)', fontWeight: 700 }}>And</span> in our home, a Beit Hamikdash model should stand proudly — photograph and share a family picture with the Temple at home — so everyone knows that King David is on the way to win this war!{` `}
+                                    <span style={{ color: '#c53c21', fontWeight: 700 }}>With</span> my own eyes, I saw that when they entered Jabalia, there were homes displaying pictures of their mosque in the plaza of our Temple Mount.{` `}
+                                    <span style={{ color: '#c53c21', fontWeight: 700 }}>In</span> this war, Jerusalem stands at the center of the world.{` `}
+                                    <span style={{ color: '#c53c21', fontWeight: 700 }}>And</span> in our home, a Beit Hamikdash model should stand proudly — photograph and share a family picture with the Temple at home — so everyone knows that King David is on the way to win this war!{` `}
                                     <br />
-                                    <span style={{ color: 'rgb(229, 90, 61)', fontWeight: 700 }}>The</span> Beit Hamikdash is a source of holiness, stability, love of Israel, and love of Torah.{` `}
+                                    <span style={{ color: '#c53c21', fontWeight: 700 }}>The</span> Beit Hamikdash is a source of holiness, stability, love of Israel, and love of Torah.{` `}
                                     <br />
-                                    <span style={{ color: 'rgb(229, 90, 61)', fontWeight: 700 }}>During</span> the years of exile, Hashem sees every Jew as a small, walking Temple, bringing values of holiness wherever they go.{` `}
-                                    <span style={{ color: 'rgb(229, 90, 61)', fontWeight: 700 }}>Now,</span> with a model like this in the living room, every child at home lives the Beit Hamikdash!
+                                    <span style={{ color: '#c53c21', fontWeight: 700 }}>During</span> the years of exile, Hashem sees every Jew as a small, walking Temple, bringing values of holiness wherever they go.{` `}
+                                    <span style={{ color: '#c53c21', fontWeight: 700 }}>Now,</span> with a model like this in the living room, every child at home lives the Beit Hamikdash!
                                 </>
                             )}
                         </Typography>
@@ -2210,9 +2210,9 @@ export default function MikdashProductPage({ onAddToCart, product: productProp =
                                     border: '2px solid #f5f0e3',
                                     '&:hover': {
                                         backgroundColor: '#f5f0e3',
-                                        color: 'rgba(229, 90, 61, 1)',
+                                        color: '#c53c21',
                                         transform: 'translateY(-4px)',
-                                        borderColor: 'rgba(229, 90, 61, 1)'
+                                        borderColor: '#c53c21'
                                     },
                                     '&:disabled': {
                                         backgroundColor: '#666',
@@ -2293,9 +2293,9 @@ export default function MikdashProductPage({ onAddToCart, product: productProp =
                                 border: '2px solid #f5f0e3',
                                 '&:hover': {
                                     backgroundColor: '#f5f0e3',
-                                    color: 'rgba(229, 90, 61, 1)',
+                                    color: '#c53c21',
                                     transform: 'translateY(-4px)',
-                                    borderColor: 'rgba(229, 90, 61, 1)'
+                                    borderColor: '#c53c21'
                                 },
                                 '&:disabled': {
                                     backgroundColor: '#666',

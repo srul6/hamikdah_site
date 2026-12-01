@@ -5,7 +5,7 @@ import { useLanguage } from '../contexts/LanguageContext';
 import { translations } from '../translations/translations';
 import { legalTitleSx, legalSectionHeadingSx, legalBodySx, legalListSx } from '../styles/legalPageTypography';
 
-const TITLE_COLOR = 'rgb(229, 90, 61)';
+const TITLE_COLOR = '#c53c21';
 const CONTACT_EMAIL = 'hamikdash.today@gmail.com';
 const CONTACT_PHONE_DISPLAY = '053-2405276';
 const CONTACT_PHONE_LINK = '+972532405276';

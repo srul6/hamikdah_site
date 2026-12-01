@@ -11,7 +11,7 @@ function Ornament() {
         <AutoAwesomeIcon
             aria-hidden
             sx={{
-                color: '#d8472a',
+                color: '#c53c21',
                 fontSize: { xs: 14, sm: 16 },
                 flexShrink: 0,
                 opacity: 0.9,
@@ -54,7 +54,7 @@ export default function NewsletterSection() {
                 >
                     <Typography
                         sx={{
-                            color: '#d8472a',
+                            color: '#c53c21',
                             fontWeight: 800,
                             fontSize: { xs: '2rem', sm: '2.4rem', md: '2.8rem' },
                             mb: 2,

@@ -194,7 +194,7 @@ export default function Home({ onAddToCart, onAddBundle }) {
           height: '50vh',
           pt: 2
         }}>
-          <Typography variant="h5" sx={{ color: '#86868b' }}>
+          <Typography variant="h5" sx={{ color: '#66666b' }}>
             {t.loadingProducts}
           </Typography>
         </Box>
@@ -266,7 +266,7 @@ export default function Home({ onAddToCart, onAddBundle }) {
               ref={firstDescRef}
               variant="h5"
               sx={{
-                color: '#86868b',
+                color: '#66666b',
                 fontWeight: 400,
                 mb: { xs: 4, sm: 2 },
                 fontSize: { xs: '1.1rem', sm: '1.3rem', md: '1.5rem' },
@@ -326,7 +326,7 @@ export default function Home({ onAddToCart, onAddBundle }) {
               ref={secondDescRef}
               variant="h5"
               sx={{
-                color: '#86868b',
+                color: '#66666b',
                 fontWeight: 400,
                 mb: 0,
                 fontSize: { xs: '1.1rem', sm: '1.3rem', md: '1.5rem' },
@@ -410,7 +410,7 @@ export default function Home({ onAddToCart, onAddBundle }) {
                   ref={bundlesDescRef}
                   variant="h5"
                   sx={{
-                    color: '#86868b',
+                    color: '#66666b',
                     fontWeight: 400,
                     mb: 0,
                     fontSize: { xs: '1.1rem', sm: '1.3rem', md: '1.5rem' },

@@ -429,7 +429,7 @@ export default function HomepageTextSection() {
                                     key={`h-${i}`}
                                     component="span"
                                     sx={{
-                                        color: '#d8472a',
+                                        color: '#c53c21',
                                         fontWeight: 600
                                     }}
                                 >

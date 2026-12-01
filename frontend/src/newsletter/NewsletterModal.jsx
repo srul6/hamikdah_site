@@ -22,7 +22,7 @@ function Ornament() {
         <AutoAwesomeIcon
             aria-hidden
             sx={{
-                color: '#d8472a',
+                color: '#c53c21',
                 fontSize: { xs: 14, sm: 16 },
                 flexShrink: 0,
                 opacity: 0.9,
@@ -102,7 +102,7 @@ export default function NewsletterModal() {
                         position: 'absolute',
                         top: 8,
                         ...(isHebrew ? { left: 8 } : { right: 8 }),
-                        color: '#d8472a',
+                        color: '#c53c21',
                         zIndex: 2,
                         backgroundColor: 'transparent',
                         '&:hover': {
@@ -121,7 +121,7 @@ export default function NewsletterModal() {
                     pt: { xs: 2.5, sm: 3 },
                     pb: 1.5,
                     px: { xs: 2, sm: 2.5 },
-                    color: subscribedOk ? '#d8472a' : '#002144',
+                    color: subscribedOk ? '#c53c21' : '#002144',
                     fontWeight: subscribedOk ? 800 : 700,
                     fontSize: { xs: '1.35rem', sm: '1.5rem' },
                     lineHeight: 1.3,

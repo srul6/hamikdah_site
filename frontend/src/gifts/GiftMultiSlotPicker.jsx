@@ -58,7 +58,7 @@ export default function GiftMultiSlotPicker({
                 beforeSelectButton={
                     <Typography
                         sx={{
-                            color: '#d8472a',
+                            color: '#c53c21',
                             fontWeight: 700,
                             fontSize: { xs: '0.85rem', sm: '0.92rem' },
                             textAlign: 'center',
@@ -120,7 +120,7 @@ export default function GiftMultiSlotPicker({
                                     onClearSlot && onClearSlot(entry.slotIndex)
                                 }
                                 sx={{
-                                    color: '#d8472a',
+                                    color: '#c53c21',
                                     p: 0.35,
                                     WebkitTapHighlightColor: 'transparent',
                                     '&:hover': {

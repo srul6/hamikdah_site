@@ -36,7 +36,7 @@ export default function NewsletterVerifyPage() {
 
     return (
         <Container maxWidth="sm" sx={{ py: 4, textAlign: 'center' }}>
-            <CircularProgress sx={{ color: '#d8472a' }} />
+            <CircularProgress sx={{ color: '#c53c21' }} />
         </Container>
     );
 }

@@ -6,7 +6,7 @@ import ChevronRightIcon from '@mui/icons-material/ChevronRight';
 import { useLanguage } from '../contexts/LanguageContext';
 import { getImageUrl } from '../utils/imageUtils';
 
-const FRAME_COLOR = 'rgba(199, 61, 34, 1)';
+const FRAME_COLOR = '#c53c21';
 const CARD_RADIUS = 12;
 
 export function giftBookImageSrc(book) {
@@ -96,14 +96,14 @@ export default function GiftBookOptions({
         : { xs: 120, sm: 140, md: 160 };
 
     const arrowSx = (side) => ({
-        color: flashArrow === side ? '#fff' : '#d8472a',
+        color: flashArrow === side ? '#fff' : '#c53c21',
         backgroundColor: 'transparent',
         boxShadow: 'none',
         WebkitTapHighlightColor: 'transparent',
         transition: 'color 0.12s ease',
         '&:hover': {
             backgroundColor: 'transparent',
-            color: flashArrow === side ? '#fff' : '#d8472a'
+            color: flashArrow === side ? '#fff' : '#c53c21'
         },
         '&:active': {
             backgroundColor: 'transparent'
@@ -190,7 +190,7 @@ export default function GiftBookOptions({
                                 }}
                             />
                         ) : (
-                            <CardGiftcardIcon sx={{ color: '#d8472a', fontSize: 48 }} />
+                            <CardGiftcardIcon sx={{ color: '#c53c21', fontSize: 48 }} />
                         )}
                     </Box>
                 </Box>
@@ -244,7 +244,7 @@ export default function GiftBookOptions({
                         mt: 0.5,
                         mb: { xs: 1.5, sm: 0.5 },
                         minWidth: 140,
-                        backgroundColor: '#d8472a',
+                        backgroundColor: '#c53c21',
                         color: '#f5f0e3',
                         fontWeight: 700,
                         borderRadius: 2,

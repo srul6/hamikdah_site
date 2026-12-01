@@ -302,7 +302,7 @@ export function GiftProvider({ children }) {
                                 navigate('/cart');
                             }}
                             sx={{
-                                backgroundColor: '#d8472a',
+                                backgroundColor: '#c53c21',
                                 '&:hover': { backgroundColor: '#c03d24' }
                             }}
                         >
@@ -313,7 +313,7 @@ export function GiftProvider({ children }) {
                             variant="contained"
                             onClick={() => setUnlockedNotice(null)}
                             sx={{
-                                backgroundColor: '#d8472a',
+                                backgroundColor: '#c53c21',
                                 '&:hover': { backgroundColor: '#c03d24' }
                             }}
                         >

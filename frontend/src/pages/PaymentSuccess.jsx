@@ -511,13 +511,13 @@ export default function PaymentSuccess() {
                         onClick={handleContinueShopping}
                         size='large'
                         sx={{
-                            backgroundColor: 'rgba(229, 90, 61, 1)',
+                            backgroundColor: '#c53c21',
                             // Keep border width constant so hover doesn't resize the button
                             border: '1px solid transparent',
                             boxSizing: 'border-box',
                             '&:hover': {
                                 backgroundColor: 'rgba(253, 252, 252, 0.9)',
-                                color: 'rgba(229, 90, 61, 1)',
+                                color: '#c53c21',
                                 border: '1px solid rgba(229, 90, 61, 0.9)'
                             },
                             direction: isHebrew ? 'rtl' : 'ltr'

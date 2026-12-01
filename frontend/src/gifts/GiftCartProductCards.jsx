@@ -14,7 +14,7 @@ const giftChipSx = {
     top: 8,
     insetInlineStart: 8,
     zIndex: 2,
-    backgroundColor: '#d8472a',
+    backgroundColor: '#c53c21',
     color: '#fff',
     fontWeight: 700,
     '& .MuiChip-icon': { color: '#fff' }
@@ -117,7 +117,7 @@ export default function GiftCartProductCards({ item }) {
                     </Typography>
                     <Typography
                         sx={{
-                            color: '#d8472a',
+                            color: '#c53c21',
                             fontWeight: 600,
                             fontSize: { xs: '0.88rem', sm: '0.98rem' },
                             lineHeight: 1.35,
@@ -207,7 +207,7 @@ export default function GiftCartProductCards({ item }) {
                                 }}
                             />
                         ) : (
-                            <CardGiftcardIcon sx={{ color: '#d8472a', fontSize: 48 }} />
+                            <CardGiftcardIcon sx={{ color: '#c53c21', fontSize: 48 }} />
                         )}
                     </Box>
                     <Chip
@@ -244,7 +244,7 @@ export default function GiftCartProductCards({ item }) {
                     </Typography>
                     <Typography
                         sx={{
-                            color: '#d8472a',
+                            color: '#c53c21',
                             fontWeight: 600,
                             fontSize: { xs: '0.85rem', sm: '0.95rem' },
                             lineHeight: 1.35

@@ -40,7 +40,7 @@ export default function NewsletterUnsubscribePage() {
     if (token) {
         return (
             <Box sx={{ py: 10, textAlign: 'center' }}>
-                <CircularProgress sx={{ color: '#d8472a' }} />
+                <CircularProgress sx={{ color: '#c53c21' }} />
             </Box>
         );
     }
@@ -80,7 +80,7 @@ export default function NewsletterUnsubscribePage() {
                         pt: { xs: 2.5, sm: 3 },
                         pb: 1.5,
                         px: { xs: 2, sm: 2.5 },
-                        color: status === 'done' ? '#d8472a' : '#002144',
+                        color: status === 'done' ? '#c53c21' : '#002144',
                         fontWeight: status === 'done' ? 800 : 700,
                         fontSize: { xs: '1.35rem', sm: '1.5rem' },
                         lineHeight: 1.3,
@@ -123,7 +123,7 @@ export default function NewsletterUnsubscribePage() {
                                 variant="contained"
                                 size="small"
                                 sx={{
-                                    backgroundColor: '#d8472a',
+                                    backgroundColor: '#c53c21',
                                     textTransform: 'none',
                                     fontWeight: 700,
                                     px: 2,
@@ -151,8 +151,8 @@ export default function NewsletterUnsubscribePage() {
                                     variant="outlined"
                                     size="small"
                                     sx={{
-                                        borderColor: '#d8472a',
-                                        color: '#d8472a',
+                                        borderColor: '#c53c21',
+                                        color: '#c53c21',
                                         textTransform: 'none',
                                         fontWeight: 700
                                     }}
@@ -165,7 +165,7 @@ export default function NewsletterUnsubscribePage() {
                                     variant="contained"
                                     size="small"
                                     sx={{
-                                        backgroundColor: '#d8472a',
+                                        backgroundColor: '#c53c21',
                                         textTransform: 'none',
                                         fontWeight: 700,
                                         '&:hover': { backgroundColor: '#c03d24' }

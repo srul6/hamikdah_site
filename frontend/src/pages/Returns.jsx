@@ -17,18 +17,18 @@ export default function Returns() {
         <Container maxWidth="md" sx={{ py: 4, mt: 0 }}>
             <PageSeo title={t.returnsTitle} path="/returns" noindex />
             <Paper elevation={3} sx={{ p: 4, borderRadius: 2, direction: isHebrew ? 'rtl' : 'ltr' }}>
-                <Typography color="rgb(229, 90, 61)" variant="h3" component="h1" align="center" sx={legalTitleSx}>
+                <Typography color="#c53c21" variant="h3" component="h1" align="center" sx={legalTitleSx}>
                     {t.returnsTitle}
                 </Typography>
 
-                <Typography color="rgb(229, 90, 61)" variant="h5" sx={{ ...legalSectionHeadingSx, mt: 1 }}>
+                <Typography color="#c53c21" variant="h5" sx={{ ...legalSectionHeadingSx, mt: 1 }}>
                     {t.returnPeriod}
                 </Typography>
                 <Typography paragraph sx={legalBodySx}>
                     {t.returnPeriodText}
                 </Typography>
 
-                <Typography color="rgb(229, 90, 61)" variant="h5" sx={legalSectionHeadingSx}>
+                <Typography color="#c53c21" variant="h5" sx={legalSectionHeadingSx}>
                     {t.eligibleItems}
                 </Typography>
                 <Typography paragraph sx={legalBodySx}>
@@ -37,7 +37,7 @@ export default function Returns() {
                     • {t.notDamaged}
                 </Typography>
 
-                <Typography color="rgb(229, 90, 61)" variant="h5" sx={legalSectionHeadingSx}>
+                <Typography color="#c53c21" variant="h5" sx={legalSectionHeadingSx}>
                     {t.nonEligibleItems}
                 </Typography>
                 <Typography paragraph sx={legalBodySx}>
@@ -45,7 +45,7 @@ export default function Returns() {
                     • {t.over14Days}
                 </Typography>
 
-                <Typography color="rgb(229, 90, 61)" variant="h5" sx={legalSectionHeadingSx}>
+                <Typography color="#c53c21" variant="h5" sx={legalSectionHeadingSx}>
                     {t.returnProcess}
                 </Typography>
                 <Typography paragraph sx={legalBodySx}>
@@ -57,7 +57,7 @@ export default function Returns() {
                     {t.storeAddress}
                 </Typography>
 
-                <Typography color="rgb(229, 90, 61)" variant="h5" sx={legalSectionHeadingSx}>
+                <Typography color="#c53c21" variant="h5" sx={legalSectionHeadingSx}>
                     {t.refundTiming}
                 </Typography>
                 <Typography paragraph sx={legalBodySx}>
@@ -67,7 +67,7 @@ export default function Returns() {
                     • {t.refundSameMethod}
                 </Typography>
 
-                <Typography color="rgb(229, 90, 61)" variant="h5" sx={legalSectionHeadingSx}>
+                <Typography color="#c53c21" variant="h5" sx={legalSectionHeadingSx}>
                     {t.damagedItems}
                 </Typography>
                 <Typography paragraph sx={legalBodySx}>
@@ -77,14 +77,14 @@ export default function Returns() {
                     {t.warrantyNote}
                 </Typography>
 
-                <Typography color="rgb(229, 90, 61)" variant="h5" sx={legalSectionHeadingSx}>
+                <Typography color="#c53c21" variant="h5" sx={legalSectionHeadingSx}>
                     {t.shippingCosts}
                 </Typography>
                 <Typography paragraph sx={legalBodySx}>
                     {t.shippingCostsText}
                 </Typography>
 
-                <Typography color="rgb(229, 90, 61)" variant="h5" sx={legalSectionHeadingSx}>
+                <Typography color="#c53c21" variant="h5" sx={legalSectionHeadingSx}>
                     {isHebrew ? t.contactUs : t.contactTitle}
                 </Typography>
                 <Typography paragraph sx={legalBodySx}>

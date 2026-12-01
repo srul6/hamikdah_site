@@ -21,7 +21,7 @@ import { trackViewContent, resetViewContentDedupe } from '../analytics/metaTrack
 import { trackGa4ViewItem, resetGa4ViewItemDedupe } from '../analytics/ga4Tracking';
 import { subscribe } from '../consent/consentManager';
 
-const CTA_ORANGE = 'rgba(229, 90, 61, 1)';
+const CTA_ORANGE = '#c53c21';
 const CTA_BEIGE = 'rgba(245, 240, 227, 1)';
 
 function buildInitialSelection(items) {
@@ -272,7 +272,7 @@ export default function BundlePage({ onAddBundle }) {
               pricing={pricing}
               format={(n) => `₪ ${n.toFixed(2)}`}
               regularSx={{
-                color: 'rgba(245, 240, 227, 0.85)',
+                color: 'rgb(245, 240, 227)',
                 opacity: 1
               }}
               finalSx={{ color: 'inherit' }}
@@ -296,7 +296,7 @@ export default function BundlePage({ onAddBundle }) {
           pt: 2
         }}
       >
-        <CircularProgress size={60} sx={{ color: 'rgba(199, 61, 34, 1)' }} />
+        <CircularProgress size={60} sx={{ color: '#c53c21' }} />
       </Container>
     );
   }
@@ -307,7 +307,7 @@ export default function BundlePage({ onAddBundle }) {
         <Typography variant="h5" sx={{ mb: 2, color: '#1d1d1f' }}>
           {t.bundleLoadError}
         </Typography>
-        <Button component={RouterLink} to="/" variant="contained" sx={{ backgroundColor: '#d8472a' }}>
+        <Button component={RouterLink} to="/" variant="contained" sx={{ backgroundColor: '#c53c21' }}>
           {t.home}
         </Button>
       </Container>
@@ -320,7 +320,7 @@ export default function BundlePage({ onAddBundle }) {
         <Typography variant="h5" sx={{ mb: 2, color: '#1d1d1f' }}>
           {t.bundleNotFound}
         </Typography>
-        <Button component={RouterLink} to="/" variant="contained" sx={{ backgroundColor: '#d8472a' }}>
+        <Button component={RouterLink} to="/" variant="contained" sx={{ backgroundColor: '#c53c21' }}>
           {t.home}
         </Button>
       </Container>

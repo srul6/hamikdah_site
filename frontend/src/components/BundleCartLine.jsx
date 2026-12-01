@@ -71,7 +71,7 @@ export function BundleCartComponentLines({ item, sx }) {
       {unavailable && (
         <Typography
           variant="caption"
-          sx={{ display: 'block', color: '#d8472a', mt: 0.25, fontWeight: 600 }}
+          sx={{ display: 'block', color: '#c53c21', mt: 0.25, fontWeight: 600 }}
         >
           {t.bundleCartUnavailable}
         </Typography>
@@ -180,7 +180,7 @@ export function BundleCartSummaryText({ item }) {
         </Typography>
       ))}
       {unavailable && (
-        <Typography sx={{ display: 'block', mt: 0.5, fontSize: '0.85rem', color: '#d8472a' }}>
+        <Typography sx={{ display: 'block', mt: 0.5, fontSize: '0.85rem', color: '#c53c21' }}>
           {t.bundleCartUnavailable}
         </Typography>
       )}

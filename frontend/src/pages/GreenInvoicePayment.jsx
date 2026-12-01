@@ -553,7 +553,7 @@ export default function GreenInvoicePayment() {
                     }}>
                         <Typography variant="body1" sx={{
                             direction: isHebrew ? 'rtl' : 'ltr',
-                            color: 'rgba(229, 90, 61, 1)',
+                            color: '#c53c21',
                             fontWeight: 600,
                             mb: 1
                         }}>
@@ -592,7 +592,7 @@ export default function GreenInvoicePayment() {
             {/* Progress Indicator */}
             <Box sx={{ mt: 2, mb: 6, textAlign: 'center' }}>
                 <Typography variant="h3" sx={{
-                    color: 'rgba(229, 90, 61, 1)',
+                    color: '#c53c21',
                     fontWeight: 600,
                     mb: 0,
                     direction: isHebrew ? 'rtl' : 'ltr'
@@ -627,7 +627,7 @@ export default function GreenInvoicePayment() {
                     <Typography variant="h4" sx={{
                         direction: isHebrew ? 'rtl' : 'ltr',
                         mb: 0,
-                        color: 'rgba(229, 90, 61, 1)',
+                        color: '#c53c21',
                         fontWeight: 600
                     }}>
                         {t.customerInfo}
@@ -647,7 +647,7 @@ export default function GreenInvoicePayment() {
                     <Typography variant="h5" sx={{
                         direction: isHebrew ? 'rtl' : 'ltr',
                         mb: 3,
-                        color: 'rgba(229, 90, 61, 1)',
+                        color: '#c53c21',
                         fontWeight: 600,
                         display: 'flex',
                         justifyContent: 'center',
@@ -659,7 +659,7 @@ export default function GreenInvoicePayment() {
                             width: { xs: 20, sm: 22, md: 24 },
                             height: { xs: 20, sm: 22, md: 24 },
                             borderRadius: '50%',
-                            backgroundColor: 'rgba(229, 90, 61, 1)',
+                            backgroundColor: '#c53c21',
                             display: 'flex',
                             alignItems: 'center',
                             justifyContent: 'center',
@@ -705,7 +705,7 @@ export default function GreenInvoicePayment() {
                                             borderColor: 'rgba(229, 90, 61, 0.5)'
                                         },
                                         '&.Mui-focused .MuiOutlinedInput-notchedOutline': {
-                                            borderColor: 'rgba(229, 90, 61, 1)'
+                                            borderColor: '#c53c21'
                                         }
                                     },
                                     '& .MuiInputLabel-root': {
@@ -758,7 +758,7 @@ export default function GreenInvoicePayment() {
                                             borderColor: 'rgba(229, 90, 61, 0.5)'
                                         },
                                         '&.Mui-focused .MuiOutlinedInput-notchedOutline': {
-                                            borderColor: 'rgba(229, 90, 61, 1)'
+                                            borderColor: '#c53c21'
                                         }
                                     },
                                     '& .MuiInputLabel-root': {
@@ -810,7 +810,7 @@ export default function GreenInvoicePayment() {
                                             borderColor: 'rgba(229, 90, 61, 0.5)'
                                         },
                                         '&.Mui-focused .MuiOutlinedInput-notchedOutline': {
-                                            borderColor: 'rgba(229, 90, 61, 1)'
+                                            borderColor: '#c53c21'
                                         }
                                     },
                                     '& .MuiInputLabel-root': {
@@ -862,7 +862,7 @@ export default function GreenInvoicePayment() {
                                             borderColor: 'rgba(229, 90, 61, 0.5)'
                                         },
                                         '&.Mui-focused .MuiOutlinedInput-notchedOutline': {
-                                            borderColor: 'rgba(229, 90, 61, 1)'
+                                            borderColor: '#c53c21'
                                         }
                                     },
                                     '& .MuiInputLabel-root': {
@@ -879,7 +879,7 @@ export default function GreenInvoicePayment() {
                     <Typography variant="h5" sx={{
                         direction: isHebrew ? 'rtl' : 'ltr',
                         mb: 3,
-                        color: 'rgba(229, 90, 61, 1)',
+                        color: '#c53c21',
                         fontWeight: 600,
                         display: 'flex',
                         alignItems: 'center',
@@ -891,7 +891,7 @@ export default function GreenInvoicePayment() {
                             width: { xs: 20, sm: 22, md: 24 },
                             height: { xs: 20, sm: 22, md: 24 },
                             borderRadius: '50%',
-                            backgroundColor: 'rgba(229, 90, 61, 1)',
+                            backgroundColor: '#c53c21',
                             display: 'flex',
                             alignItems: 'center',
                             justifyContent: 'center',
@@ -920,11 +920,11 @@ export default function GreenInvoicePayment() {
                                     size="small"
                                     onClick={toggleHomeDelivery}
                                     sx={{
-                                        backgroundColor: isHomeDelivery ? '#d8472a' : 'transparent',
-                                        color: isHomeDelivery ? 'white' : '#d8472a',
-                                        borderColor: '#d8472a',
+                                        backgroundColor: isHomeDelivery ? '#c53c21' : 'transparent',
+                                        color: isHomeDelivery ? 'white' : '#c53c21',
+                                        borderColor: '#c53c21',
                                         '&:hover': {
-                                            backgroundColor: isHomeDelivery ? 'rgba(229, 90, 61, 1)' : 'rgba(216, 71, 42, 0.1)',
+                                            backgroundColor: isHomeDelivery ? '#c53c21' : 'rgba(216, 71, 42, 0.1)',
                                             borderColor: '#b83a22'
                                         },
                                         fontSize: { xs: '0.85rem', md: '0.95rem' },
@@ -1055,7 +1055,7 @@ export default function GreenInvoicePayment() {
                                                     borderColor: 'rgba(229, 90, 61, 0.5)'
                                                 },
                                                 '&.Mui-focused .MuiOutlinedInput-notchedOutline': {
-                                                    borderColor: 'rgba(229, 90, 61, 1)'
+                                                    borderColor: '#c53c21'
                                                 }
                                             },
                                             '& .MuiInputLabel-root': {
@@ -1107,7 +1107,7 @@ export default function GreenInvoicePayment() {
                                                     borderColor: 'rgba(229, 90, 61, 0.5)'
                                                 },
                                                 '&.Mui-focused .MuiOutlinedInput-notchedOutline': {
-                                                    borderColor: 'rgba(229, 90, 61, 1)'
+                                                    borderColor: '#c53c21'
                                                 }
                                             },
                                             '& .MuiInputLabel-root': {
@@ -1157,7 +1157,7 @@ export default function GreenInvoicePayment() {
                                                     borderColor: 'rgba(229, 90, 61, 0.5)'
                                                 },
                                                 '&.Mui-focused .MuiOutlinedInput-notchedOutline': {
-                                                    borderColor: 'rgba(229, 90, 61, 1)'
+                                                    borderColor: '#c53c21'
                                                 }
                                             },
                                             '& .MuiInputLabel-root': {
@@ -1193,7 +1193,7 @@ export default function GreenInvoicePayment() {
                                                     borderColor: 'rgba(229, 90, 61, 0.5)'
                                                 },
                                                 '&.Mui-focused .MuiOutlinedInput-notchedOutline': {
-                                                    borderColor: 'rgba(229, 90, 61, 1)'
+                                                    borderColor: '#c53c21'
                                                 }
                                             },
                                             '& .MuiInputLabel-root': {
@@ -1231,7 +1231,7 @@ export default function GreenInvoicePayment() {
                                                     borderColor: 'rgba(229, 90, 61, 0.5)'
                                                 },
                                                 '&.Mui-focused .MuiOutlinedInput-notchedOutline': {
-                                                    borderColor: 'rgba(229, 90, 61, 1)'
+                                                    borderColor: '#c53c21'
                                                 }
                                             },
                                             '& .MuiInputLabel-root': {
@@ -1264,7 +1264,7 @@ export default function GreenInvoicePayment() {
                     <Typography variant="h5" sx={{
                         direction: isHebrew ? 'rtl' : 'ltr',
                         mb: 3,
-                        color: 'rgba(229, 90, 61, 1)',
+                        color: '#c53c21',
                         fontWeight: 600,
                         display: 'flex',
                         alignItems: 'center',
@@ -1276,7 +1276,7 @@ export default function GreenInvoicePayment() {
                             width: { xs: 20, sm: 22, md: 24 },
                             height: { xs: 20, sm: 22, md: 24 },
                             borderRadius: '50%',
-                            backgroundColor: 'rgba(229, 90, 61, 1)',
+                            backgroundColor: '#c53c21',
                             display: 'flex',
                             alignItems: 'center',
                             justifyContent: 'center',
@@ -1337,7 +1337,7 @@ export default function GreenInvoicePayment() {
                                                     .filter(Boolean);
                                                 if (!titles.length) return null;
                                                 return (
-                                                    <Box component="span" sx={{ display: 'block', mt: 0.5, fontSize: '0.85rem', color: '#d8472a' }}>
+                                                    <Box component="span" sx={{ display: 'block', mt: 0.5, fontSize: '0.85rem', color: '#c53c21' }}>
                                                         🎁 {titles.join(', ')}
                                                     </Box>
                                                 );
@@ -1447,7 +1447,7 @@ export default function GreenInvoicePayment() {
                                 direction: isHebrew ? 'rtl' : 'ltr',
                                 textAlign: isHebrew ? 'right' : 'left',
                                 fontWeight: 700,
-                                color: 'rgba(229, 90, 61, 1)',
+                                color: '#c53c21',
                                 fontSize: { xs: '1rem', sm: '1.1rem', md: '1.25rem' }
                             }}>
                                 {t.totalToPay}
@@ -1456,7 +1456,7 @@ export default function GreenInvoicePayment() {
                                 direction: 'ltr',
                                 textAlign: isHebrew ? 'left' : 'right',
                                 fontWeight: 700,
-                                color: 'rgba(229, 90, 61, 1)',
+                                color: '#c53c21',
                                 fontSize: { xs: '1rem', sm: '1.1rem', md: '1.25rem' }
                             }}>
                                 ₪{displayTotal.toFixed(2)}
@@ -1474,9 +1474,9 @@ export default function GreenInvoicePayment() {
                                 onChange={(e) => setTermsAccepted(e.target.checked)}
                                 sx={{
                                     p: 0,
-                                    color: 'rgba(229, 90, 61, 1)',
+                                    color: '#c53c21',
                                     '&.Mui-checked': {
-                                        color: 'rgba(229, 90, 61, 1)',
+                                        color: '#c53c21',
                                     },
                                     '& .MuiSvgIcon-root': {
                                         fontSize: 18,
@@ -1497,7 +1497,7 @@ export default function GreenInvoicePayment() {
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     sx={{
-                                        color: 'rgba(229, 90, 61, 1)',
+                                        color: '#c53c21',
                                         textDecoration: 'underline',
                                         textUnderlineOffset: '4px',
                                         fontSize: 'inherit',
@@ -1540,9 +1540,9 @@ export default function GreenInvoicePayment() {
                                     p: 0,
                                     mt: '0px',
                                     alignSelf: 'flex-start',
-                                    color: 'rgba(229, 90, 61, 1)',
+                                    color: '#c53c21',
                                     '&.Mui-checked': {
-                                        color: 'rgba(229, 90, 61, 1)',
+                                        color: '#c53c21',
                                     },
                                     '& .MuiSvgIcon-root': {
                                         fontSize: 18,
@@ -1603,10 +1603,10 @@ export default function GreenInvoicePayment() {
                                     pt: 1.5,
                                     pb: 1.5,
                                     '&:hover': {
-                                        borderColor: 'rgb(229, 90, 61)'
+                                        borderColor: '#c53c21'
                                     },
                                     '&:focus-within': {
-                                        borderColor: 'rgb(229, 90, 61)'
+                                        borderColor: '#c53c21'
                                     },
                                     transition: 'border-color 0.2s ease'
                                 }}
@@ -1662,11 +1662,11 @@ export default function GreenInvoicePayment() {
                                         bottom: 12,
                                         left: isHebrew ? 15 : 'auto',
                                         right: isHebrew ? 'auto' : 15,
-                                        border: '1px solid rgba(229, 90, 61, 1)',
-                                        color: 'rgba(199, 61, 34, 1)',
+                                        border: '1px solid #c53c21',
+                                        color: '#c53c21',
                                         width: 36,
                                         height: 36,
-                                        '&:hover': { borderColor: 'rgba(199, 61, 34, 1)', backgroundColor: 'rgb(199, 61, 34, 1)', color: 'white' },
+                                        '&:hover': { borderColor: '#c53c21', backgroundColor: 'rgb(199, 61, 34, 1)', color: 'white' },
                                         '&:disabled': { color: 'rgba(208, 79, 54, 0.42)', borderColor: 'rgba(208, 79, 54, 0.42)' }
                                     }}
                                 >
@@ -1682,8 +1682,8 @@ export default function GreenInvoicePayment() {
                                 width: 'fit-content',
                                 margin: '25px auto 0 auto',
                                 borderRadius: 2,
-                                border: '1px solid rgb(229, 90, 61)',
-                                color: 'rgb(229, 90, 61)',
+                                border: '1px solid #c53c21',
+                                color: '#c53c21',
                             }}
                         >
                             <Typography sx={{
@@ -1736,7 +1736,7 @@ export default function GreenInvoicePayment() {
                         onClick={handleGetPaymentForm}
                         disabled={isLoading || !termsAccepted || cartHasUnavailableItems(checkoutCart)}
                         sx={{
-                            background: 'linear-gradient(135deg, rgba(229, 90, 61, 1) 0%, rgba(199, 61, 34, 1) 100%)',
+                            background: 'linear-gradient(135deg, #c53c21 0%, #c53c21 100%)',
                             color: 'white',
                             px: 6,
                             py: 1.5,
@@ -1745,7 +1745,7 @@ export default function GreenInvoicePayment() {
                             borderRadius: 2,
                             boxShadow: '0 8px 25px rgba(229, 90, 61, 0.3)',
                             '&:hover': {
-                                background: 'linear-gradient(135deg, rgba(199, 61, 34, 1) 0%, rgba(229, 90, 61, 1) 100%)',
+                                background: 'linear-gradient(135deg, #c53c21 0%, #c53c21 100%)',
                                 transform: 'translateY(-3px)',
                                 boxShadow: '0 12px 35px rgba(229, 90, 61, 0.4)'
                             },
@@ -1772,8 +1772,8 @@ export default function GreenInvoicePayment() {
                         size="large"
                         onClick={() => navigate('/cart')}
                         sx={{
-                            borderColor: 'rgba(229, 90, 61, 1)',
-                            color: 'rgba(229, 90, 61, 1)',
+                            borderColor: '#c53c21',
+                            color: '#c53c21',
                             px: 4,
                             py: 1.5,
                             fontSize: { xs: '0.9rem', sm: '1rem', md: '1.1rem' },
@@ -1781,7 +1781,7 @@ export default function GreenInvoicePayment() {
                             borderRadius: 2,
                             borderWidth: 1,
                             '&:hover': {
-                                borderColor: 'rgba(199, 61, 34, 1)',
+                                borderColor: '#c53c21',
                                 backgroundColor: 'transparent',
                                 transform: 'translateY(-2px)',
                             },

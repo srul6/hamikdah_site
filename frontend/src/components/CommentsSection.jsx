@@ -166,7 +166,7 @@ export default function CommentsSection() {
                 </Typography>
                 <Typography
                     sx={{
-                        color: '#86868b',
+                        color: '#66666b',
                         fontWeight: 400,
                         fontSize: { xs: '1.05rem', sm: '1.15rem', md: '1.25rem' },
                         lineHeight: 1.4,
@@ -203,7 +203,7 @@ export default function CommentsSection() {
                         isHebrew={isHebrew}
                         aria-label={t.whatOurCustomersSay}
                         trackColor="rgba(216, 71, 42, 0.25)"
-                        fillColor="#d8472a"
+                        fillColor="#c53c21"
                         mapVerticalWheel={false}
                         scrollContainerSx={{
                             // Leave room for card hover lift
@@ -237,7 +237,7 @@ export default function CommentsSection() {
                                         height: { xs: 390, sm: 390, md: 390, lg: 420, xl: 490 },
                                         flexShrink: 0,
                                         borderRadius: 3,
-                                        border: '2px solid #d8472a',
+                                        border: '2px solid #c53c21',
                                         backgroundColor: 'transparent',
                                         backgroundImage: 'none',
                                         boxShadow: 'none',
@@ -285,14 +285,14 @@ export default function CommentsSection() {
                                                         background: 'transparent',
                                                     },
                                                     '&::-webkit-scrollbar-thumb': {
-                                                        background: '#d8472a',
+                                                        background: '#c53c21',
                                                         borderRadius: '3px',
                                                         '&:hover': {
                                                             background: '#b8381f',
                                                         },
                                                     },
                                                     scrollbarWidth: 'thin',
-                                                    scrollbarColor: '#d8472a transparent',
+                                                    scrollbarColor: '#c53c21 transparent',
                                                 }}
                                             >
                                                 <Typography
@@ -326,14 +326,14 @@ export default function CommentsSection() {
                                                         sx={{
                                                             width: '70%',
                                                             height: '1.5px',
-                                                            backgroundColor: 'rgba(229, 90, 61, 1)',
+                                                            backgroundColor: '#c53c21',
                                                             mb: 1.75
                                                         }}
                                                     />
                                                     <Typography
                                                         variant="h6"
                                                         sx={{
-                                                            color: '#d8472a',
+                                                            color: '#c53c21',
                                                             fontWeight: 600,
                                                             m: 0,
                                                             textAlign: 'center',
@@ -484,14 +484,14 @@ export default function CommentsSection() {
                                                         sx={{
                                                             width: '70%',
                                                             height: '1.5px',
-                                                            backgroundColor: 'rgba(229, 90, 61, 1)',
+                                                            backgroundColor: '#c53c21',
                                                             mb: 1.75
                                                         }}
                                                     />
                                                     <Typography
                                                         variant="h6"
                                                         sx={{
-                                                            color: '#d8472a',
+                                                            color: '#c53c21',
                                                             fontWeight: 600,
                                                             m: 0,
                                                             textAlign: 'center',
@@ -522,7 +522,7 @@ export default function CommentsSection() {
                                             <Typography
                                                 variant="h6"
                                                 sx={{
-                                                    color: '#d8472a',
+                                                    color: '#c53c21',
                                                     fontWeight: 600,
                                                     m: 0,
                                                     py: 0.25,

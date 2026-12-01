@@ -141,7 +141,7 @@ export default function BundleProductSection({
         <Typography
           variant="h4"
           sx={{
-            color: 'rgba(229, 90, 61, 1)',
+            color: '#c53c21',
             fontWeight: 600,
             fontSize: { xs: '1.35rem', sm: '1.5rem', md: '1.35rem' },
             lineHeight: 1.25,
@@ -354,7 +354,7 @@ export default function BundleProductSection({
           variant="text"
           disableRipple
           sx={{
-            color: 'rgba(229, 90, 61, 1)',
+            color: '#c53c21',
             textTransform: 'none',
             fontWeight: 600,
             fontSize: { xs: '0.95rem', md: '0.9rem' },
@@ -368,7 +368,7 @@ export default function BundleProductSection({
             '&:hover': {
               backgroundColor: 'transparent',
               textDecoration: 'underline',
-              color: 'rgba(199, 61, 34, 1)'
+              color: '#c53c21'
             }
           }}
         >

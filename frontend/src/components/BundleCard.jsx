@@ -14,7 +14,7 @@ import BundleImage from './BundleImage';
 const SNAKE_COLOR = 'rgb(250, 250, 250)';
 const CARD_RADIUS = 15;
 const STROKE_WIDTH = 2;
-const BORDER_COLOR = 'rgba(199, 61, 34, 1)';
+const BORDER_COLOR = '#c53c21';
 
 export default function BundleCard({ bundle, onAddBundle }) {
   const wrapRef = useRef(null);
@@ -134,7 +134,7 @@ export default function BundleCard({ bundle, onAddBundle }) {
               top: { xs: 14, sm: 18, md: 18 },
               left: { xs: 14, sm: 18, md: 18 },
               zIndex: 10,
-              backgroundColor: 'rgba(199, 61, 34, 1)',
+              backgroundColor: '#c53c21',
               color: 'rgb(245, 240, 227)',
               px: 1.5,
               py: 0.60,
@@ -145,7 +145,7 @@ export default function BundleCard({ bundle, onAddBundle }) {
               boxShadow: 'none',
               '&:hover': {
                 backgroundColor: 'rgb(245, 240, 227)',
-                color: 'rgba(199, 61, 34, 1)',
+                color: '#c53c21',
                 boxShadow: 'none',
                 transition: 'background-color 0.3s ease'
               }
@@ -162,7 +162,7 @@ export default function BundleCard({ bundle, onAddBundle }) {
               top: { xs: 14, sm: 18, md: 18 },
               left: { xs: 14, sm: 18, md: 18 },
               zIndex: 10,
-              backgroundColor: 'rgba(199, 61, 34, 1)',
+              backgroundColor: '#c53c21',
               color: 'rgb(245, 240, 227)',
               px: 1.5,
               py: 0.60,

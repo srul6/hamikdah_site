@@ -70,7 +70,7 @@ export default function HeroSection({ products = [] }) {
                         md: 'translateX(0) rotate(-12deg)'
                     },
                     zIndex: 10,
-                    backgroundColor: 'rgba(229, 90, 61, 1)',
+                    backgroundColor: '#c53c21',
                     border: '1px solid rgba(245, 240, 227, 1)',
                     borderRadius: 1,
                     boxShadow: '0 8px 32px rgba(229, 90, 61, 0.4)',
@@ -134,7 +134,7 @@ export default function HeroSection({ products = [] }) {
                         startIcon={isHebrew ? <ArrowBackIcon /> : null}
                         endIcon={!isHebrew ? <ArrowForwardIcon /> : null}
                         sx={{
-                            backgroundColor: 'rgba(229, 90, 61, 1)',
+                            backgroundColor: '#c53c21',
                             border: '1px solid rgba(245, 240, 227, 1)',
                             color: 'rgba(245, 240, 227, 1)',
                             px: { xs: 3, md: 4 },
@@ -158,7 +158,7 @@ export default function HeroSection({ products = [] }) {
                             },
                             '&:hover': {
                                 backgroundColor: 'rgba(245, 240, 227, 1)',
-                                color: 'rgba(229, 90, 61, 1)',
+                                color: '#c53c21',
                                 transform: 'translateY(-4px)',
                                 boxShadow: '0 12px 40px rgba(229, 90, 61, 0.5)',
                             }

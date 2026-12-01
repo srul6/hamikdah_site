@@ -5,7 +5,7 @@ import PriceDisplay from './PriceDisplay';
 
 const RECT_BG = 'rgba(245, 240, 227, 0.9)';
 const RECT_BG_HOVER = 'rgba(245, 240, 227, 0.95)';
-const ACCENT = 'rgba(199, 61, 34, 1)';
+const ACCENT = '#c53c21';
 
 const rectBaseSx = {
   backgroundColor: RECT_BG,

@@ -49,7 +49,6 @@ export default function PriceDisplay({
                 sx={{
                     fontSize: '0.75em',
                     fontWeight: 400,
-                    opacity: 0.75,
                     textDecoration: 'line-through',
                     textDecorationColor: DISCOUNT_STRIKE_COLOR,
                     textDecorationThickness: '2px',
@@ -63,7 +62,7 @@ export default function PriceDisplay({
                 component="span"
                 sx={{
                     fontWeight: 700,
-                    color: 'rgba(199, 61, 34, 1)',
+                    color: '#c53c21',
                     whiteSpace: 'nowrap',
                     ...finalSx
                 }}

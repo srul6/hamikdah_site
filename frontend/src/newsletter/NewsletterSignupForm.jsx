@@ -39,7 +39,7 @@ const orangeFieldSx = {
             borderWidth: { xs: '0 0 2px 0', sm: '1px' }
         },
         '&.Mui-focused .MuiOutlinedInput-notchedOutline': {
-            borderColor: 'rgba(229, 90, 61, 1)',
+            borderColor: '#c53c21',
             borderWidth: { xs: '0 0 2px 0', sm: '2px' }
         },
         '&.Mui-error .MuiOutlinedInput-notchedOutline': {
@@ -79,15 +79,15 @@ const outlinedFieldSx = {
             borderWidth: '1px'
         },
         '&.Mui-focused .MuiOutlinedInput-notchedOutline': {
-            borderColor: 'rgba(229, 90, 61, 1)',
+            borderColor: '#c53c21',
             borderWidth: '2px'
         },
         '&.Mui-error .MuiOutlinedInput-notchedOutline': {
-            borderColor: 'rgba(229, 90, 61, 1)',
+            borderColor: '#c53c21',
             borderWidth: '1px'
         },
         '&.Mui-error.Mui-focused .MuiOutlinedInput-notchedOutline': {
-            borderColor: 'rgba(229, 90, 61, 1)',
+            borderColor: '#c53c21',
             borderWidth: '2px'
         }
     },
@@ -312,7 +312,7 @@ export default function NewsletterSignupForm({
             >
                 <Typography
                     sx={{
-                        color: '#d8472a',
+                        color: '#c53c21',
                         fontWeight: 800,
                         fontSize: compact ? '1.15rem' : { xs: '1.35rem', sm: '1.55rem' },
                         mb: 1,
@@ -353,7 +353,7 @@ export default function NewsletterSignupForm({
                         mb: 2,
                         px: { xs: 1.5, sm: 2 },
                         py: { xs: 1.25, sm: 1.5 },
-                        border: '2px solid #d8472a',
+                        border: '2px solid #c53c21',
                         borderRadius: 2,
                         backgroundColor: 'rgba(216, 71, 42, 0.08)',
                         textAlign: contentAlign
@@ -361,7 +361,7 @@ export default function NewsletterSignupForm({
                 >
                     <Typography
                         sx={{
-                            color: '#d8472a',
+                            color: '#c53c21',
                             fontWeight: 700,
                             fontSize: compact ? '0.95rem' : { xs: '1rem', sm: '1.1rem' },
                             lineHeight: 1.4
@@ -432,10 +432,10 @@ export default function NewsletterSignupForm({
                         variant="contained"
                         disabled={loading || privacyBlocksSubmit}
                         sx={{
-                            backgroundColor: { xs: 'transparent', sm: '#d8472a' },
-                            color: { xs: '#d8472a', sm: '#f5f0e3' },
+                            backgroundColor: { xs: 'transparent', sm: '#c53c21' },
+                            color: { xs: '#c53c21', sm: '#f5f0e3' },
                             border: {
-                                xs: '1px solid #d8472a',
+                                xs: '1px solid #c53c21',
                                 sm: '1px solid transparent'
                             },
                             fontWeight: 700,
@@ -480,7 +480,7 @@ export default function NewsletterSignupForm({
                         {loading ? (
                             <CircularProgress
                                 size={22}
-                                sx={{ color: { xs: '#d8472a', sm: '#f5f0e3' } }}
+                                sx={{ color: { xs: '#c53c21', sm: '#f5f0e3' } }}
                             />
                         ) : (
                             submitLabel ||
@@ -693,7 +693,7 @@ export default function NewsletterSignupForm({
                                 rel="noopener noreferrer"
                                 onClick={(e) => e.stopPropagation()}
                                 sx={{
-                                    color: 'rgba(229, 90, 61, 1)',
+                                    color: '#b9381f',
                                     textDecoration: 'underline',
                                     textUnderlineOffset: '4px',
                                     fontSize: 'inherit',
@@ -721,9 +721,9 @@ export default function NewsletterSignupForm({
                             }}
                             sx={{
                                 p: 0,
-                                color: 'rgba(229, 90, 61, 1)',
+                                color: '#c53c21',
                                 '&.Mui-checked': {
-                                    color: 'rgba(229, 90, 61, 1)'
+                                    color: '#c53c21'
                                 },
                                 '& .MuiSvgIcon-root': {
                                     fontSize: 18

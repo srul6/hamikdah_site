@@ -30,7 +30,7 @@ export default function ColorSwatches({
       <Typography
         variant="h4"
         sx={{
-          color: 'rgba(229, 90, 61, 1)',
+          color: '#c53c21',
           fontWeight: 600,
           textAlign: centered ? 'center' : (isHebrew ? 'right' : 'left'),
           fontSize: compact
@@ -96,7 +96,7 @@ export default function ColorSwatches({
                     height: swatchSize,
                     borderRadius: '50%',
                     border: selected
-                      ? '1px solid rgba(229, 90, 61, 1)'
+                      ? '1px solid #c53c21'
                       : '2px solid #e0e0e0',
                     boxShadow: selected
                       ? '0 4px 20px rgba(229, 90, 61, 0.3)'

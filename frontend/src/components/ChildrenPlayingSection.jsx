@@ -86,11 +86,11 @@ const ChildrenPlayingSection = forwardRef(function ChildrenPlayingSection(
 
     const resolvedBackground = backgroundColor
         ?? (isLight ? 'rgba(245, 240, 227, 1)' : 'rgb(5, 38, 51)');
-    const titleColor = isLight ? 'rgba(229, 90, 61, 1)' : '#f5f0e3';
+    const titleColor = isLight ? '#c53c21' : '#f5f0e3';
     const progressTrackColor = isLight
         ? 'rgba(229, 90, 61, 0.25)'
         : 'rgba(245, 240, 227, 0.3)';
-    const progressFillColor = isLight ? 'rgba(229, 90, 61, 1)' : '#f5f0e3';
+    const progressFillColor = isLight ? '#c53c21' : '#f5f0e3';
 
     if (items.length === 0) {
         return null;

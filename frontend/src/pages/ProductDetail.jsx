@@ -195,7 +195,7 @@ export default function ProductDetail({
 
   if (!product) return (
     <Container sx={{ py: 8 }}>
-      <Typography variant="h5" sx={{ textAlign: 'center', color: '#86868b' }}>
+      <Typography variant="h5" sx={{ textAlign: 'center', color: '#66666b' }}>
         Loading...
       </Typography>
     </Container>
@@ -335,7 +335,7 @@ export default function ProductDetail({
           <Typography
             variant="h4"
             sx={{
-              color: 'rgba(229, 90, 61, 1)',
+              color: '#c53c21',
               fontWeight: 600,
               textAlign: isHebrew ? 'right' : 'left',
               fontSize: { xs: '1.5rem', sm: '1.7rem', md: '1.8rem' },
@@ -385,7 +385,7 @@ export default function ProductDetail({
                     width: { xs: 40, sm: 50, md: 70 },
                     height: { xs: 40, sm: 50, md: 70 },
                     borderRadius: '50%',
-                    border: selectedColor === color ? '1px solid rgba(229, 90, 61, 1)' : '2px solid #e0e0e0',
+                    border: selectedColor === color ? '1px solid #c53c21' : '2px solid #e0e0e0',
                     boxShadow: selectedColor === color ? '0 4px 20px rgba(229, 90, 61, 0.3)' : '0 2px 8px rgba(0, 0, 0, 0.1)',
                     transition: 'all 0.3s ease',
                     position: 'relative',
@@ -427,7 +427,7 @@ export default function ProductDetail({
         <Typography
           variant="h4"
           sx={{
-            color: 'rgba(229, 90, 61, 1)',
+            color: '#c53c21',
             fontWeight: 600,
             textAlign: isHebrew ? 'right' : 'left',
             fontSize: { xs: '1.5rem', sm: '1.7rem', md: '1.8rem' },
@@ -492,7 +492,7 @@ export default function ProductDetail({
         <Typography
           variant="h4"
           sx={{
-            color: 'rgba(229, 90, 61, 1)',
+            color: '#c53c21',
             fontWeight: 600,
             textAlign: isHebrew ? 'right' : 'left',
             fontSize: { xs: '1.5rem', sm: '1.7rem', md: '1.8rem' },
@@ -536,7 +536,7 @@ export default function ProductDetail({
                 <AccessTimeIcon
                   sx={{
                     fontSize: { xs: '2rem', md: '2.5rem' },
-                    color: 'rgba(229, 90, 61, 1)',
+                    color: '#c53c21',
                     mb: 1
                   }}
                 />
@@ -554,7 +554,7 @@ export default function ProductDetail({
                 <Typography
                   variant="body2"
                   sx={{
-                    color: 'rgba(229, 90, 61, 1)',
+                    color: '#c53c21',
                     fontWeight: 600,
                     fontSize: { xs: '1.1rem', md: '1.3rem' }
                   }}
@@ -587,7 +587,7 @@ export default function ProductDetail({
                 <ExtensionIcon
                   sx={{
                     fontSize: { xs: '2rem', md: '2.5rem' },
-                    color: 'rgba(229, 90, 61, 1)',
+                    color: '#c53c21',
                     mb: 1
                   }}
                 />
@@ -605,7 +605,7 @@ export default function ProductDetail({
                 <Typography
                   variant="body2"
                   sx={{
-                    color: 'rgba(229, 90, 61, 1)',
+                    color: '#c53c21',
                     fontWeight: 600,
                     fontSize: { xs: '1.1rem', md: '1.3rem' }
                   }}
@@ -636,7 +636,7 @@ export default function ProductDetail({
                 <StraightenIcon
                   sx={{
                     fontSize: { xs: '2rem', md: '2.5rem' },
-                    color: 'rgba(229, 90, 61, 1)',
+                    color: '#c53c21',
                     mb: 1
                   }}
                 />
@@ -656,7 +656,7 @@ export default function ProductDetail({
                     <Typography
                       variant="body2"
                       sx={{
-                        color: 'rgba(229, 90, 61, 1)',
+                        color: '#c53c21',
                         fontWeight: 600,
                         fontSize: { xs: '0.9rem', md: '1rem' },
                         mb: 0.5
@@ -669,7 +669,7 @@ export default function ProductDetail({
                     <Typography
                       variant="body2"
                       sx={{
-                        color: 'rgba(229, 90, 61, 1)',
+                        color: '#c53c21',
                         fontWeight: 600,
                         fontSize: { xs: '0.9rem', md: '1rem' },
                         mb: 0.5
@@ -682,7 +682,7 @@ export default function ProductDetail({
                     <Typography
                       variant="body2"
                       sx={{
-                        color: 'rgba(229, 90, 61, 1)',
+                        color: '#c53c21',
                         fontWeight: 600,
                         fontSize: { xs: '0.9rem', md: '1rem' }
                       }}
@@ -715,7 +715,7 @@ export default function ProductDetail({
                 <ChildCareIcon
                   sx={{
                     fontSize: { xs: '2rem', md: '2.5rem' },
-                    color: 'rgba(229, 90, 61, 1)',
+                    color: '#c53c21',
                     mb: 1
                   }}
                 />
@@ -733,7 +733,7 @@ export default function ProductDetail({
                 <Typography
                   variant="body2"
                   sx={{
-                    color: 'rgba(229, 90, 61, 1)',
+                    color: '#c53c21',
                     fontWeight: 600,
                     fontSize: { xs: '1.1rem', md: '1.3rem' }
                   }}
@@ -764,14 +764,14 @@ export default function ProductDetail({
                 <MenuBookIcon
                   sx={{
                     fontSize: { xs: '2rem', md: '2.5rem' },
-                    color: 'rgba(229, 90, 61, 1)',
+                    color: '#c53c21',
                     mb: 1
                   }}
                 />
                 <Typography
                   variant="body2"
                   sx={{
-                    color: 'rgba(229, 90, 61, 1)',
+                    color: '#c53c21',
                     fontWeight: 600,
                     fontSize: { xs: '1.1rem', md: '1.3rem' }
                   }}
@@ -798,7 +798,7 @@ export default function ProductDetail({
         {/* Product Name and Price Section - Matching Homepage Design */}
         <Box
           sx={{
-            border: '2px solid rgba(229, 90, 61, 1)',
+            border: '2px solid #c53c21',
             backdropFilter: 'blur(25px)',
             boxShadow: '0 8px 32px rgba(0, 0, 0, 0.08)',
             borderRadius: 3,
@@ -838,7 +838,7 @@ export default function ProductDetail({
                 fontWeight: 500,
                 textAlign: 'center',
                 lineHeight: 1.1,
-                color: 'rgba(229, 90, 61, 1)',
+                color: '#c53c21',
                 display: '-webkit-box',
                 WebkitLineClamp: 2,
                 WebkitBoxOrient: 'vertical',
@@ -866,7 +866,7 @@ export default function ProductDetail({
               onClick={() => onAddToCart && onAddToCart(product, selectedColor)}
               disabled={!product || product.quantity <= 0}
               sx={{
-                backgroundColor: 'rgba(229, 90, 61, 1)', // Orange background
+                backgroundColor: '#c53c21', // Orange background
                 color: 'rgba(245, 240, 227, 1)', // Light text color
                 width: '80%',
                 maxWidth: '600px', // Same max width as the box above
@@ -939,7 +939,7 @@ export default function ProductDetail({
                     backgroundColor: 'rgba(245, 240, 227, 1)',
                     cursor: 'pointer',
                     transition: 'transform 0.2s ease',
-                    border: '2px solid rgba(229, 90, 61, 1)',
+                    border: '2px solid #c53c21',
                     display: 'flex',
                     flexDirection: 'column',
                     overflow: 'hidden',
@@ -1006,7 +1006,7 @@ export default function ProductDetail({
             onClick={() => onAddToCart && onAddToCart(product, selectedColor)}
             disabled={!product || product.quantity <= 0}
             sx={{
-              backgroundColor: 'rgba(229, 90, 61, 1)',
+              backgroundColor: '#c53c21',
               color: 'rgba(245, 240, 227, 1)',
               px: { xs: 4, md: 6 },
               py: { xs: 1.5, md: 2 },

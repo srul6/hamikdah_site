@@ -135,7 +135,7 @@ export default function PaymentCancel() {
                         startIcon={<ArrowBack />}
                         onClick={handleBackToCart}
                         sx={{
-                            backgroundColor: 'rgba(229, 90, 61, 1)',
+                            backgroundColor: '#c53c21',
                             '&:hover': { backgroundColor: 'rgba(229, 90, 61, 0.8)' },
                             direction: isHebrew ? 'rtl' : 'ltr',
                             '& .MuiButton-startIcon': { marginInlineEnd: 0.5 }

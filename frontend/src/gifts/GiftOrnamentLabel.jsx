@@ -7,7 +7,7 @@ function Ornament() {
         <AutoAwesomeIcon
             aria-hidden
             sx={{
-                color: '#d8472a',
+                color: '#c53c21',
                 fontSize: { xs: 14, sm: 16 },
                 flexShrink: 0,
                 opacity: 0.9

@@ -3,7 +3,7 @@ import { Box } from '@mui/material';
 import { useLanguage } from '../contexts/LanguageContext';
 import { getImageUrl } from '../utils/imageUtils';
 
-const BORDER_COLOR = 'rgba(199, 61, 34, 1)';
+const BORDER_COLOR = '#c53c21';
 
 /**
  * Bundle card/menu image: custom `bundle.image` if set, otherwise N equal

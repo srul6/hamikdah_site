@@ -20,7 +20,7 @@ function Ornament() {
         <AutoAwesomeIcon
             aria-hidden
             sx={{
-                color: '#d8472a',
+                color: '#c53c21',
                 fontSize: { xs: 14, sm: 16 },
                 flexShrink: 0,
                 opacity: 0.9,
@@ -185,7 +185,7 @@ export default function BannerSlot({ placement }) {
                         position: 'absolute',
                         top: 8,
                         ...(isHebrew ? { left: 8 } : { right: 8 }),
-                        color: '#d8472a',
+                        color: '#c53c21',
                         zIndex: 2,
                         backgroundColor: 'transparent',
                         '&:hover': {
@@ -260,7 +260,7 @@ export default function BannerSlot({ placement }) {
                                     display: 'flex',
                                     alignItems: 'center',
                                     justifyContent: 'center',
-                                    backgroundColor: '#d8472a',
+                                    backgroundColor: '#c53c21',
                                     color: '#f5f0e3',
                                     fontWeight: 400,
                                     fontSize: { xs: '0.95rem', sm: '1rem' },
@@ -302,7 +302,7 @@ export default function BannerSlot({ placement }) {
                             textDecoration: 'none',
                             ...(buttonLink && {
                                 cursor: 'pointer',
-                                '&:hover': { color: '#d8472a', textDecoration: 'underline' }
+                                '&:hover': { color: '#c53c21', textDecoration: 'underline' }
                             })
                         }}
                     >
@@ -310,7 +310,7 @@ export default function BannerSlot({ placement }) {
                     </Typography>
                 ) : null}
             </DialogContent>
-            <Box aria-hidden sx={{ height: { xs: 6, sm: 8 }, backgroundColor: '#d8472a', flexShrink: 0 }} />
+            <Box aria-hidden sx={{ height: { xs: 6, sm: 8 }, backgroundColor: '#c53c21', flexShrink: 0 }} />
         </Dialog>
     );
 }

@@ -32,7 +32,7 @@ export default function SkipToContentLink({ targetId }) {
                 px: 2,
                 py: 1,
                 borderRadius: 1,
-                backgroundColor: 'rgba(199, 61, 34, 1)',
+                backgroundColor: '#c53c21',
                 color: 'rgb(245, 240, 227)',
                 fontWeight: 600,
                 textDecoration: 'none',

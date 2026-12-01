@@ -199,7 +199,7 @@ export default function GiftCheckoutModal({ open, onComplete }) {
                     position: 'absolute',
                     top: 8,
                     ...(isHebrew ? { left: 8 } : { right: 8 }),
-                    color: '#d8472a',
+                    color: '#c53c21',
                     zIndex: 2,
                     backgroundColor: 'transparent',
                     '&:hover': {
@@ -322,7 +322,7 @@ export default function GiftCheckoutModal({ open, onComplete }) {
                         onClick={finish}
                         sx={{
                             mt: 2,
-                            backgroundColor: '#d8472a',
+                            backgroundColor: '#c53c21',
                             color: '#f5f0e3',
                             fontWeight: 700,
                             py: 1.1,

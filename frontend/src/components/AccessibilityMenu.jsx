@@ -17,7 +17,7 @@ import { useLanguage } from '../contexts/LanguageContext';
 import { translations } from '../translations/translations';
 import { TEXT_SCALES, useAccessibility } from '../contexts/AccessibilityContext';
 
-const RED = 'rgba(199, 61, 34, 1)';
+const RED = '#c53c21';
 const CREAM = 'rgb(245, 240, 227)';
 const INK = '#1d1d1f';
 

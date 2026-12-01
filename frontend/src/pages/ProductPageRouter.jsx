@@ -150,7 +150,7 @@ export default function ProductPageRouter({ onAddToCart }) {
                 minHeight: '50vh',
                 pt: 2
             }}>
-                <CircularProgress size={60} sx={{ color: 'rgba(199, 61, 34, 1)' }} />
+                <CircularProgress size={60} sx={{ color: '#c53c21' }} />
             </Container>
         );
     }

@@ -19,7 +19,7 @@ import { useLanguage } from '../contexts/LanguageContext';
 import { translations } from '../translations/translations';
 import { useConsent } from './ConsentContext';
 
-const ACCENT = 'rgba(229, 90, 61, 1)';
+const ACCENT = '#c53c21';
 const CREAM = 'rgb(245, 240, 227)';
 const INK = '#1a1a1a';
 
