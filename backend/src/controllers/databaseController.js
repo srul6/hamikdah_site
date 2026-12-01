@@ -561,54 +561,6 @@ class DatabaseController {
         return result.rows[0] || null;
     }
 
-    // ===== CART =====
-
-    async getCart() {
-        try {
-            const result = await pool.query('SELECT * FROM cart');
-            return result.rows || [];
-        } catch (error) {
-            console.error('Error fetching cart:', error);
-            return [];
-        }
-    }
-
-    async saveCart(cartItems) {
-        try {
-            // Validate input
-            if (!Array.isArray(cartItems)) {
-                throw new Error('cartItems must be an array');
-            }
-
-            // Clear existing cart
-            await pool.query('DELETE FROM cart');
-
-            // Insert new cart items (only if there are items)
-            if (cartItems.length > 0) {
-                const values = cartItems.map((item, index) => {
-                    const base = index * 3;
-                    return `($${base + 1}, $${base + 2}, $${base + 3})`;
-                }).join(', ');
-
-                const params = cartItems.flatMap(item => [
-                    item.product_id || null,
-                    item.quantity || 1,
-                    item.price || null
-                ]);
-
-                await pool.query(
-                    `INSERT INTO cart (product_id, quantity, price) VALUES ${values}`,
-                    params
-                );
-            }
-
-            return true;
-        } catch (error) {
-            console.error('Error saving cart:', error);
-            throw error;
-        }
-    }
-
     // ===== COMMENTS =====
 
     async getAllComments() {

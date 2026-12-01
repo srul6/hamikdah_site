@@ -95,3 +95,6 @@ jspm_packages/
 
 # Image WebP migration backups (local only)
 .image-migration-backup/
+
+# Local DB backups
+.db-backup/
