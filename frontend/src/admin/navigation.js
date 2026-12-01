@@ -13,6 +13,7 @@ import RateReviewOutlinedIcon from '@mui/icons-material/RateReviewOutlined';
 import KeyOutlinedIcon from '@mui/icons-material/KeyOutlined';
 import ForumOutlinedIcon from '@mui/icons-material/ForumOutlined';
 import ContactMailOutlinedIcon from '@mui/icons-material/ContactMailOutlined';
+import MarkEmailReadOutlinedIcon from '@mui/icons-material/MarkEmailReadOutlined';
 
 /**
  * Admin information architecture. `path` is relative to /admin.
@@ -35,6 +36,7 @@ export const NAV_GROUPS = [
   {
     label: 'ניוזלטר',
     items: [
+      { path: 'newsletter/campaigns', label: 'קמפיינים', icon: MarkEmailReadOutlinedIcon },
       { path: 'newsletter/subscribers', label: 'מנויים', icon: ContactMailOutlinedIcon }
     ]
   },

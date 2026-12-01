@@ -208,6 +208,19 @@ function SubscriberDrawer({ id, onClose, onChanged }) {
               ]}
             />
           ) : null}
+          {subscriber?.campaigns?.length ? (
+            <Box sx={{ mt: 3 }}>
+              <Typography variant="overline" color="text.secondary">קמפיינים שקיבל/ה</Typography>
+              <Box component="ul" sx={{ m: 0, mt: 1, p: 0, listStyle: 'none', display: 'grid', gap: 1 }}>
+                {subscriber.campaigns.map((c) => (
+                  <Box component="li" key={c.id} sx={{ display: 'flex', justifyContent: 'space-between', gap: 1 }}>
+                    <Typography variant="body2" noWrap>{c.name || c.subject}</Typography>
+                    <Typography variant="caption" sx={{ whiteSpace: 'nowrap' }}>{formatDate(c.sent_at)}</Typography>
+                  </Box>
+                ))}
+              </Box>
+            </Box>
+          ) : null}
         </Box>
 
         {subscriber ? (

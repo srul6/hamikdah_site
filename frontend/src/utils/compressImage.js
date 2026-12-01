@@ -137,6 +137,53 @@ export async function compressImageToWebp(file, { quality = WEBP_QUALITY } = {})
     }
 }
 
+/**
+ * Email images (newsletter): Outlook can't show WebP, so these stay JPG/PNG.
+ * Wide images are scaled down to `maxWidth` (emails are 600px; 1200 keeps them sharp on retina).
+ * PNG with transparency stays PNG; everything else becomes a JPEG.
+ */
+export async function prepareEmailImage(file, { maxWidth = 1200, quality = 0.86 } = {}) {
+    const originalSize = file?.size || 0;
+    const unchanged = (reason) => ({ file, converted: false, reason, originalSize, newSize: originalSize });
+    if (!file || !file.type || !file.type.startsWith('image/')) return unchanged('not-image');
+    if (file.type === 'image/gif') return unchanged('gif');
+
+    let source;
+    try {
+        source = await decode(file);
+    } catch (_) {
+        return unchanged('decode-failed');
+    }
+    try {
+        const w = source.width || source.naturalWidth;
+        const h = source.height || source.naturalHeight;
+        if (!w || !h) return unchanged('decode-failed');
+        const scale = Math.min(1, maxWidth / w);
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.round(w * scale);
+        canvas.height = Math.round(h * scale);
+        const ctx = canvas.getContext('2d');
+        const keepPng = file.type === 'image/png';
+        if (!keepPng) {
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+        }
+        ctx.drawImage(source, 0, 0, canvas.width, canvas.height);
+        const type = keepPng ? 'image/png' : 'image/jpeg';
+        const blob = await toBlob(canvas, type, keepPng ? undefined : quality);
+        if (!blob) return unchanged('encode-failed');
+        // Already small and the right format? keep the original bytes
+        if (scale === 1 && file.type === type && blob.size >= originalSize) return unchanged('kept');
+        const base = String(file.name || 'image').replace(/\.[^.]+$/, '') || 'image';
+        const out = new File([blob], `${base}.${keepPng ? 'png' : 'jpg'}`, { type, lastModified: Date.now() });
+        return { file: out, converted: true, reason: null, originalSize, newSize: out.size };
+    } catch (_) {
+        return unchanged('encode-failed');
+    } finally {
+        if (source && typeof source.close === 'function') source.close();
+    }
+}
+
 export function formatBytes(n) {
     if (!n && n !== 0) return '';
     if (n < 1024) return `${n} B`;

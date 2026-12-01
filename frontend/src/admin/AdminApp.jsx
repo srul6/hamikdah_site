@@ -27,6 +27,8 @@ import ReviewsPage from './pages/ReviewsPage';
 import CredentialsPage from './pages/CredentialsPage';
 import FeedbackPage from './pages/FeedbackPage';
 import NewsletterSubscribersPage from './pages/NewsletterSubscribersPage';
+import CampaignsPage from './newsletter/CampaignsPage';
+import CampaignEditorRoute from './newsletter/CampaignEditorPage';
 
 const SESSION_CHECK_MS = 5 * 60 * 1000;
 
@@ -122,6 +124,8 @@ export default function AdminApp() {
               <Route path="coupons" element={<CouponsPage />} />
               <Route path="feedback" element={<FeedbackPage />} />
               <Route path="newsletter/subscribers" element={<NewsletterSubscribersPage />} />
+              <Route path="newsletter/campaigns" element={<CampaignsPage />} />
+              <Route path="newsletter/campaigns/:campaignId" element={<CampaignEditorRoute />} />
               <Route path="products" element={<ProductsPage />} />
               <Route path="products/new" element={<ProductEditorPage />} />
               <Route path="products/:productId" element={<ProductEditorPage />} />

@@ -17,6 +17,7 @@
 //   banners/
 //   promo-slides/
 //   pages/homepage-text/
+//   newsletter/                        (campaign email images, JPG/PNG)
 //   uploads/<user>/                    (legacy / unknown folder)
 
 const crypto = require('crypto');
@@ -40,7 +41,8 @@ const SITE_FOLDERS = {
     gifts: 'gifts',
     banners: 'banners',
     'promo-slides': 'promo-slides',
-    'homepage-text': 'pages/homepage-text'
+    'homepage-text': 'pages/homepage-text',
+    newsletter: 'newsletter'
 };
 
 /** Lowercase ASCII slug for one path segment ("Beige/Light Blue" → "beige-light-blue"). */

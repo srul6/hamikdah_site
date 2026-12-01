@@ -5,7 +5,7 @@ import CloseIcon from '@mui/icons-material/Close';
 import AddPhotoAlternateOutlinedIcon from '@mui/icons-material/AddPhotoAlternateOutlined';
 import PlayCircleOutlineIcon from '@mui/icons-material/PlayCircleOutline';
 import { API_ENDPOINTS } from '../../config';
-import { compressImageToWebp, formatBytes, BLOCKING_REASONS } from '../../utils/compressImage';
+import { compressImageToWebp, prepareEmailImage, formatBytes, BLOCKING_REASONS } from '../../utils/compressImage';
 import { FieldLabel } from './ui';
 import { tokens } from '../theme';
 
@@ -29,7 +29,8 @@ export default function ImageUploader({
   multiple = false,
   acceptVideos = false,
   productId = null,
-  colorName = ''
+  colorName = '',
+  emailSafe = false
 }) {
   const [isDragging, setIsDragging] = useState(false);
   const [isUploading, setIsUploading] = useState(false);
@@ -88,6 +89,15 @@ export default function ImageUploader({
       for (const original of validFiles) {
         if (!original.type.startsWith('image/')) {
           preparedFiles.push(original);
+          continue;
+        }
+        // Newsletter images stay JPG/PNG (Outlook can't show WebP)
+        if (emailSafe) {
+          const emailResult = await prepareEmailImage(original);
+          if (emailResult.reason === 'decode-failed' || emailResult.reason === 'encode-failed') {
+            throw new Error(`לא הצלחנו לעבד את "${original.name}". שמרו אותה כ-JPG או PNG ונסו שוב.`);
+          }
+          preparedFiles.push(emailResult.file);
           continue;
         }
         const result = await compressImageToWebp(original);
@@ -255,7 +265,7 @@ export default function ImageUploader({
       {isUploading ? (
         <>
           <CircularProgress size={22} sx={{ color: tokens.textMuted }} />
-          <Typography variant="caption">{isOptimizing ? 'ממיר ל-WebP…' : 'מעלה…'}</Typography>
+          <Typography variant="caption">{isOptimizing ? (emailSafe ? 'מכין את התמונה…' : 'ממיר ל-WebP…') : 'מעלה…'}</Typography>
         </>
       ) : compact ? (
         <>

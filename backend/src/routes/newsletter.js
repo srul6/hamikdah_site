@@ -219,7 +219,9 @@ router.get('/unsubscribe', unsubscribeLimiter, async (req, res) => {
 /** POST /api/newsletter/unsubscribe — { email } or { token }; HTML form also supported */
 router.post('/unsubscribe', unsubscribeLimiter, async (req, res) => {
     try {
-        const { email, token } = req.body || {};
+        const { email } = req.body || {};
+        // One-click unsubscribe (RFC 8058): mail apps POST to the List-Unsubscribe URL with the token in the query
+        const token = (req.body && req.body.token) || (typeof req.query.token === 'string' ? req.query.token : undefined);
         const language = requestLanguage(req);
         const asHtml = wantsHtml(req);
 

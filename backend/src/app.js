@@ -51,7 +51,13 @@ function setSpaBuildCacheHeaders(res, filePath) {
 }
 
 const app = express();
-app.use(express.json());
+// Keep the raw body for webhook signature checks (Resend)
+app.use(express.json({
+    limit: '1mb',
+    verify: (req, res, buf) => {
+        if (req.originalUrl && req.originalUrl.startsWith('/api/newsletter/resend-webhook')) req.rawBody = buf;
+    }
+}));
 app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser()); // Parse cookies
 app.set('trust proxy', 1);
@@ -137,6 +143,7 @@ app.use('/api/coupons', require('./routes/coupons'));
 app.use('/api/upload', require('./routes/upload'));
 app.use('/api/comments', require('./routes/comments'));
 app.use('/api/feedback', require('./routes/feedback'));
+app.use('/api/newsletter/resend-webhook', require('./routes/newsletterWebhook'));
 app.use('/api/newsletter/admin', require('./routes/newsletterAdmin'));
 app.use('/api/newsletter', require('./routes/newsletter'));
 app.use('/api/gifts', require('./routes/gifts'));
@@ -292,6 +299,9 @@ const PORT = process.env.PORT || 5001;
 ensurePromoSlidesSchema().catch((err) => {
     console.warn('ensurePromoSlidesSchema:', err?.message || err);
 });
+
+// Finish newsletter campaigns that were mid-send when the server restarted
+require('./services/newsletterCampaignService').resumeInterrupted();
 
 // Production-ready server startup
 if (process.env.NODE_ENV === 'production') {
