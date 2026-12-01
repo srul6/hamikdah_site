@@ -1456,6 +1456,10 @@ export default function ThirdTempleProductPage({ onAddToCart, product: productPr
                 {/* Advantages Scrolling Container */}
                 <Box
                     ref={advantageScrollContainerRef}
+                    // Focusable so keyboard users can scroll it with the arrow keys
+                    role="region"
+                    tabIndex={0}
+                    aria-label={isHebrew ? 'יתרונות הערכה' : 'Kit Advantages'}
                     sx={{
                         overflowX: 'auto',
                         overflowY: 'hidden',

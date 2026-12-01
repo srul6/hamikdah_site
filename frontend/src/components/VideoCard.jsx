@@ -65,6 +65,7 @@ export default function VideoCard() {
         transform: 'translateY(50px) scale(0.95)', // Enhanced initial state
         margin: '20px 0px 50px 0px',
         backgroundColor: 'transparent', // Transparent background
+        '&:hover .video-pause-button': { opacity: 1 },
         '&:hover': {
           transform: 'translateY(-8px) scale(1.02)', // Enhanced hover effect
           boxShadow: '0 20px 60px rgba(0, 0, 0, 0.25)', // Enhanced shadow
@@ -93,13 +94,21 @@ export default function VideoCard() {
       <IconButton
         onClick={() => setUserPaused(!paused)}
         aria-label={paused ? t.a11yPlayVideo : t.a11yPauseVideo}
+        className="video-pause-button"
         sx={{
           position: 'absolute',
           bottom: 12,
           left: 12,
           backgroundColor: 'rgba(0, 0, 0, 0.5)',
           color: 'white',
-          '&:hover': { backgroundColor: 'rgba(0, 0, 0, 0.7)' }
+          transition: 'opacity 0.2s ease',
+          '&:hover': { backgroundColor: 'rgba(0, 0, 0, 0.7)' },
+          // Mouse devices: hidden until the video is hovered. Touch screens have
+          // no hover, so it stays visible there; keyboard focus always shows it.
+          '@media (hover: hover) and (pointer: fine)': {
+            opacity: 0,
+            '&:focus-visible': { opacity: 1 }
+          }
         }}
       >
         {paused ? <PlayArrowIcon /> : <PauseIcon />}

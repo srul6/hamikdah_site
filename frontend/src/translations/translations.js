@@ -445,6 +445,7 @@ export const translations = {
         // Accessibility menu
         a11yMenuTitle: 'תפריט נגישות',
         a11yMenuOpen: 'פתיחת תפריט נגישות',
+        a11yHideButton: 'הסתרת כפתור הנגישות',
         a11yTextSize: 'גודל טקסט',
         a11yIncreaseText: 'הגדלת טקסט',
         a11yDecreaseText: 'הקטנת טקסט',
@@ -926,6 +927,7 @@ export const translations = {
         // Accessibility menu
         a11yMenuTitle: 'Accessibility menu',
         a11yMenuOpen: 'Open accessibility menu',
+        a11yHideButton: 'Hide the accessibility button',
         a11yTextSize: 'Text size',
         a11yIncreaseText: 'Increase text',
         a11yDecreaseText: 'Decrease text',

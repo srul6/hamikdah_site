@@ -21,6 +21,8 @@ const RED = '#c53c21';
 const CREAM = 'rgb(245, 240, 227)';
 const INK = '#1d1d1f';
 
+const HIDDEN_KEY = 'a11yButtonHidden';
+
 const TOGGLES = [
     { key: 'highContrast', label: 'a11yHighContrast', Icon: ContrastIcon },
     { key: 'grayscale', label: 'a11yGrayscale', Icon: FilterBAndWIcon },
@@ -59,6 +61,24 @@ export default function AccessibilityMenu() {
     const t = translations[language] || translations.HE;
     const { settings, updateSetting, resetSettings } = useAccessibility();
     const [open, setOpen] = useState(false);
+    // A visitor can hide the floating button for the rest of this visit (it
+    // comes back in a new tab or visit; the statement page stays in the footer).
+    const [hidden, setHidden] = useState(() => {
+        try {
+            return window.sessionStorage.getItem(HIDDEN_KEY) === '1';
+        } catch (_) {
+            return false;
+        }
+    });
+
+    const hideButton = () => {
+        setHidden(true);
+        try {
+            window.sessionStorage.setItem(HIDDEN_KEY, '1');
+        } catch (_) {
+            // Storage blocked: hidden until the page reloads
+        }
+    };
 
     const changeTextScale = (delta) => {
         const next = Math.min(Math.max(0, settings.textScale + delta), TEXT_SCALES.length - 1);
@@ -67,6 +87,16 @@ export default function AccessibilityMenu() {
 
     return (
         <>
+            {!hidden && (
+            <Box
+                sx={{
+                    position: 'fixed',
+                    top: '50%',
+                    right: 0,
+                    transform: 'translateY(-50%)',
+                    zIndex: 1200
+                }}
+            >
             <Tooltip title={t.a11yMenuTitle} placement={isHebrew ? 'right' : 'left'}>
                 <IconButton
                     onClick={() => setOpen(true)}
@@ -74,11 +104,6 @@ export default function AccessibilityMenu() {
                     aria-haspopup="dialog"
                     aria-expanded={open}
                     sx={{
-                        position: 'fixed',
-                        top: '50%',
-                        right: 0,
-                        transform: 'translateY(-50%)',
-                        zIndex: 1200,
                         width: { xs: 42, sm: 48 },
                         height: { xs: 42, sm: 48 },
                         borderRadius: '10px 0 0 10px',
@@ -92,6 +117,27 @@ export default function AccessibilityMenu() {
                     <AccessibilityNewIcon />
                 </IconButton>
             </Tooltip>
+            <IconButton
+                onClick={hideButton}
+                aria-label={t.a11yHideButton}
+                sx={{
+                    position: 'absolute',
+                    top: -8,
+                    left: -8,
+                    width: 20,
+                    height: 20,
+                    p: 0,
+                    backgroundColor: '#fff',
+                    color: INK,
+                    border: `1px solid ${INK}`,
+                    '&:hover': { backgroundColor: '#eee' },
+                    '& .MuiSvgIcon-root': { fontSize: 14 }
+                }}
+            >
+                <CloseIcon />
+            </IconButton>
+            </Box>
+            )}
 
             <Drawer
                 anchor="right"

@@ -398,6 +398,10 @@ export default function SnakeScrollGallery({
                 ref={scrollContainerRef}
                 data-snake-scroll-container
                 data-children-playing-scroll
+                // Focusable so keyboard users can scroll it with the arrow keys
+                role="region"
+                tabIndex={0}
+                aria-label={ariaLabel}
                 sx={{
                     overflowX: 'auto',
                     overflowY: 'hidden',
