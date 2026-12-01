@@ -22,7 +22,7 @@ import { getProductPath, isMikdashProduct as checkIsMikdashProduct } from '../ut
 import ChildrenPlayingSection from '../components/ChildrenPlayingSection';
 import PriceDisplay from '../components/PriceDisplay';
 import { computeProductPricing } from '../utils/productPricing';
-import { buttonProps, visuallyHiddenSx } from '../utils/a11y';
+import { buttonProps } from '../utils/a11y';
 import { useReducedMotion } from '../contexts/AccessibilityContext';
 
 export default function ProductDetail({
@@ -45,7 +45,7 @@ export default function ProductDetail({
 
   const buttonTargetRef = useRef(null); // Reference to the target position
 
-  // Description typewriter (desktop): starts typing when it scrolls into view
+  // Description word-by-word typewriter (desktop): starts when it scrolls into view
   const reducedMotion = useReducedMotion();
   const descRef = useRef(null);
   const [descInView, setDescInView] = useState(false);
@@ -66,31 +66,34 @@ export default function ProductDetail({
     return () => observer.disconnect();
   });
 
-  const [typedCount, setTypedCount] = useState(0);
   const descriptionText = product ? ((isHebrew ? product.description_he : product.description_en) || '') : '';
+  // Words (with the spaces kept) for the blur-in reveal
+  const descriptionWords = descriptionText.split(/(\s+)/);
+  const wordCount = descriptionWords.filter((w) => w.trim()).length || 1;
+  // Word-by-word typewriter: about 2 seconds in total, whatever the length
+  const [shownWords, setShownWords] = useState(0);
   useEffect(() => {
-    setTypedCount(0);
+    setShownWords(0);
   }, [descriptionText]);
   useEffect(() => {
     if (!descInView || !descriptionText) return undefined;
     if (reducedMotion) {
-      setTypedCount(descriptionText.length);
+      setShownWords(wordCount);
       return undefined;
     }
-    // About 2.5 seconds in total, whatever the length
-    const delay = Math.min(40, Math.max(12, 2500 / descriptionText.length));
+    const delay = Math.min(140, Math.max(40, 2000 / wordCount));
     const timer = window.setInterval(() => {
-      setTypedCount((count) => {
-        if (count >= descriptionText.length) {
+      setShownWords((n) => {
+        if (n >= wordCount) {
           window.clearInterval(timer);
-          return count;
+          return n;
         }
-        return count + 1;
+        return n + 1;
       });
     }, delay);
     return () => window.clearInterval(timer);
-  }, [descInView, descriptionText, reducedMotion]);
-  const typingDone = typedCount >= descriptionText.length;
+  }, [descInView, descriptionText, reducedMotion, wordCount]);
+  const typingDone = shownWords >= wordCount;
   // Desktop vertical gallery: scroll indicator state
   const galleryColumnRef = useRef(null);
   const [galleryScrollState, setGalleryScrollState] = useState({ scrollable: false, progress: 0, visible: 1 });
@@ -768,28 +771,48 @@ export default function ProductDetail({
           <Box component="span" sx={{ display: { xs: 'inline', md: 'none' } }}>
             {productDescription}
           </Box>
-          {/* Desktop: typewriter. The invisible full text keeps the frame at its final size. */}
-          <Box component="span" sx={{ display: { xs: 'none', md: 'block' }, position: 'relative' }}>
-            <Box component="span" sx={visuallyHiddenSx}>{productDescription}</Box>
-            <Box component="span" aria-hidden sx={{ visibility: 'hidden' }}>{productDescription}</Box>
-            <Box component="span" aria-hidden sx={{ position: 'absolute', inset: 0 }}>
-              {descriptionText.slice(0, typedCount)}
-              {!typingDone && (
-                <Box
-                  component="span"
-                  sx={{
-                    display: 'inline-block',
-                    width: '2px',
-                    height: '1em',
-                    ml: '2px',
-                    verticalAlign: '-0.1em',
-                    backgroundColor: '#c53c21',
-                    animation: 'typewriterCaret 0.8s steps(1) infinite',
-                    '@keyframes typewriterCaret': { '50%': { opacity: 0 } }
-                  }}
-                />
-              )}
-            </Box>
+          {/* Desktop: typewriter that writes whole words, right to left in Hebrew.
+              Hidden words still take their space, so the frame never jumps. */}
+          <Box component="span" sx={{ display: { xs: 'none', md: 'inline' } }}>
+            {(() => {
+              let wordIndex = -1;
+              return descriptionWords.map((part, i) => {
+                if (!part.trim()) return part;
+                wordIndex += 1;
+                const visible = wordIndex < shownWords;
+                const isLastShown = !typingDone && wordIndex === shownWords - 1;
+                return (
+                  <Box
+                    key={i}
+                    component="span"
+                    sx={{
+                      opacity: visible ? 1 : 0,
+                      transition: reducedMotion ? 'none' : 'opacity 0.12s ease-out',
+                      position: 'relative'
+                    }}
+                  >
+                    {part}
+                    {isLastShown && (
+                      // Blinking caret after the last written word (zero width, no layout shift)
+                      <Box
+                        component="span"
+                        aria-hidden
+                        sx={{
+                          position: 'absolute',
+                          top: '0.1em',
+                          bottom: '0.1em',
+                          [isHebrew ? 'left' : 'right']: '-5px',
+                          width: '2px',
+                          backgroundColor: '#c53c21',
+                          animation: 'typewriterCaret 0.8s steps(1) infinite',
+                          '@keyframes typewriterCaret': { '50%': { opacity: 0 } }
+                        }}
+                      />
+                    )}
+                  </Box>
+                );
+              });
+            })()}
           </Box>
         </Typography>
         </Box>
