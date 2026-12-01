@@ -641,8 +641,8 @@ export default function ProductDetail({
         <Box
           sx={{
             display: { xs: 'block', md: 'grid' },
-            gridTemplateColumns: { md: 'minmax(0, 1fr) 1px minmax(0, 1fr)' },
-            gridTemplateAreas: { md: '"desc line feat" "kids kids kids"' },
+            gridTemplateColumns: { md: 'minmax(0, 1fr) minmax(0, 1fr)' },
+            gridTemplateAreas: { md: '"desc feat" "kids kids"' },
             columnGap: { md: 6 },
             alignItems: 'start',
             direction: isHebrew ? 'rtl' : 'ltr'
@@ -672,13 +672,18 @@ export default function ProductDetail({
           sx={{
             color: '#1d1d1f',
             lineHeight: 1.6,
-            textAlign: isHebrew ? 'right' : 'left',
+            textAlign: { xs: isHebrew ? 'right' : 'left', md: 'center' },
             fontSize: { xs: '1.1rem', sm: '1.2rem', md: '1.5rem' },
             mb: 4,
             maxWidth: { xs: '80%', sm: '80%', md: '100%' },
             mx: 'auto',
             direction: isHebrew ? 'rtl' : 'ltr',
-            transition: 'font-size 0.3s ease, max-width 0.3s ease'
+            transition: 'font-size 0.3s ease, max-width 0.3s ease',
+            // Desktop: framed like the feature cards
+            p: { md: 3 },
+            backgroundColor: { md: 'rgba(245, 240, 227, 0.8)' },
+            border: { md: '1px solid rgba(229, 90, 61, 0.2)' },
+            borderRadius: { md: 3 }
           }}
         >
           {productDescription}
@@ -704,18 +709,6 @@ export default function ProductDetail({
           theme="light"
         />
         </Box>
-
-        {/* Vertical delimiter between description and features (desktop) */}
-        <Box
-          aria-hidden
-          sx={{
-            display: { xs: 'none', md: 'block' },
-            gridArea: 'line',
-            alignSelf: 'stretch',
-            backgroundColor: 'rgba(229, 90, 61, 0.2)',
-            my: 2
-          }}
-        />
 
         <Box sx={{ gridArea: 'feat' }}>
         {/* Divider between description / kids playing and features (phones only) */}
