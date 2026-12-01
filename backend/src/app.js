@@ -112,6 +112,15 @@ if (process.env.NODE_ENV !== 'production') {
     });
 }
 
+// api.bmikdash.com is for the API only: send page visits to the real site so no
+// duplicate (and broken) copy of the website lives on the API host
+const API_ONLY_HOST = 'api.bmikdash.com';
+app.use((req, res, next) => {
+    if (req.hostname !== API_ONLY_HOST) return next();
+    if (req.path.startsWith('/api/') || req.path.startsWith('/images/')) return next();
+    return res.redirect(301, `https://bmikdash.com${req.originalUrl}`);
+});
+
 // Serve product images statically (30-day cache)
 app.use('/images', express.static(path.join(__dirname, '../public/images'), {
     setHeaders(res) {
