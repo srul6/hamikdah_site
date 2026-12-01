@@ -443,6 +443,27 @@ export default function ProductDetail({
               direction: isHebrew ? 'rtl' : 'ltr'
             }}
           >
+            {/* Product name, written vertically above the swatches */}
+            <Typography
+              aria-hidden
+              sx={{
+                writingMode: 'vertical-rl',
+                transform: 'rotate(180deg)',
+                whiteSpace: 'nowrap',
+                overflow: 'hidden',
+                textOverflow: 'ellipsis',
+                minHeight: 0,
+                flexShrink: 1,
+                mb: 3,
+                color: '#c53c21',
+                fontWeight: 600,
+                fontSize: { md: '1.6rem', lg: '1.9rem' },
+                lineHeight: 1.1,
+                letterSpacing: '0.02em'
+              }}
+            >
+              {productName}
+            </Typography>
             <Box
               role="group"
               aria-label={t.colors}
