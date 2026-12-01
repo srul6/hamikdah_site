@@ -477,6 +477,19 @@ export default function ProductDetail({
 
       {/* Product Info Section */}
       <Container maxWidth="lg" sx={{ py: 4 }}>
+        {/* Desktop: description and features side by side; kids playing below both.
+            Phones keep the original stacked order (description, kids, features). */}
+        <Box
+          sx={{
+            display: { xs: 'block', md: 'grid' },
+            gridTemplateColumns: { md: 'minmax(0, 1fr) minmax(0, 1fr)' },
+            gridTemplateAreas: { md: '"desc feat" "kids kids"' },
+            columnGap: { md: 6 },
+            alignItems: 'start',
+            direction: isHebrew ? 'rtl' : 'ltr'
+          }}
+        >
+        <Box sx={{ gridArea: 'desc' }}>
         {/* A Bit About the Product Heading */}
         <Typography
           variant="h4"
@@ -486,7 +499,7 @@ export default function ProductDetail({
             textAlign: isHebrew ? 'right' : 'left',
             fontSize: { xs: '1.5rem', sm: '1.7rem', md: '1.8rem' },
             mb: 2,
-            maxWidth: { xs: '80%', sm: '80%', md: '80%', lg: '70%' },
+            maxWidth: { xs: '80%', sm: '80%', md: '100%' },
             mx: 'auto',
             direction: isHebrew ? 'rtl' : 'ltr'
           }}
@@ -503,7 +516,7 @@ export default function ProductDetail({
             textAlign: isHebrew ? 'right' : 'left',
             fontSize: { xs: '1.1rem', sm: '1.2rem', md: '1.5rem' },
             mb: 4,
-            maxWidth: { xs: '80%', sm: '80%', md: '80%', lg: '70%' },
+            maxWidth: { xs: '80%', sm: '80%', md: '100%' },
             mx: 'auto',
             direction: isHebrew ? 'rtl' : 'ltr',
             transition: 'font-size 0.3s ease, max-width 0.3s ease'
@@ -511,7 +524,9 @@ export default function ProductDetail({
         >
           {productDescription}
         </Typography>
+        </Box>
 
+        <Box sx={{ gridArea: 'kids', mt: { md: 4 } }}>
         {Array.isArray(product?.childrenPlaying) && product.childrenPlaying.length > 0 && (
           <Box
             sx={{
@@ -529,10 +544,13 @@ export default function ProductDetail({
           isHebrew={isHebrew}
           theme="light"
         />
+        </Box>
 
-        {/* Divider between description / kids playing and features */}
+        <Box sx={{ gridArea: 'feat' }}>
+        {/* Divider between description / kids playing and features (phones only) */}
         <Box
           sx={{
+            display: { xs: 'block', md: 'none' },
             width: { xs: '60%', sm: '70%', md: '80%' },
             height: '1px',
             backgroundColor: 'rgba(229, 90, 61, 0.2)',
@@ -551,7 +569,7 @@ export default function ProductDetail({
             textAlign: isHebrew ? 'right' : 'left',
             fontSize: { xs: '1.5rem', sm: '1.7rem', md: '1.8rem' },
             mb: 3,
-            maxWidth: { xs: '80%', sm: '80%', md: '80%', lg: '70%' },
+            maxWidth: { xs: '80%', sm: '80%', md: '100%' },
             mx: 'auto',
             direction: isHebrew ? 'rtl' : 'ltr'
           }}
@@ -562,18 +580,18 @@ export default function ProductDetail({
         {/* Product Features Section */}
         <Box
           sx={{
-            maxWidth: { xs: '80%', sm: '80%', md: '80%', lg: '70%' },
+            maxWidth: { xs: '80%', sm: '80%', md: '100%' },
             mx: 'auto',
             mb: 4,
             direction: isHebrew ? 'rtl' : 'ltr'
           }}
         >
-          <Grid container spacing={3} justifyContent="center">
+          <Grid container spacing={{ xs: 3, md: 2 }} justifyContent="center">
             {/* Building Time */}
             <Grid item xs={12} sm={6} md={4}>
               <Card
                 sx={{
-                  p: 3,
+                  p: { xs: 3, md: 2 },
                   textAlign: 'center',
                   backgroundColor: 'rgba(245, 240, 227, 0.8)',
                   border: '1px solid rgba(229, 90, 61, 0.2)',
@@ -624,7 +642,7 @@ export default function ProductDetail({
             <Grid item xs={12} sm={6} md={4}>
               <Card
                 sx={{
-                  p: 3,
+                  p: { xs: 3, md: 2 },
                   textAlign: 'center',
                   backgroundColor: 'rgba(245, 240, 227, 0.8)',
                   border: '1px solid rgba(229, 90, 61, 0.2)',
@@ -673,7 +691,7 @@ export default function ProductDetail({
             <Grid item xs={12} sm={6} md={4}>
               <Card
                 sx={{
-                  p: 3,
+                  p: { xs: 3, md: 2 },
                   textAlign: 'center',
                   backgroundColor: 'rgba(245, 240, 227, 0.8)',
                   border: '1px solid rgba(229, 90, 61, 0.2)',
@@ -752,7 +770,7 @@ export default function ProductDetail({
             <Grid item xs={12} sm={6} md={4}>
               <Card
                 sx={{
-                  p: 3,
+                  p: { xs: 3, md: 2 },
                   textAlign: 'center',
                   backgroundColor: 'rgba(245, 240, 227, 0.8)',
                   border: '1px solid rgba(229, 90, 61, 0.2)',
@@ -801,7 +819,7 @@ export default function ProductDetail({
             <Grid item xs={12} sm={6} md={4}>
               <Card
                 sx={{
-                  p: 3,
+                  p: { xs: 3, md: 2 },
                   textAlign: 'center',
                   backgroundColor: 'rgba(245, 240, 227, 0.8)',
                   border: '1px solid rgba(229, 90, 61, 0.2)',
@@ -836,6 +854,8 @@ export default function ProductDetail({
             </Grid>
 
           </Grid>
+        </Box>
+        </Box>
         </Box>
 
         {/* Divider between features and product name/price */}
