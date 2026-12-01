@@ -122,16 +122,18 @@ export default function AccessibilityMenu() {
                 aria-label={t.a11yHideButton}
                 sx={{
                     position: 'absolute',
-                    top: -8,
-                    left: -8,
-                    width: 20,
-                    height: 20,
+                    top: -6,
+                    left: -6,
+                    width: 16,
+                    height: 16,
                     p: 0,
-                    backgroundColor: '#fff',
-                    color: INK,
-                    border: `1px solid ${INK}`,
-                    '&:hover': { backgroundColor: '#eee' },
-                    '& .MuiSvgIcon-root': { fontSize: 14 }
+                    backgroundColor: 'rgba(255, 255, 255, 0.85)',
+                    color: '#66666b',
+                    boxShadow: '0 1px 3px rgba(0, 0, 0, 0.2)',
+                    opacity: 0.6,
+                    transition: 'opacity 0.2s ease',
+                    '&:hover, &:focus-visible': { opacity: 1, backgroundColor: '#fff' },
+                    '& .MuiSvgIcon-root': { fontSize: 11 }
                 }}
             >
                 <CloseIcon />
