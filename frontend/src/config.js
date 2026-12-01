@@ -2,10 +2,12 @@
 export const WHATSAPP_URL = 'https://wa.me/972539444166';
 
 const isDevelopment = process.env.NODE_ENV === 'development';
-// In production, set REACT_APP_API_URL in your build env (e.g. Render) or it falls back to the value below
+// In production, set REACT_APP_API_URL in your build env (e.g. Render) or it falls back to the value below.
+// The API lives on a bmikdash.com subdomain so the admin session cookie counts as same-site;
+// phone browsers (Safari/iOS) drop it when the API is on a different site such as *.onrender.com.
 export const API_BASE_URL = isDevelopment
     ? 'http://localhost:5001'
-    : (process.env.REACT_APP_API_URL || 'https://hamikdah-site.onrender.com');
+    : (process.env.REACT_APP_API_URL || 'https://api.bmikdash.com');
 
 /** Public site origin for canonical URLs, Open Graph, and sitemap links */
 export const SITE_URL = (process.env.REACT_APP_SITE_URL || 'https://bmikdash.com').replace(/\/$/, '');
