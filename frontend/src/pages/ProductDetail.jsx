@@ -219,9 +219,9 @@ export default function ProductDetail({
               display: { xs: 'none', md: 'flex' },
               flexDirection: 'column',
               gap: 2,
-              width: 400,
+              width: 300,
               flexShrink: 0,
-              height: '85vh',
+              height: '65vh',
               overflowY: 'auto',
               p: 0.5,
               scrollbarWidth: 'none',
@@ -239,7 +239,7 @@ export default function ProductDetail({
                 })}
                 sx={{
                   width: '100%',
-                  height: 400,
+                  height: 300,
                   flexShrink: 0,
                   borderRadius: 2,
                   overflow: 'hidden',
@@ -265,7 +265,7 @@ export default function ProductDetail({
             flex: 1,
             minWidth: 0,
             width: '100%',
-            height: { xs: '45vh', sm: '60vh', md: '85vh' }, // Reduced height for all screen sizes
+            height: { xs: '45vh', sm: '60vh', md: '65vh' }, // Reduced height for all screen sizes
             position: 'relative',
             overflow: 'hidden',
             borderRadius: 2,
