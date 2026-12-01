@@ -3,7 +3,8 @@ import React, { useEffect, useState, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { fetchProducts } from '../api/products';
 import {
-  Container, Typography, Button, Grid, Card, CardMedia, Box, IconButton, CardContent
+  Container, Typography, Button, Grid, Card, CardMedia, Box, IconButton, CardContent,
+  useMediaQuery, useTheme
 } from '@mui/material';
 import ChevronLeftIcon from '@mui/icons-material/ChevronLeft';
 import ChevronRightIcon from '@mui/icons-material/ChevronRight';
@@ -39,8 +40,12 @@ export default function ProductDetail({
   const [isSticky, setIsSticky] = useState(true); // Start as sticky (at bottom)
   const [hasReachedTarget, setHasReachedTarget] = useState(false);
   const [selectedColor, setSelectedColor] = useState(null);
+  const [activeImageIndex, setActiveImageIndex] = useState(0);
   const { language, isHebrew } = useLanguage();
   const t = translations[language];
+  const theme = useTheme();
+  // Desktop gets the compact two-column layout; phones keep the original stacked one
+  const isDesktop = useMediaQuery(theme.breakpoints.up('md'), { noSsr: true });
 
   const buttonTargetRef = useRef(null); // Reference to the target position
 
@@ -94,7 +99,12 @@ export default function ProductDetail({
 
   const handleColorSelect = (color) => {
     setSelectedColor(color);
+    setActiveImageIndex(0);
   };
+
+  useEffect(() => {
+    setActiveImageIndex(0);
+  }, [product?.id]);
 
   // Related products only (main product comes from router)
   useEffect(() => {
@@ -193,6 +203,338 @@ export default function ProductDetail({
     return currentImages.map(img => getImageUrl(img));
   };
 
+
+  const swatchBackgroundSx = (color) => ({
+    backgroundColor: color.colorValues && color.colorValues.length === 1 ? color.colorValues[0] : 'transparent',
+    background: color.colorValues && color.colorValues.length > 1 ?
+      (color.colorValues.length === 2 ?
+        `linear-gradient(90deg, ${color.colorValues[0]} 50%, ${color.colorValues[1]} 50%)` :
+        `conic-gradient(${color.colorValues.map((c, i) => `${c} ${i * (360 / color.colorValues.length)}deg ${(i + 1) * (360 / color.colorValues.length)}deg`).join(', ')})`
+      ) : undefined
+  });
+
+  const colorLabel = (color, index) =>
+    (isHebrew ? (color.name_he || color.name_en) : (color.name_en || color.name_he)) || `${t.colors} ${index + 1}`;
+
+  const renderDesktopTop = () => {
+    const images = getCurrentImages();
+    const activeImage = images[activeImageIndex] || getMainImage();
+    const mainHeight = { md: 460, lg: 540 };
+    const accentBorder = '1px solid rgba(197, 60, 33, 0.2)';
+
+    const dimensionLines = [
+      product?.height && (isHebrew ? `גובה – ${product.height}` : `Height – ${product.height}`),
+      product?.width && (isHebrew ? `רוחב – ${product.width}` : `Width – ${product.width}`),
+      product?.length && (isHebrew ? `אורך – ${product.length}` : `Length – ${product.length}`)
+    ].filter(Boolean);
+
+    const features = [
+      {
+        key: 'time',
+        Icon: AccessTimeIcon,
+        label: isHebrew ? 'זמן בנייה' : 'Building Time',
+        lines: [product?.buildingTime
+          ? (isHebrew ? `±${product.buildingTime} שעות` : `±${product.buildingTime} hours`)
+          : (isHebrew ? '±1 שעות' : '±1 hours')]
+      },
+      {
+        key: 'pieces',
+        Icon: ExtensionIcon,
+        label: isHebrew ? 'מספר חלקים' : 'Number of Pieces',
+        lines: [product?.pieces || (isHebrew ? '500' : '500+')]
+      },
+      {
+        key: 'age',
+        Icon: ChildCareIcon,
+        label: isHebrew ? 'גיל מומלץ' : 'Recommended Age',
+        lines: [product?.recommendedAge || '8+']
+      },
+      {
+        key: 'booklet',
+        Icon: MenuBookIcon,
+        label: isHebrew ? 'חוברת הוראות' : 'Instruction Booklet',
+        lines: [isHebrew ? 'מפורטת, כלולה בערכה' : 'Detailed, included']
+      },
+      ...(dimensionLines.length ? [{
+        key: 'dims',
+        Icon: StraightenIcon,
+        label: isHebrew ? 'מידות' : 'Dimensions',
+        lines: dimensionLines
+      }] : [])
+    ];
+
+    const sectionHeadingSx = { fontWeight: 600, color: '#c53c21', fontSize: '1.05rem', mb: 1.5 };
+
+    return (
+      <Container maxWidth="lg" sx={{ pt: 4, pb: 2 }}>
+        <Box
+          sx={{
+            display: 'grid',
+            gridTemplateColumns: 'minmax(0, 1.15fr) minmax(0, 1fr)',
+            gap: { md: 4, lg: 6 },
+            alignItems: 'start',
+            direction: isHebrew ? 'rtl' : 'ltr'
+          }}
+        >
+          {/* Images: vertical thumbnails on the left of the main image */}
+          <Box sx={{ display: 'flex', gap: 1.5, direction: 'ltr', alignItems: 'flex-start' }}>
+            {images.length > 1 && (
+              <Box
+                role="list"
+                aria-label={t.gallery}
+                sx={{
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: 1.25,
+                  flexShrink: 0,
+                  maxHeight: mainHeight,
+                  overflowY: 'auto',
+                  p: '3px',
+                  scrollbarWidth: 'none',
+                  '&::-webkit-scrollbar': { display: 'none' }
+                }}
+              >
+                {images.map((img, idx) => {
+                  const active = idx === activeImageIndex;
+                  return (
+                    <Box key={idx} role="listitem">
+                      <Box
+                        component="button"
+                        type="button"
+                        onClick={() => setActiveImageIndex(idx)}
+                        aria-label={t.a11yImageN.replace('{n}', idx + 1)}
+                        aria-current={active ? 'true' : undefined}
+                        sx={{
+                          display: 'block',
+                          width: { md: 72, lg: 84 },
+                          height: { md: 72, lg: 84 },
+                          p: 0,
+                          borderRadius: 2,
+                          overflow: 'hidden',
+                          cursor: 'pointer',
+                          background: 'transparent',
+                          border: active ? '2px solid #c53c21' : accentBorder,
+                          opacity: active ? 1 : 0.7,
+                          transition: 'opacity 0.2s ease, border-color 0.2s ease',
+                          '&:hover': { opacity: 1, background: 'transparent' }
+                        }}
+                      >
+                        <Box
+                          component="img"
+                          src={getImageUrl(img)}
+                          alt=""
+                          loading="lazy"
+                          sx={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+                        />
+                      </Box>
+                    </Box>
+                  );
+                })}
+              </Box>
+            )}
+
+            <Box
+              {...buttonProps(() => openLightbox(activeImageIndex))}
+              sx={{
+                flex: 1,
+                minWidth: 0,
+                height: mainHeight,
+                borderRadius: 3,
+                overflow: 'hidden',
+                cursor: 'zoom-in',
+                boxShadow: '0 8px 32px rgba(0, 0, 0, 0.08)',
+                '& img': { transition: 'transform 0.45s ease' },
+                '&:hover img': { transform: 'scale(1.03)' }
+              }}
+            >
+              <Box
+                component="img"
+                src={getImageUrl(activeImage)}
+                alt={productName}
+                sx={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+              />
+            </Box>
+          </Box>
+
+          {/* Product panel */}
+          <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2.5 }}>
+            <Box>
+              <Typography
+                component="h2"
+                sx={{
+                  fontWeight: 600,
+                  color: '#1d1d1f',
+                  fontSize: { md: '1.9rem', lg: '2.2rem' },
+                  lineHeight: 1.2,
+                  mb: 1
+                }}
+              >
+                {productName}
+              </Typography>
+              <Typography component="div" sx={{ fontWeight: 600, color: '#c53c21', fontSize: { md: '1.4rem', lg: '1.6rem' } }}>
+                <PriceDisplay
+                  pricing={computeProductPricing(product)}
+                  regularSx={{ color: '#1d1d1f' }}
+                  finalSx={{ color: 'inherit' }}
+                />
+              </Typography>
+            </Box>
+
+            {/* Colors + features in one card */}
+            <Box
+              sx={{
+                border: accentBorder,
+                borderRadius: 3,
+                backgroundColor: 'rgba(255, 255, 255, 0.45)',
+                p: { md: 2.5, lg: 3 },
+                display: 'flex',
+                flexDirection: 'column',
+                gap: 2.5
+              }}
+            >
+              {hasMultipleColors && (
+                <>
+                  <Box>
+                    <Typography sx={sectionHeadingSx}>
+                      {t.colors}
+                      {selectedColor && (
+                        <Box component="span" sx={{ color: '#1d1d1f', fontWeight: 400 }}>
+                          {`: ${colorLabel(selectedColor, product.colors.indexOf(selectedColor))}`}
+                        </Box>
+                      )}
+                    </Typography>
+                    <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1.5 }}>
+                      {product.colors.map((color, index) => {
+                        const selected = selectedColor === color;
+                        return (
+                          <Box
+                            key={index}
+                            {...buttonProps(() => handleColorSelect(color), {
+                              'aria-pressed': selected,
+                              'aria-label': colorLabel(color, index),
+                              title: colorLabel(color, index)
+                            })}
+                            sx={{
+                              width: 36,
+                              height: 36,
+                              borderRadius: '50%',
+                              cursor: 'pointer',
+                              ...swatchBackgroundSx(color),
+                              boxShadow: selected
+                                ? '0 0 0 2px #f5f0e3, 0 0 0 4px #c53c21'
+                                : '0 0 0 1px rgba(0, 0, 0, 0.15)',
+                              transition: 'box-shadow 0.2s ease, transform 0.2s ease',
+                              '&:hover': { transform: 'scale(1.08)' }
+                            }}
+                          />
+                        );
+                      })}
+                    </Box>
+                  </Box>
+                  <Box sx={{ height: '1px', backgroundColor: 'rgba(197, 60, 33, 0.15)' }} />
+                </>
+              )}
+
+              <Box>
+                <Typography sx={sectionHeadingSx}>
+                  {isHebrew ? 'מאפייני המוצר' : 'Product Features'}
+                </Typography>
+                <Box
+                  component="ul"
+                  sx={{
+                    listStyle: 'none',
+                    p: 0,
+                    m: 0,
+                    display: 'grid',
+                    gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
+                    columnGap: 2,
+                    rowGap: 2
+                  }}
+                >
+                  {features.map(({ key, Icon, label, lines }) => (
+                    <Box component="li" key={key} sx={{ display: 'flex', alignItems: 'flex-start', gap: 1.25, minWidth: 0 }}>
+                      <Box
+                        aria-hidden
+                        sx={{
+                          width: 36,
+                          height: 36,
+                          borderRadius: '50%',
+                          backgroundColor: 'rgba(197, 60, 33, 0.08)',
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          flexShrink: 0
+                        }}
+                      >
+                        <Icon sx={{ fontSize: 20, color: '#c53c21' }} />
+                      </Box>
+                      <Box sx={{ minWidth: 0 }}>
+                        <Typography sx={{ fontSize: '0.85rem', color: '#66666b', lineHeight: 1.3 }}>{label}</Typography>
+                        {lines.map((line) => (
+                          <Typography key={line} sx={{ fontSize: '1rem', fontWeight: 600, color: '#1d1d1f', lineHeight: 1.35 }}>
+                            {line}
+                          </Typography>
+                        ))}
+                      </Box>
+                    </Box>
+                  ))}
+                </Box>
+              </Box>
+            </Box>
+
+            <Box ref={buttonTargetRef}>
+              <Button
+                variant="contained"
+                fullWidth
+                onClick={() => onAddToCart && onAddToCart(product, selectedColor)}
+                disabled={!product || product.quantity <= 0}
+                sx={{
+                  backgroundColor: '#c53c21',
+                  color: 'rgba(245, 240, 227, 1)',
+                  py: 1.5,
+                  fontSize: '1.2rem',
+                  fontWeight: 600,
+                  borderRadius: 3,
+                  boxShadow: '0 4px 16px rgba(229, 90, 61, 0.3)',
+                  transition: 'all 0.3s ease',
+                  '&:hover': {
+                    backgroundColor: 'rgba(229, 90, 61, 0.9)',
+                    transform: 'translateY(-2px)',
+                    boxShadow: '0 8px 24px rgba(229, 90, 61, 0.4)'
+                  },
+                  '&:disabled': { backgroundColor: '#ccc', color: '#999', boxShadow: 'none' }
+                }}
+              >
+                {product && product.quantity > 0 ?
+                  (isHebrew ? 'הוסף לסל' : 'Add to Cart') :
+                  (isHebrew ? 'בקרוב' : 'Coming Soon')
+                }
+              </Button>
+            </Box>
+          </Box>
+        </Box>
+
+        {/* A little about the product */}
+        {productDescription && (
+          <Box sx={{ mt: 6, pt: 5, borderTop: accentBorder, direction: isHebrew ? 'rtl' : 'ltr' }}>
+            <Typography component="h2" sx={{ fontWeight: 600, color: '#c53c21', fontSize: '1.6rem', mb: 1.5 }}>
+              {isHebrew ? 'קצת על המוצר' : 'A Bit About the Product'}
+            </Typography>
+            <Typography sx={{ color: '#1d1d1f', fontSize: '1.15rem', lineHeight: 1.7, maxWidth: 860, whiteSpace: 'pre-line' }}>
+              {productDescription}
+            </Typography>
+          </Box>
+        )}
+
+        {Array.isArray(product?.childrenPlaying) && product.childrenPlaying.length > 0 && (
+          <Box sx={{ mt: 5, pt: 5, borderTop: accentBorder }}>
+            <ChildrenPlayingSection media={product.childrenPlaying} isHebrew={isHebrew} theme="light" />
+          </Box>
+        )}
+      </Container>
+    );
+  };
+
   if (!product) return (
     <Container sx={{ py: 8 }}>
       <Typography variant="h5" sx={{ textAlign: 'center', color: '#66666b' }}>
@@ -208,6 +550,10 @@ export default function ProductDetail({
       minHeight: '100vh',
       transition: 'background-color 0.5s ease'
     }}>
+      {isDesktop && renderDesktopTop()}
+
+      {/* Phone layout (unchanged) */}
+      {!isDesktop && (<>
       {/* Hero Image Section */}
       <Container maxWidth="lg" sx={{ py: 4 }}>
         <Box
@@ -896,10 +1242,11 @@ export default function ProductDetail({
           )}
         </Box>
       </Container>
+      </>)}
 
       {/* Related Products Section */}
       {relatedProducts.length > 0 && (
-        <Box sx={{ backgroundColor: 'rgba(245, 240, 227, 1)', py: 8 }}>
+        <Box sx={{ backgroundColor: 'rgba(245, 240, 227, 1)', py: { xs: 8, md: 6 } }}>
           <Container maxWidth="lg">
             <Typography
               variant="h3"
@@ -908,7 +1255,7 @@ export default function ProductDetail({
                 color: '#1d1d1f',
                 mb: 3,
                 textAlign: 'center',
-                fontSize: { xs: '2.5rem', md: '2.3rem' }
+                fontSize: { xs: '2.5rem', md: '1.9rem' }
               }}
             >
               {t.productsThatMayInterestYou}
