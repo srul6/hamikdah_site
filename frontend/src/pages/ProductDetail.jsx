@@ -43,6 +43,46 @@ export default function ProductDetail({
   const t = translations[language];
 
   const buttonTargetRef = useRef(null); // Reference to the target position
+  // Desktop vertical gallery: scroll indicator state
+  const galleryColumnRef = useRef(null);
+  const [galleryScrollState, setGalleryScrollState] = useState({ scrollable: false, progress: 0, visible: 1 });
+
+  const galleryScrubRef = useRef(false);
+
+  // Drag on the vertical snake scroller: map the pointer position to the gallery scroll
+  const scrubGalleryTo = (clientY, sliderEl) => {
+    const el = galleryColumnRef.current;
+    if (!el || !sliderEl) return;
+    const rect = sliderEl.getBoundingClientRect();
+    const ratio = Math.min(1, Math.max(0, (clientY - rect.top) / rect.height));
+    el.scrollTop = ratio * (el.scrollHeight - el.clientHeight);
+    syncGalleryScroll();
+  };
+
+  const syncGalleryScroll = () => {
+    const el = galleryColumnRef.current;
+    if (!el) return;
+    const max = el.scrollHeight - el.clientHeight;
+    const next = {
+      scrollable: max > 1,
+      progress: max > 0 ? el.scrollTop / max : 0,
+      visible: el.scrollHeight > 0 ? el.clientHeight / el.scrollHeight : 1
+    };
+    // Only update when something changed (this also runs after every render)
+    setGalleryScrollState((prev) => (
+      prev.scrollable === next.scrollable
+        && Math.abs(prev.progress - next.progress) < 0.001
+        && Math.abs(prev.visible - next.visible) < 0.001
+        ? prev
+        : next
+    ));
+  };
+
+  useEffect(() => {
+    syncGalleryScroll();
+    window.addEventListener('resize', syncGalleryScroll);
+    return () => window.removeEventListener('resize', syncGalleryScroll);
+  });
 
   // Get the appropriate name and description based on language
   const productName = product ? (isHebrew ? product.name_he : product.name_en) : '';
@@ -201,6 +241,58 @@ export default function ProductDetail({
     </Container>
   );
 
+  const renderColorSwatches = (size = { xs: 40, sm: 50, md: 70 }) => (
+    <>
+      {product.colors.map((color, index) => (
+              <Box
+                key={index}
+                {...buttonProps(() => handleColorSelect(color), {
+                  'aria-pressed': selectedColor === color,
+                  'aria-label': (isHebrew ? (color.name_he || color.name_en) : (color.name_en || color.name_he))
+                    || `${t.colors} ${index + 1}`
+                })}
+                sx={{
+                  position: 'relative',
+                  cursor: 'pointer',
+                  transition: 'all 0.3s ease',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  alignItems: 'center',
+                  '&:hover': {
+                    transform: 'scale(1.05)'
+                  }
+                }}
+              >
+                {/* Color Circle */}
+                <Box
+                  sx={{
+                    width: size,
+                    height: size,
+                    borderRadius: '50%',
+                    border: selectedColor === color ? '1px solid #c53c21' : '2px solid #e0e0e0',
+                    boxShadow: selectedColor === color ? '0 4px 20px rgba(229, 90, 61, 0.3)' : '0 2px 8px rgba(0, 0, 0, 0.1)',
+                    transition: 'all 0.3s ease',
+                    position: 'relative',
+                    overflow: 'hidden',
+                    // Handle single color
+                    backgroundColor: color.colorValues && color.colorValues.length === 1 ? color.colorValues[0] : 'transparent',
+                    // Handle multiple colors with gradient or split
+                    background: color.colorValues && color.colorValues.length > 1 ?
+                      (color.colorValues.length === 2 ?
+                        `linear-gradient(90deg, ${color.colorValues[0]} 50%, ${color.colorValues[1]} 50%)` :
+                        `conic-gradient(${color.colorValues.map((c, i) => `${c} ${i * (360 / color.colorValues.length)}deg ${(i + 1) * (360 / color.colorValues.length)}deg`).join(', ')})`
+                      ) : undefined
+                  }}
+                >
+
+                </Box>
+
+
+              </Box>
+            ))}
+    </>
+  );
+
   return (
     <Box sx={{
       backgroundColor: isMikdashProduct ? '#002144' : 'rgba(245, 240, 227, 0.9)',
@@ -211,8 +303,82 @@ export default function ProductDetail({
       {/* Hero Image Section — on desktop the gallery sits in a scrolling column on its left */}
       <Container maxWidth="lg" sx={{ py: 4 }}>
         <Box sx={{ display: 'flex', gap: 2, direction: 'ltr' }}>
+        {getCurrentImages().length > 1 && galleryScrollState.scrollable && (
+          // Vertical "snake" scroller for the gallery (desktop) — same look as the site's other gallery scrollers
+          <Box sx={{ display: { xs: 'none', md: 'flex' }, alignItems: 'center', height: '65vh', flexShrink: 0 }}>
+            <Box
+              role="slider"
+              tabIndex={0}
+              aria-orientation="vertical"
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-valuenow={Math.round(galleryScrollState.progress * 100)}
+              aria-label={t.gallery}
+              onPointerDown={(e) => {
+                galleryScrubRef.current = true;
+                e.currentTarget.setPointerCapture?.(e.pointerId);
+                scrubGalleryTo(e.clientY, e.currentTarget);
+              }}
+              onPointerMove={(e) => {
+                if (galleryScrubRef.current) scrubGalleryTo(e.clientY, e.currentTarget);
+              }}
+              onPointerUp={() => { galleryScrubRef.current = false; }}
+              onPointerCancel={() => { galleryScrubRef.current = false; }}
+              onKeyDown={(e) => {
+                const el = galleryColumnRef.current;
+                if (!el) return;
+                const max = el.scrollHeight - el.clientHeight;
+                const step = max * 0.1;
+                const moves = { ArrowDown: step, ArrowRight: step, ArrowUp: -step, ArrowLeft: -step };
+                if (e.key in moves) el.scrollTop += moves[e.key];
+                else if (e.key === 'Home') el.scrollTop = 0;
+                else if (e.key === 'End') el.scrollTop = max;
+                else return;
+                e.preventDefault();
+                syncGalleryScroll();
+              }}
+              sx={{
+                width: 28,
+                height: 240,
+                display: 'flex',
+                justifyContent: 'center',
+                cursor: 'grab',
+                touchAction: 'none',
+                userSelect: 'none',
+                outline: 'none',
+                '&:active': { cursor: 'grabbing' }
+              }}
+            >
+              <Box
+                sx={{
+                  position: 'relative',
+                  width: '8px',
+                  height: '100%',
+                  backgroundColor: 'rgba(229, 90, 61, 0.25)',
+                  borderRadius: '4px',
+                  overflow: 'hidden'
+                }}
+              >
+                <Box
+                  sx={{
+                    position: 'absolute',
+                    top: 0,
+                    left: 0,
+                    width: '100%',
+                    height: `${galleryScrollState.progress * 100}%`,
+                    backgroundColor: '#c53c21',
+                    borderRadius: '4px',
+                    transition: 'height 0.1s ease-out'
+                  }}
+                />
+              </Box>
+            </Box>
+          </Box>
+        )}
         {getCurrentImages().length > 1 && (
           <Box
+            ref={galleryColumnRef}
+            onScroll={syncGalleryScroll}
             role="list"
             aria-label={t.gallery}
             sx={{
@@ -285,6 +451,41 @@ export default function ProductDetail({
             alt={productName}
           />
         </Box>
+        {hasMultipleColors && (
+          <Box
+            sx={{
+              display: { xs: 'none', md: 'flex' },
+              flexDirection: 'column',
+              alignItems: 'center',
+              // Swatches line up with the bottom edge of the main image
+              justifyContent: 'flex-end',
+              flexShrink: 0,
+              width: 88,
+              height: '65vh',
+              direction: isHebrew ? 'rtl' : 'ltr'
+            }}
+          >
+            <Box
+              role="group"
+              aria-label={t.colors}
+              sx={{
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'center',
+                gap: 2,
+                maxHeight: '65vh',
+                overflowY: 'auto',
+                px: 1,
+                pt: 1,
+                pb: 0,
+                scrollbarWidth: 'none',
+                '&::-webkit-scrollbar': { display: 'none' }
+              }}
+            >
+              {renderColorSwatches(56)}
+            </Box>
+          </Box>
+        )}
         </Box>
       </Container>
 
@@ -384,7 +585,8 @@ export default function ProductDetail({
 
       {/* Color Selection Section */}
       {hasMultipleColors && (
-        <Container maxWidth="lg" sx={{ my: 3, mb: { xs: 5, sm: 8, md: 8, lg: 8 } }}>
+        // Phones only: on desktop the colors sit beside the main image
+        <Container maxWidth="lg" sx={{ my: 3, mb: { xs: 5, sm: 8, md: 8, lg: 8 }, display: { xs: 'block', md: 'none' } }}>
           {/* Colors Heading */}
           <Typography
             variant="h4"
@@ -413,53 +615,7 @@ export default function ProductDetail({
               direction: isHebrew ? 'rtl' : 'ltr'
             }}
           >
-            {product.colors.map((color, index) => (
-              <Box
-                key={index}
-                {...buttonProps(() => handleColorSelect(color), {
-                  'aria-pressed': selectedColor === color,
-                  'aria-label': (isHebrew ? (color.name_he || color.name_en) : (color.name_en || color.name_he))
-                    || `${t.colors} ${index + 1}`
-                })}
-                sx={{
-                  position: 'relative',
-                  cursor: 'pointer',
-                  transition: 'all 0.3s ease',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  alignItems: 'center',
-                  '&:hover': {
-                    transform: 'scale(1.05)'
-                  }
-                }}
-              >
-                {/* Color Circle */}
-                <Box
-                  sx={{
-                    width: { xs: 40, sm: 50, md: 70 },
-                    height: { xs: 40, sm: 50, md: 70 },
-                    borderRadius: '50%',
-                    border: selectedColor === color ? '1px solid #c53c21' : '2px solid #e0e0e0',
-                    boxShadow: selectedColor === color ? '0 4px 20px rgba(229, 90, 61, 0.3)' : '0 2px 8px rgba(0, 0, 0, 0.1)',
-                    transition: 'all 0.3s ease',
-                    position: 'relative',
-                    overflow: 'hidden',
-                    // Handle single color
-                    backgroundColor: color.colorValues && color.colorValues.length === 1 ? color.colorValues[0] : 'transparent',
-                    // Handle multiple colors with gradient or split
-                    background: color.colorValues && color.colorValues.length > 1 ?
-                      (color.colorValues.length === 2 ?
-                        `linear-gradient(90deg, ${color.colorValues[0]} 50%, ${color.colorValues[1]} 50%)` :
-                        `conic-gradient(${color.colorValues.map((c, i) => `${c} ${i * (360 / color.colorValues.length)}deg ${(i + 1) * (360 / color.colorValues.length)}deg`).join(', ')})`
-                      ) : undefined
-                  }}
-                >
-
-                </Box>
-
-
-              </Box>
-            ))}
+            {renderColorSwatches()}
           </Box>
         </Container>
 
@@ -482,8 +638,8 @@ export default function ProductDetail({
         <Box
           sx={{
             display: { xs: 'block', md: 'grid' },
-            gridTemplateColumns: { md: 'minmax(0, 1fr) minmax(0, 1fr)' },
-            gridTemplateAreas: { md: '"desc feat" "kids kids"' },
+            gridTemplateColumns: { md: 'minmax(0, 1fr) 1px minmax(0, 1fr)' },
+            gridTemplateAreas: { md: '"desc line feat" "kids kids kids"' },
             columnGap: { md: 6 },
             alignItems: 'start',
             direction: isHebrew ? 'rtl' : 'ltr'
@@ -496,7 +652,7 @@ export default function ProductDetail({
           sx={{
             color: '#c53c21',
             fontWeight: 600,
-            textAlign: isHebrew ? 'right' : 'left',
+            textAlign: { xs: isHebrew ? 'right' : 'left', md: 'center' },
             fontSize: { xs: '1.5rem', sm: '1.7rem', md: '1.8rem' },
             mb: 2,
             maxWidth: { xs: '80%', sm: '80%', md: '100%' },
@@ -546,6 +702,18 @@ export default function ProductDetail({
         />
         </Box>
 
+        {/* Vertical delimiter between description and features (desktop) */}
+        <Box
+          aria-hidden
+          sx={{
+            display: { xs: 'none', md: 'block' },
+            gridArea: 'line',
+            alignSelf: 'stretch',
+            backgroundColor: 'rgba(229, 90, 61, 0.2)',
+            my: 2
+          }}
+        />
+
         <Box sx={{ gridArea: 'feat' }}>
         {/* Divider between description / kids playing and features (phones only) */}
         <Box
@@ -566,7 +734,7 @@ export default function ProductDetail({
           sx={{
             color: '#c53c21',
             fontWeight: 600,
-            textAlign: isHebrew ? 'right' : 'left',
+            textAlign: { xs: isHebrew ? 'right' : 'left', md: 'center' },
             fontSize: { xs: '1.5rem', sm: '1.7rem', md: '1.8rem' },
             mb: 3,
             maxWidth: { xs: '80%', sm: '80%', md: '100%' },
