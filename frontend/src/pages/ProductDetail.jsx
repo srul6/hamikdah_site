@@ -23,6 +23,7 @@ import ChildrenPlayingSection from '../components/ChildrenPlayingSection';
 import PriceDisplay from '../components/PriceDisplay';
 import { computeProductPricing } from '../utils/productPricing';
 import { buttonProps } from '../utils/a11y';
+import { useReducedMotion } from '../contexts/AccessibilityContext';
 
 export default function ProductDetail({
   onAddToCart,
@@ -43,6 +44,27 @@ export default function ProductDetail({
   const t = translations[language];
 
   const buttonTargetRef = useRef(null); // Reference to the target position
+
+  // Description entrance animation (desktop): fade + slide up when it scrolls into view
+  const reducedMotion = useReducedMotion();
+  const descRef = useRef(null);
+  const [descInView, setDescInView] = useState(false);
+  useEffect(() => {
+    const el = descRef.current;
+    if (!el || descInView) return undefined;
+    if (reducedMotion || typeof IntersectionObserver === 'undefined') {
+      setDescInView(true);
+      return undefined;
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        setDescInView(true);
+        observer.disconnect();
+      }
+    }, { threshold: 0.2, rootMargin: '0px 0px -60px 0px' });
+    observer.observe(el);
+    return () => observer.disconnect();
+  });
   // Desktop vertical gallery: scroll indicator state
   const galleryColumnRef = useRef(null);
   const [galleryScrollState, setGalleryScrollState] = useState({ scrollable: false, progress: 0, visible: 1 });
@@ -669,7 +691,16 @@ export default function ProductDetail({
             direction: isHebrew ? 'rtl' : 'ltr'
           }}
         >
-        <Box sx={{ gridArea: 'desc' }}>
+        <Box
+          ref={descRef}
+          sx={{
+            gridArea: 'desc',
+            // Desktop only; phones show it as before
+            opacity: { md: descInView ? 1 : 0 },
+            transform: { md: descInView ? 'translateY(0)' : 'translateY(40px)' },
+            transition: 'opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), transform 0.8s cubic-bezier(0.4, 0, 0.2, 1)'
+          }}
+        >
         {/* A Bit About the Product Heading */}
         <Typography
           variant="h4"
@@ -700,11 +731,20 @@ export default function ProductDetail({
             mx: 'auto',
             direction: isHebrew ? 'rtl' : 'ltr',
             transition: 'font-size 0.3s ease, max-width 0.3s ease',
-            // Desktop: framed like the feature cards
+            // Desktop: framed like the feature cards, with the same hover lift
             p: { md: 3 },
             backgroundColor: { md: 'rgba(245, 240, 227, 0.8)' },
             border: { md: '1px solid rgba(229, 90, 61, 0.2)' },
-            borderRadius: { md: 3 }
+            borderRadius: { md: 3 },
+            '@media (min-width: 900px)': {
+              transition: 'all 0.3s ease',
+              '&:hover': {
+                backgroundColor: 'rgba(245, 240, 227, 1)',
+                border: '1px solid rgba(229, 90, 61, 0.4)',
+                transform: 'translateY(-2px)',
+                boxShadow: '0 8px 24px rgba(229, 90, 61, 0.15)'
+              }
+            }
           }}
         >
           {productDescription}
