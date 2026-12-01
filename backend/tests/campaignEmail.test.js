@@ -8,7 +8,7 @@ const render = (blocks, extra = {}) => renderCampaignEmail({ subject: 'S', conte
 
 test('inline markup escapes HTML and supports bold, italic and links', () => {
     assert.equal(inlineMarkup('<b>x</b>', '#000'), '&lt;b&gt;x&lt;/b&gt;');
-    assert.equal(inlineMarkup('**bold** and *it*', '#000'), '<strong>bold</strong> and <em>it</em>');
+    assert.match(inlineMarkup('**bold** and *it*', '#000'), /^<strong style="[^"]*">bold<\/strong> and <em>it<\/em>$/);
     assert.match(inlineMarkup('[site](https://bmikdash.com/a?b=1&c=2)', '#d8472a'), /href="https:\/\/bmikdash\.com\/a\?b=1&amp;c=2"/);
 });
 

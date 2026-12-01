@@ -35,7 +35,10 @@ const DEFAULT_SETTINGS = {
     showLogo: true
 };
 
-const FONT_STACK = "'Sunday', 'Segoe UI', Arial, Helvetica, sans-serif";
+// The site uses only Sunday Light (bold text is the browser's synthetic bold of it).
+// A private family name keeps a locally installed "Sunday" family from changing the look.
+const FONT_STACK = "'BmikdashSunday', 'Segoe UI', Arial, Helvetica, sans-serif";
+const DEFAULT_FONT_BASE = 'https://api.bmikdash.com/fonts';
 const BLOCK_TYPES = ['heading', 'text', 'image', 'button', 'product', 'imageText', 'divider', 'spacer'];
 
 function escapeHtml(value) {
@@ -80,7 +83,8 @@ function inlineMarkup(text, linkColor) {
         if (!url) return label;
         return `<a href="${escapeHtml(url)}" style="color:${linkColor};text-decoration:underline;">${label}</a>`;
     });
-    s = s.replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>');
+    // Sunday Light has no bold face, so bold gets a thin outline (Gmail/Outlook use Arial's real bold)
+    s = s.replace(/\*\*([^*\n]+)\*\*/g, '<strong style="font-weight:700;-webkit-text-stroke:0.45px currentColor;">$1</strong>');
     s = s.replace(/(^|[^*])\*([^*\n]+)\*(?!\*)/g, '$1<em>$2</em>');
     return s;
 }
@@ -298,7 +302,7 @@ function renderCampaignEmail({
         .map((b) => normalizeBlock(b, settings))
         .filter(Boolean);
     const origin = String(siteOrigin).replace(/\/$/, '');
-    const fonts = String(fontBaseUrl || `${origin}/fonts`).replace(/\/$/, '');
+    const fonts = String(fontBaseUrl || DEFAULT_FONT_BASE).replace(/\/$/, '');
 
     const rows = blocks.map((b) => {
         const inner = blockInner(b, settings);
@@ -338,8 +342,7 @@ function renderCampaignEmail({
 <title>${escapeHtml(subject)}</title>
 <!--[if mso]><noscript><xml><o:OfficeDocumentSettings><o:PixelsPerInch>96</o:PixelsPerInch></o:OfficeDocumentSettings></xml></noscript><![endif]-->
 <style>
-  @font-face { font-family: 'Sunday'; font-weight: 300; font-style: normal; src: url('${fonts}/Sunday-Light.woff2') format('woff2'); }
-  @font-face { font-family: 'Sunday'; font-weight: 400 900; font-style: normal; src: url('${fonts}/Sunday-Regular.woff2') format('woff2'); }
+  @font-face { font-family: 'BmikdashSunday'; font-weight: 300; font-style: normal; src: url('${fonts}/Sunday-Light.woff2') format('woff2'); }
   body { margin: 0 !important; padding: 0 !important; width: 100% !important; }
   a { color: ${settings.accent}; }
   img { -ms-interpolation-mode: bicubic; }

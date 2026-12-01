@@ -111,7 +111,8 @@ async function renderCampaign(campaign, { unsubscribe = UNSUBSCRIBE_PLACEHOLDER 
         preheader: campaign.preheader,
         content,
         siteOrigin: siteOrigin(),
-        unsubscribeUrl: unsubscribe
+        unsubscribeUrl: unsubscribe,
+        fontBaseUrl: `${linkApiOrigin()}/fonts`
     });
 }
 

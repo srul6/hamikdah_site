@@ -68,6 +68,16 @@ app.use((req, res, next) => {
     next();
 });
 
+// Fonts for newsletter emails: mail apps load them cross-origin, so they need CORS.
+// Mounted before the CORS check, which would reject unknown origins (mail apps).
+app.use('/fonts', express.static(path.join(__dirname, '../public/fonts'), {
+    fallthrough: false,
+    setHeaders(res) {
+        res.setHeader('Access-Control-Allow-Origin', '*');
+        res.setHeader('Cache-Control', `public, max-age=${CACHE_MEDIA_SEC}, immutable`);
+    }
+}));
+
 // CORS configuration - set FRONTEND_URL / BACKEND_URL in env; optional hardcoded origins below
 const allowedOrigins = [
     'https://bmikdash.com',
@@ -123,7 +133,7 @@ if (process.env.NODE_ENV !== 'production') {
 const API_ONLY_HOST = 'api.bmikdash.com';
 app.use((req, res, next) => {
     if (req.hostname !== API_ONLY_HOST) return next();
-    if (req.path.startsWith('/api/') || req.path.startsWith('/images/')) return next();
+    if (req.path.startsWith('/api/') || req.path.startsWith('/images/') || req.path.startsWith('/fonts/')) return next();
     return res.redirect(301, `https://bmikdash.com${req.originalUrl}`);
 });
 
