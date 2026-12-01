@@ -270,7 +270,10 @@ export default function ProductDetail({
                     height: size,
                     borderRadius: '50%',
                     border: selectedColor === color ? '1px solid #c53c21' : '2px solid #e0e0e0',
-                    boxShadow: selectedColor === color ? '0 4px 20px rgba(229, 90, 61, 0.3)' : '0 2px 8px rgba(0, 0, 0, 0.1)',
+                    // Desktop: no colored glow behind the chosen swatch; phones keep it
+                    boxShadow: selectedColor === color
+                      ? { xs: '0 4px 20px rgba(229, 90, 61, 0.3)', md: 'none' }
+                      : '0 2px 8px rgba(0, 0, 0, 0.1)',
                     transition: 'all 0.3s ease',
                     position: 'relative',
                     overflow: 'hidden',
@@ -301,7 +304,7 @@ export default function ProductDetail({
       transition: 'background-color 0.5s ease'
     }}>
       {/* Hero Image Section — on desktop the gallery sits in a scrolling column on its left */}
-      <Container maxWidth="lg" sx={{ py: 4 }}>
+      <Container maxWidth="lg" sx={{ pt: 4, pb: { xs: 4, md: 8 } }}>
         <Box sx={{ display: 'flex', gap: 2, direction: 'ltr' }}>
         {getCurrentImages().length > 1 && galleryScrollState.scrollable && (
           // Vertical "snake" scroller for the gallery (desktop) — same look as the site's other gallery scrollers
