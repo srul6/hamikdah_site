@@ -208,10 +208,62 @@ export default function ProductDetail({
       minHeight: '100vh',
       transition: 'background-color 0.5s ease'
     }}>
-      {/* Hero Image Section */}
+      {/* Hero Image Section — on desktop the gallery sits in a scrolling column on its left */}
       <Container maxWidth="lg" sx={{ py: 4 }}>
+        <Box sx={{ display: 'flex', gap: 2, direction: 'ltr' }}>
+        {getCurrentImages().length > 1 && (
+          <Box
+            role="list"
+            aria-label={t.gallery}
+            sx={{
+              display: { xs: 'none', md: 'flex' },
+              flexDirection: 'column',
+              gap: 2,
+              width: 400,
+              flexShrink: 0,
+              height: '85vh',
+              overflowY: 'auto',
+              p: 0.5,
+              scrollbarWidth: 'none',
+              msOverflowStyle: 'none',
+              '&::-webkit-scrollbar': { display: 'none' }
+            }}
+          >
+            {getCurrentImages().slice(1).map((img, idx) => (
+              <Card
+                key={idx}
+                role="listitem"
+                // +1 because main image is at index 0
+                {...buttonProps(() => openLightbox(idx + 1), {
+                  'aria-label': t.a11yImageN.replace('{n}', idx + 2)
+                })}
+                sx={{
+                  width: '100%',
+                  height: 400,
+                  flexShrink: 0,
+                  borderRadius: 2,
+                  overflow: 'hidden',
+                  boxShadow: '0 4px 12px rgba(0,0,0,0.1)',
+                  cursor: 'pointer',
+                  transition: 'transform 0.2s ease',
+                  '&:hover': { transform: 'scale(1.02)' }
+                }}
+              >
+                <CardMedia
+                  component="img"
+                  sx={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+                  image={getImageUrl(img)}
+                  alt={`${productName} gallery ${idx + 1}`}
+                  loading="lazy"
+                />
+              </Card>
+            ))}
+          </Box>
+        )}
         <Box
           sx={{
+            flex: 1,
+            minWidth: 0,
             width: '100%',
             height: { xs: '45vh', sm: '60vh', md: '85vh' }, // Reduced height for all screen sizes
             position: 'relative',
@@ -233,11 +285,13 @@ export default function ProductDetail({
             alt={productName}
           />
         </Box>
+        </Box>
       </Container>
 
       {/* Horizontal Scrolling Gallery */}
       {getCurrentImages().length > 1 && (
-        <Container maxWidth="lg" sx={{ pb: 8 }}>
+        // Phones only: on desktop the gallery is the column next to the main image
+        <Container maxWidth="lg" sx={{ pb: 8, display: { xs: 'block', md: 'none' } }}>
           <Typography
             variant="h4"
             sx={{
