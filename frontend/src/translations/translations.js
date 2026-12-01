@@ -113,7 +113,8 @@ export const translations = {
         newsletterSubmit: 'הרשמה',
         newsletterSubscribeSuccessTitle: 'יששש!',
         newsletterSubscribeSuccessBody:
-            'כבר מחכה לכם הודעה ראשונה מאיתנו בתיבת הדואר!\nתמצאו שם קוד קופון, יחד עם כפתור לאישור ההרשמה :)\nלפעמים אנחנו מתחבאים בספאם, אז חפשו את המייל ב״כל הדואר״ :)',
+            'כבר מחכה לכם הודעה ראשונה מאיתנו בתיבת הדואר!\nתמצאו שם קוד קופון, יחד עם כפתור לאישור ההרשמה :)',
+        newsletterSubscribeSpamHint: 'לפעמים אנחנו מתחבאים בספאם, אז חפשו את המייל ב״כל הדואר״ :)',
         newsletterAlreadySubscribed:
             'היייי, אתם כבר איתנו! שמחים שניסיתם להירשם שוב!',
         // Newsletter verification email
@@ -597,7 +598,8 @@ export const translations = {
         newsletterSubmit: 'Subscribe',
         newsletterSubscribeSuccessTitle: 'Yesssss!',
         newsletterSubscribeSuccessBody:
-            "There's already a first message from us waiting for you in your inbox!\nYou'll find a coupon code there, along with a button to confirm your subscription :)\nSometimes we hide in spam, so look for the email in \"All Mail\" :)",
+            "There's already a first message from us waiting for you in your inbox!\nYou'll find a coupon code there, along with a button to confirm your subscription :)",
+        newsletterSubscribeSpamHint: 'Sometimes we hide in spam, so look for the email in "All Mail" :)',
         newsletterAlreadySubscribed:
             "Heyyyy, you're already with us! So glad you tried to sign up again!",
         // Newsletter verification email

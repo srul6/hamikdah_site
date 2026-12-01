@@ -75,6 +75,9 @@ export default function NewsletterSection() {
                         }}
                     >
                         {t.newsletterSubscribeSuccessBody}
+                        <Box component="span" sx={{ display: 'block', mt: 2, fontWeight: 700 }}>
+                            {t.newsletterSubscribeSpamHint}
+                        </Box>
                     </Typography>
                 </Container>
             </Box>

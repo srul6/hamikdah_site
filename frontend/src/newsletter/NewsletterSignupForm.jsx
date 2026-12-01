@@ -331,6 +331,9 @@ export default function NewsletterSignupForm({
                     }}
                 >
                     {t.newsletterSubscribeSuccessBody}
+                    <Box component="span" sx={{ display: 'block', mt: 2, fontWeight: 700 }}>
+                        {t.newsletterSubscribeSpamHint}
+                    </Box>
                 </Typography>
             </Box>
         );
