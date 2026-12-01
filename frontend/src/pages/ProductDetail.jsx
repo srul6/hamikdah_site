@@ -429,31 +429,6 @@ export default function ProductDetail({
             ))}
           </Box>
         )}
-        <Box
-          sx={{
-            flex: 1,
-            minWidth: 0,
-            width: '100%',
-            height: { xs: '45vh', sm: '60vh', md: '65vh' }, // Reduced height for all screen sizes
-            position: 'relative',
-            overflow: 'hidden',
-            borderRadius: 2,
-            cursor: 'pointer'
-          }}
-          {...buttonProps(() => openLightbox(0))}
-        >
-          <CardMedia
-            component="img"
-            sx={{
-              width: '100%',
-              height: '100%',
-              objectFit: 'cover',
-              borderRadius: 2
-            }}
-            image={getImageUrl(getMainImage())}
-            alt={productName}
-          />
-        </Box>
         {hasMultipleColors && (
           <Box
             sx={{
@@ -489,6 +464,31 @@ export default function ProductDetail({
             </Box>
           </Box>
         )}
+        <Box
+          sx={{
+            flex: 1,
+            minWidth: 0,
+            width: '100%',
+            height: { xs: '45vh', sm: '60vh', md: '65vh' }, // Reduced height for all screen sizes
+            position: 'relative',
+            overflow: 'hidden',
+            borderRadius: 2,
+            cursor: 'pointer'
+          }}
+          {...buttonProps(() => openLightbox(0))}
+        >
+          <CardMedia
+            component="img"
+            sx={{
+              width: '100%',
+              height: '100%',
+              objectFit: 'cover',
+              borderRadius: 2
+            }}
+            image={getImageUrl(getMainImage())}
+            alt={productName}
+          />
+        </Box>
         </Box>
       </Container>
 
