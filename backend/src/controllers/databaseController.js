@@ -561,6 +561,17 @@ class DatabaseController {
         return result.rows[0] || null;
     }
 
+    /** All feedback for the admin panel, newest first (no IP / user agent). */
+    async getAllSiteFeedback() {
+        await this.ensureSiteFeedbackTable();
+        const result = await pool.query(
+            `SELECT id, message, language, email, created_at
+             FROM site_feedback
+             ORDER BY created_at DESC, id DESC`
+        );
+        return result.rows || [];
+    }
+
     // ===== COMMENTS =====
 
     async getAllComments() {

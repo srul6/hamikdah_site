@@ -25,6 +25,7 @@ import HomepageTextPage from './pages/HomepageTextPage';
 import FaqPage from './pages/FaqPage';
 import ReviewsPage from './pages/ReviewsPage';
 import CredentialsPage from './pages/CredentialsPage';
+import FeedbackPage from './pages/FeedbackPage';
 
 const SESSION_CHECK_MS = 5 * 60 * 1000;
 
@@ -118,6 +119,7 @@ export default function AdminApp() {
               <Route index element={<DashboardPage />} />
               <Route path="orders" element={<OrdersPage />} />
               <Route path="coupons" element={<CouponsPage />} />
+              <Route path="feedback" element={<FeedbackPage />} />
               <Route path="products" element={<ProductsPage />} />
               <Route path="products/new" element={<ProductEditorPage />} />
               <Route path="products/:productId" element={<ProductEditorPage />} />

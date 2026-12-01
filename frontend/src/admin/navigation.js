@@ -11,6 +11,7 @@ import ArticleOutlinedIcon from '@mui/icons-material/ArticleOutlined';
 import QuizOutlinedIcon from '@mui/icons-material/QuizOutlined';
 import RateReviewOutlinedIcon from '@mui/icons-material/RateReviewOutlined';
 import KeyOutlinedIcon from '@mui/icons-material/KeyOutlined';
+import ForumOutlinedIcon from '@mui/icons-material/ForumOutlined';
 
 /**
  * Admin information architecture. `path` is relative to /admin.
@@ -26,7 +27,8 @@ export const NAV_GROUPS = [
     label: 'מכירות',
     items: [
       { path: 'orders', label: 'הזמנות', icon: ReceiptLongOutlinedIcon },
-      { path: 'coupons', label: 'קופונים', icon: LocalOfferOutlinedIcon }
+      { path: 'coupons', label: 'קופונים', icon: LocalOfferOutlinedIcon },
+      { path: 'feedback', label: 'משוב לקוחות', icon: ForumOutlinedIcon }
     ]
   },
   {

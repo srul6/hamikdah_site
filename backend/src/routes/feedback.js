@@ -2,6 +2,7 @@ const express = require('express');
 const rateLimit = require('express-rate-limit');
 const databaseController = require('../controllers/databaseController');
 const clientMessages = require('../utils/clientFacingMessages');
+const { requireAuth } = require('../middleware/authMiddleware');
 
 const router = express.Router();
 
@@ -84,6 +85,27 @@ router.post('/', feedbackLimiter, async (req, res) => {
     } catch (error) {
         console.error('❌ Error saving site feedback:', error);
         return res.status(500).json({ success: false, message: clientMessages.FEEDBACK_REJECTED });
+    }
+});
+
+function requireAdmin(req, res, next) {
+    if (!req.admin) {
+        return res.status(401).json({ success: false, message: 'Authentication required' });
+    }
+    if (req.admin.role !== 'admin') {
+        return res.status(403).json({ success: false, message: 'Forbidden: admin access required' });
+    }
+    return next();
+}
+
+// Admin: read the feedback customers left at the end of checkout
+router.get('/admin', requireAuth, requireAdmin, async (req, res) => {
+    try {
+        const feedback = await databaseController.getAllSiteFeedback();
+        return res.json({ success: true, feedback });
+    } catch (error) {
+        console.error('❌ GET /feedback/admin:', error);
+        return res.status(500).json({ success: false, message: clientMessages.BAD_REQUEST });
     }
 });
 
