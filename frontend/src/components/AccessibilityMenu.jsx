@@ -88,57 +88,59 @@ export default function AccessibilityMenu() {
     return (
         <>
             {!hidden && (
-            <Box
-                sx={{
-                    position: 'fixed',
-                    top: '50%',
-                    right: 0,
-                    transform: 'translateY(-50%)',
-                    zIndex: 1200
-                }}
-            >
-            <Tooltip title={t.a11yMenuTitle} placement={isHebrew ? 'right' : 'left'}>
-                <IconButton
-                    onClick={() => setOpen(true)}
-                    aria-label={t.a11yMenuOpen}
-                    aria-haspopup="dialog"
-                    aria-expanded={open}
+                <Box
                     sx={{
-                        width: { xs: 42, sm: 48 },
-                        height: { xs: 42, sm: 48 },
-                        borderRadius: '10px 0 0 10px',
-                        backgroundColor: RED,
-                        color: CREAM,
-                        boxShadow: '0 2px 12px rgba(0, 0, 0, 0.25)',
-                        '&:hover': { backgroundColor: 'rgba(170, 50, 27, 1)' },
-                        '& .MuiSvgIcon-root': { fontSize: { xs: 26, sm: 30 } }
+                        position: 'fixed',
+                        top: '50%',
+                        right: 0,
+                        transform: 'translateY(-50%)',
+                        zIndex: 1200
                     }}
                 >
-                    <AccessibilityNewIcon />
-                </IconButton>
-            </Tooltip>
-            <IconButton
-                onClick={hideButton}
-                aria-label={t.a11yHideButton}
-                sx={{
-                    position: 'absolute',
-                    top: -6,
-                    left: -6,
-                    width: 16,
-                    height: 16,
-                    p: 0,
-                    backgroundColor: 'rgba(255, 255, 255, 0.85)',
-                    color: '#66666b',
-                    boxShadow: '0 1px 3px rgba(0, 0, 0, 0.2)',
-                    opacity: 0.6,
-                    transition: 'opacity 0.2s ease',
-                    '&:hover, &:focus-visible': { opacity: 1, backgroundColor: '#fff' },
-                    '& .MuiSvgIcon-root': { fontSize: 11 }
-                }}
-            >
-                <CloseIcon />
-            </IconButton>
-            </Box>
+                    <Tooltip title={t.a11yMenuTitle} placement={isHebrew ? 'right' : 'left'}>
+                        <IconButton
+                            onClick={() => setOpen(true)}
+                            aria-label={t.a11yMenuOpen}
+                            aria-haspopup="dialog"
+                            aria-expanded={open}
+                            sx={{
+                                width: { xs: 34, sm: 38 },
+                                height: { xs: 34, sm: 38 },
+                                borderRadius: '8px 0 0 8px',
+                                backgroundColor: RED,
+                                color: CREAM,
+                                boxShadow: '0 1px 4px rgba(0, 0, 0, 0.15)',
+                                opacity: 1,
+                                transition: 'opacity 0.2s ease, background-color 0.2s ease',
+                                '&:hover, &:focus-visible': { opacity: 1, backgroundColor: 'rgba(170, 50, 27, 1)' },
+                                '& .MuiSvgIcon-root': { fontSize: { xs: 20, sm: 24 } }
+                            }}
+                        >
+                            <AccessibilityNewIcon />
+                        </IconButton>
+                    </Tooltip>
+                    <IconButton
+                        onClick={hideButton}
+                        aria-label={t.a11yHideButton}
+                        sx={{
+                            position: 'absolute',
+                            top: -6,
+                            left: -6,
+                            width: 16,
+                            height: 16,
+                            p: 0,
+                            backgroundColor: 'rgba(255, 255, 255, 0.85)',
+                            color: '#66666b',
+                            boxShadow: '0 1px 3px rgba(0, 0, 0, 0.2)',
+                            opacity: 0.6,
+                            transition: 'opacity 0.2s ease',
+                            '&:hover, &:focus-visible': { opacity: 1, backgroundColor: '#fff' },
+                            '& .MuiSvgIcon-root': { fontSize: 11 }
+                        }}
+                    >
+                        <CloseIcon />
+                    </IconButton>
+                </Box>
             )}
 
             <Drawer
