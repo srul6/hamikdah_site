@@ -572,6 +572,13 @@ class DatabaseController {
         return result.rows || [];
     }
 
+    /** Deletes one feedback row. Returns true when a row was removed. */
+    async deleteSiteFeedback(id) {
+        await this.ensureSiteFeedbackTable();
+        const result = await pool.query('DELETE FROM site_feedback WHERE id = $1', [id]);
+        return result.rowCount > 0;
+    }
+
     // ===== COMMENTS =====
 
     async getAllComments() {

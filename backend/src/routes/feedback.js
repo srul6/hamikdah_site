@@ -109,5 +109,23 @@ router.get('/admin', requireAuth, requireAdmin, async (req, res) => {
     }
 });
 
+// Admin: delete one feedback entry
+router.delete('/admin/:id', requireAuth, requireAdmin, async (req, res) => {
+    const id = Number.parseInt(req.params.id, 10);
+    if (!Number.isInteger(id) || id <= 0) {
+        return res.status(400).json({ success: false, message: clientMessages.BAD_REQUEST });
+    }
+    try {
+        const deleted = await databaseController.deleteSiteFeedback(id);
+        if (!deleted) {
+            return res.status(404).json({ success: false, message: 'התגובה לא נמצאה' });
+        }
+        return res.json({ success: true });
+    } catch (error) {
+        console.error('❌ DELETE /feedback/admin/:id:', error);
+        return res.status(500).json({ success: false, message: clientMessages.BAD_REQUEST });
+    }
+});
+
 module.exports = router;
 
