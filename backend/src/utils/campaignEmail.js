@@ -135,7 +135,7 @@ function buttonHtml({ label, url, bg, color, align = 'center', radius = 8, size 
 <table role="presentation" cellpadding="0" cellspacing="0" border="0" align="${align}" style="margin:0 ${align === 'center' ? 'auto' : '0'};">
   <tr>
     <td align="center" bgcolor="${bg}" style="border-radius:${radius}px;background:${bg};">
-      <a href="${escapeHtml(href)}" target="_blank" style="display:inline-block;padding:13px 28px;font-family:${FONT_STACK};font-size:${size}px;font-weight:700;line-height:1.2;color:${color};text-decoration:none;border-radius:${radius}px;">${escapeHtml(label)}</a>
+      <a href="${escapeHtml(href)}" target="_blank" style="display:inline-block;padding:13px 28px;font-family:${FONT_STACK};font-size:${size}px;font-weight:400;line-height:1.2;color:${color};text-decoration:none;border-radius:${radius}px;">${escapeHtml(label)}</a>
     </td>
   </tr>
 </table>`;
@@ -188,7 +188,7 @@ function blockInner(b, settings) {
     switch (b.type) {
         case 'heading':
             if (!b.text.trim()) return '';
-            return `<h2 style="margin:0;font-family:${FONT_STACK};font-size:${b.size}px;line-height:1.3;font-weight:800;color:${b.color};text-align:${b.align};">${inlineMarkup(b.text, b.color).replace(/\n/g, '<br>')}</h2>`;
+            return `<h2 style="margin:0;font-family:${FONT_STACK};font-size:${b.size}px;line-height:1.3;font-weight:400;color:${b.color};text-align:${b.align};">${inlineMarkup(b.text, b.color).replace(/\n/g, '<br>')}</h2>`;
         case 'text':
             return trimLastMargin(richText(b.text, { color: b.color, linkColor: settings.accent, size: b.size, align: b.align }));
         case 'image':
@@ -218,14 +218,14 @@ function productHtml(b, settings) {
         : '';
     const price = b.showPrice && p.price != null
         ? (p.salePrice != null && p.salePrice < p.price
-            ? `<p style="margin:6px 0 0;font-size:17px;font-weight:700;color:${settings.accent};"><span style="color:#8a8a8a;font-weight:400;text-decoration:line-through;font-size:14px;">${formatPrice(p.price)}</span>&nbsp; ${formatPrice(p.salePrice)}</p>`
-            : `<p style="margin:6px 0 0;font-size:17px;font-weight:700;color:${settings.accent};">${formatPrice(p.price)}</p>`)
+            ? `<p style="margin:6px 0 0;font-size:17px;font-weight:400;color:${settings.accent};"><span style="color:#8a8a8a;font-weight:400;text-decoration:line-through;font-size:14px;">${formatPrice(p.price)}</span>&nbsp; ${formatPrice(p.salePrice)}</p>`
+            : `<p style="margin:6px 0 0;font-size:17px;font-weight:400;color:${settings.accent};">${formatPrice(p.price)}</p>`)
         : '';
     return `
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border:1px solid ${settings.accent};border-radius:12px;border-collapse:separate;">
   <tr><td align="center" style="padding:20px 16px;">
     ${img}
-    <p style="margin:14px 0 0;font-family:${FONT_STACK};font-size:20px;font-weight:800;line-height:1.3;color:${b.color};">${escapeHtml(p.name)}</p>
+    <p style="margin:14px 0 0;font-family:${FONT_STACK};font-size:20px;font-weight:400;line-height:1.3;color:${b.color};">${escapeHtml(p.name)}</p>
     ${price}
     <div style="height:14px;line-height:14px;font-size:0;">&nbsp;</div>
     ${buttonHtml({ label: b.buttonLabel, url: p.url, bg: settings.accent, color: BRAND.cream, size: 15 })}
@@ -242,7 +242,7 @@ function imageTextHtml(b, settings) {
         ? `<img src="${escapeHtml(src)}" width="${colWidth - 16}" alt="${escapeHtml(b.alt)}" style="display:block;width:100%;max-width:${colWidth - 16}px;height:auto;border:0;border-radius:10px;">`
         : '';
     const imageCell = href && imgTag ? `<a href="${escapeHtml(href)}" target="_blank">${imgTag}</a>` : imgTag;
-    const textCell = `${b.heading.trim() ? `<h3 style="margin:0 0 8px;font-family:${FONT_STACK};font-size:20px;line-height:1.3;font-weight:800;color:${settings.accent};text-align:right;">${escapeHtml(b.heading)}</h3>` : ''}${trimLastMargin(richText(b.text, { color: b.color, linkColor: settings.accent, size: 15, align: 'right' }))}`;
+    const textCell = `${b.heading.trim() ? `<h3 style="margin:0 0 8px;font-family:${FONT_STACK};font-size:20px;line-height:1.3;font-weight:400;color:${settings.accent};text-align:right;">${escapeHtml(b.heading)}</h3>` : ''}${trimLastMargin(richText(b.text, { color: b.color, linkColor: settings.accent, size: 15, align: 'right' }))}`;
     // In an RTL email the first inline-block sits on the right
     const cells = b.imageSide === 'right' ? [imageCell, textCell] : [textCell, imageCell];
     const col = (inner) => `
