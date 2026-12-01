@@ -1530,12 +1530,117 @@ class DatabaseController {
         const r = await pool.query(
             `UPDATE newsletter_subscribers SET
                 status = 'unsubscribed',
-                unsubscribed_at = NOW()
+                unsubscribed_at = COALESCE(unsubscribed_at, NOW()),
+                verification_token = NULL,
+                verification_token_expires_at = NULL
              WHERE id = $1
              RETURNING *`,
             [id]
         );
         return r.rows[0] || null;
+    }
+
+    // ----- Admin: subscriber management (never returns tokens) -----
+
+    async ensureNewsletterAdminIndexes() {
+        if (this._newsletterAdminIndexesReady) return;
+        await this.ensureNewsletterSchema();
+        await pool.query(`CREATE INDEX IF NOT EXISTS newsletter_subscribers_created_at_idx ON newsletter_subscribers (created_at DESC)`);
+        await pool.query(`CREATE INDEX IF NOT EXISTS newsletter_subscribers_status_idx ON newsletter_subscribers (status)`);
+        this._newsletterAdminIndexesReady = true;
+    }
+
+    /**
+     * Filtered, sorted, paginated subscriber list for the admin.
+     * @param {{ status?: string, q?: string, sort?: string, dir?: string, limit?: number, offset?: number }} opts
+     *   limit = 0 means no limit (CSV export).
+     */
+    async listNewsletterSubscribersAdmin({ status, q, sort, dir, limit = 25, offset = 0 } = {}) {
+        await this.ensureNewsletterAdminIndexes();
+        const SORTS = {
+            created_at: 'created_at',
+            verified_at: 'verified_at',
+            name: 'name',
+            email: 'email',
+            status: 'status'
+        };
+        const sortCol = SORTS[sort] || 'created_at';
+        const sortDir = String(dir).toLowerCase() === 'asc' ? 'ASC' : 'DESC';
+
+        const where = [];
+        const params = [];
+        if (['pending', 'verified', 'unsubscribed'].includes(status)) {
+            params.push(status);
+            where.push(`status = $${params.length}`);
+        }
+        const search = String(q || '').trim().slice(0, 100);
+        if (search) {
+            params.push(`%${search.replace(/[\\%_]/g, (c) => `\\${c}`)}%`);
+            const p = `$${params.length}`;
+            where.push(`(email ILIKE ${p} OR name ILIKE ${p} OR phone ILIKE ${p})`);
+        }
+        const whereSql = where.length ? `WHERE ${where.join(' AND ')}` : '';
+
+        const total = await pool.query(`SELECT COUNT(*)::int AS n FROM newsletter_subscribers ${whereSql}`, params);
+
+        let pageSql = '';
+        const pageParams = [...params];
+        if (limit > 0) {
+            pageParams.push(Math.min(Math.max(parseInt(limit, 10) || 25, 1), 500));
+            pageSql += ` LIMIT $${pageParams.length}`;
+            pageParams.push(Math.max(parseInt(offset, 10) || 0, 0));
+            pageSql += ` OFFSET $${pageParams.length}`;
+        }
+
+        const rows = await pool.query(
+            `SELECT id, email, name, phone, status, created_at, verified_at, unsubscribed_at,
+                    verification_token_expires_at
+             FROM newsletter_subscribers
+             ${whereSql}
+             ORDER BY ${sortCol} ${sortDir} NULLS LAST, id DESC
+             ${pageSql}`,
+            pageParams
+        );
+        return { subscribers: rows.rows, total: total.rows[0].n };
+    }
+
+    async getNewsletterSubscriberStats() {
+        await this.ensureNewsletterAdminIndexes();
+        const r = await pool.query(`
+            SELECT
+                COUNT(*) FILTER (WHERE status = 'verified')::int AS verified,
+                COUNT(*) FILTER (WHERE status = 'pending')::int AS pending,
+                COUNT(*) FILTER (WHERE status = 'unsubscribed')::int AS unsubscribed,
+                COUNT(*)::int AS total,
+                COUNT(*) FILTER (WHERE created_at >= date_trunc('month', NOW()))::int AS new_this_month
+            FROM newsletter_subscribers
+        `);
+        return r.rows[0];
+    }
+
+    /** One subscriber with their newsletter coupon, for the admin details panel. */
+    async getNewsletterSubscriberAdmin(id) {
+        await this.ensureNewsletterSchema();
+        const r = await pool.query(
+            `SELECT id, email, name, phone, status, created_at, verified_at, unsubscribed_at,
+                    verification_token_expires_at
+             FROM newsletter_subscribers WHERE id = $1`,
+            [id]
+        );
+        const subscriber = r.rows[0];
+        if (!subscriber) return null;
+        const c = await pool.query(
+            `SELECT code, discount, is_active, usage_count, max_usage, valid_until, used_at
+             FROM coupons WHERE subscriber_id = $1 ORDER BY id DESC LIMIT 1`,
+            [id]
+        );
+        return { ...subscriber, coupon: c.rows[0] || null };
+    }
+
+    async deleteNewsletterSubscriberById(id) {
+        await pool.query('UPDATE coupons SET subscriber_id = NULL WHERE subscriber_id = $1', [id]);
+        const r = await pool.query('DELETE FROM newsletter_subscribers WHERE id = $1', [id]);
+        return (r.rowCount || 0) > 0;
     }
 
     async getCouponBySubscriberId(subscriberId) {

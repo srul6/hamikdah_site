@@ -401,7 +401,7 @@ class NewsletterService {
                     phone || null
                 ]
             );
-            // Previous coupons were detached on unsubscribe — create a fresh inactive one
+            // Re-subscribing gets a fresh inactive coupon (the newest one is the one shown/used)
             const coupon = await this._insertInactiveCouponWithRetry(client, subscriberId);
             return { couponCode: coupon.code };
         });
@@ -467,6 +467,53 @@ class NewsletterService {
         }
     }
 
+    /**
+     * Admin: send a pending subscriber a fresh confirmation link (with their coupon).
+     * Uses the same per-address send limit as the public form.
+     */
+    async resendVerification(subscriberId) {
+        await databaseController.ensureNewsletterSchema();
+        const subscriber = await databaseController.getNewsletterSubscriberAdmin(subscriberId);
+        if (!subscriber) return { success: false, error: 'not_found', message: 'המנוי לא נמצא' };
+        if (subscriber.status !== 'pending') {
+            return { success: false, error: 'not_pending', message: 'אפשר לשלוח תזכורת רק למנויים שממתינים לאישור' };
+        }
+
+        const slot = await databaseController.claimNewsletterEmailSendSlot(subscriber.email);
+        if (!slot.allowed) {
+            return { success: false, error: 'rate_limited', message: 'כבר נשלח מייל לכתובת הזו לאחרונה. נסו שוב מאוחר יותר.' };
+        }
+
+        const row = await databaseController.findNewsletterSubscriberByEmail(subscriber.email);
+        const verificationToken = randomToken();
+        const expiresAt = new Date(Date.now() + VERIFICATION_TTL_MS);
+        const { couponCode } = await this._refreshPendingWithInactiveCoupon({
+            subscriberId: row.id,
+            verificationToken,
+            verificationExpiresAt: expiresAt
+        });
+
+        let products = [];
+        try {
+            products = await this._productsForVerificationEmail();
+        } catch (err) {
+            console.error('Newsletter email products fetch failed:', err?.message || err);
+        }
+
+        const sent = await this.emailService.sendNewsletterVerification({
+            to: row.email,
+            verifyUrl: `${apiOrigin()}/api/newsletter/verify?token=${encodeURIComponent(verificationToken)}`,
+            unsubscribeUrl: `${apiOrigin()}/api/newsletter/unsubscribe?token=${encodeURIComponent(row.unsubscribe_token)}`,
+            couponCode,
+            discountPercent: NEWSLETTER_DISCOUNT_PERCENT,
+            language: 'he',
+            products,
+            siteOrigin: siteOrigin()
+        });
+        if (!sent) return { success: false, error: 'send_failed', message: 'שליחת המייל נכשלה' };
+        return { success: true };
+    }
+
     async unsubscribeByToken(token) {
         if (!token || typeof token !== 'string' || token.length < 16 || token.length > 128) {
             return { success: false, error: 'invalid_token', message: 'Invalid unsubscribe link.' };
@@ -478,13 +525,15 @@ class NewsletterService {
             return { success: false, error: 'invalid_token', message: 'Invalid unsubscribe link.' };
         }
 
-        await databaseController.deleteNewsletterSubscriberByEmail(subscriber.email);
+        // Keep the row (status 'unsubscribed') so the admin can see who left and
+        // campaigns can never reach them. The admin can still delete it for good.
+        await databaseController.markNewsletterUnsubscribed(subscriber.id);
 
         return { success: true, message: 'You have been unsubscribed.' };
     }
 
     /**
-     * Unsubscribe by email: check existence and hard-delete the record.
+     * Unsubscribe by email: mark the record as unsubscribed.
      * No email link is sent.
      */
     async unsubscribeByEmail(rawEmail) {
@@ -496,7 +545,7 @@ class NewsletterService {
         await databaseController.ensureNewsletterSchema();
         const subscriber = await databaseController.findNewsletterSubscriberByEmail(validated.email);
 
-        if (!subscriber) {
+        if (!subscriber || subscriber.status === 'unsubscribed') {
             return {
                 success: false,
                 error: 'not_found',
@@ -504,7 +553,7 @@ class NewsletterService {
             };
         }
 
-        await databaseController.deleteNewsletterSubscriberByEmail(validated.email);
+        await databaseController.markNewsletterUnsubscribed(subscriber.id);
 
         return {
             success: true,

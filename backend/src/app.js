@@ -137,6 +137,7 @@ app.use('/api/coupons', require('./routes/coupons'));
 app.use('/api/upload', require('./routes/upload'));
 app.use('/api/comments', require('./routes/comments'));
 app.use('/api/feedback', require('./routes/feedback'));
+app.use('/api/newsletter/admin', require('./routes/newsletterAdmin'));
 app.use('/api/newsletter', require('./routes/newsletter'));
 app.use('/api/gifts', require('./routes/gifts'));
 app.use('/api/banners', require('./routes/banners'));
