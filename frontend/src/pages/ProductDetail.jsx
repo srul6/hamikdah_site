@@ -505,7 +505,8 @@ export default function ProductDetail({
             alt={productName}
           />
         </Box>
-        {hasMultipleColors && (
+        {/* Desktop column right of the main image: product name always, swatches when the product has colors */}
+        {(
           <Box
             sx={{
               display: { xs: 'none', md: 'flex' },
@@ -540,6 +541,7 @@ export default function ProductDetail({
             >
               {productName}
             </Typography>
+            {hasMultipleColors && (
             <Box
               role="group"
               aria-label={t.colors}
@@ -559,6 +561,7 @@ export default function ProductDetail({
             >
               {renderColorSwatches(56)}
             </Box>
+            )}
           </Box>
         )}
         </Box>
