@@ -60,13 +60,29 @@ function generateToken(payload) {
  * @param {string} token - JWT token to verify
  * @returns {object|null} Decoded payload or null if invalid
  */
+/**
+ * Sessions issued before this moment (ms) are rejected. Moved forward when the admin
+ * changes the login, so other open sessions are signed out.
+ */
+let sessionsValidAfterMs = 0;
+
+function setSessionsValidAfter(date) {
+    const ms = new Date(date).getTime();
+    // JWT `iat` is in whole seconds — round down so a token issued in the same second stays valid
+    if (Number.isFinite(ms)) sessionsValidAfterMs = Math.max(sessionsValidAfterMs, Math.floor(ms / 1000) * 1000);
+}
+
 function verifyToken(token) {
     try {
-        return jwt.verify(token, JWT_SECRET_OR_FALLBACK, {
+        const decoded = jwt.verify(token, JWT_SECRET_OR_FALLBACK, {
             algorithms: ['HS256'],
             issuer: 'hamikdash-admin',
             audience: 'hamikdash-panel'
         });
+        if (sessionsValidAfterMs && (decoded.iat || 0) * 1000 < sessionsValidAfterMs) {
+            return null;
+        }
+        return decoded;
     } catch (error) {
         console.error('❌ Token verification failed:', error.message);
         return null;
@@ -145,6 +161,7 @@ function clearAuthCookie(res) {
 module.exports = {
     generateToken,
     verifyToken,
+    setSessionsValidAfter,
     requireAuth,
     setAuthCookie,
     clearAuthCookie,

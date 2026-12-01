@@ -19,6 +19,7 @@
     "react-helmet-async": "^3.0.0",
     "react-router-dom": "^6.0.0",
     "react-scripts": "^5.0.1",
+    "stylis-plugin-rtl": "^2.1.1",
     "three": "^0.152.0",
     "xlsx": "^0.18.5"
   },

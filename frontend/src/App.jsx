@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { Suspense, lazy } from 'react';
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import { Box } from '@mui/material';
 import { LanguageProvider } from './contexts/LanguageContext';
@@ -8,7 +8,6 @@ import Home from './pages/Home';
 import ProductPageRouter from './pages/ProductPageRouter';
 import BundlePage from './pages/BundlePage';
 import CartPage from './pages/CartPage';
-import AdminPanel from './pages/AdminPanel';
 import AboutUs from './pages/AboutUs';
 import TermsOfService from './pages/TermsOfService';
 import SiteTerms from './pages/SiteTerms';
@@ -37,6 +36,9 @@ import { GiftProvider, useGifts } from './gifts/GiftContext';
 import { BundlesProvider } from './contexts/BundlesContext';
 import { trackAddToCart } from './analytics/metaTracking';
 import { trackGa4AddToCart } from './analytics/ga4Tracking';
+
+// Admin is a separate app (own layout, theme, RTL) loaded only when /admin is visited
+const AdminApp = lazy(() => import('./admin/AdminApp'));
 
 function AppContent() {
     const location = useLocation();
@@ -135,7 +137,6 @@ function AppContent() {
                     <Route path="/bundle/:slug" element={<BundlePage onAddBundle={handleAddBundle} />} />
                     <Route path="/cart" element={<CartPage cart={cart} onRemove={handleRemoveFromCart} onUpdateQuantity={handleUpdateQuantity} />} />
                     <Route path="/about" element={<AboutUs />} />
-                    <Route path="/admin" element={<AdminPanel />} />
                     <Route path="/terms" element={<TermsOfService />} />
                     <Route path="/site-terms" element={<SiteTerms />} />
                     <Route path="/privacy" element={<PrivacyPolicy />} />
@@ -165,11 +166,28 @@ export default function App() {
                             <NewsletterProvider>
                                 <Router>
                                     <GiftProvider>
-                                        <ClarityAnalytics />
-                                        <MetaPixelAnalytics />
-                                        <GA4Analytics />
-                                        <AppContent />
-                                        <CookieConsentUI />
+                                        <Routes>
+                                            <Route
+                                                path="/admin/*"
+                                                element={(
+                                                    <Suspense fallback={null}>
+                                                        <AdminApp />
+                                                    </Suspense>
+                                                )}
+                                            />
+                                            <Route
+                                                path="*"
+                                                element={(
+                                                    <>
+                                                        <ClarityAnalytics />
+                                                        <MetaPixelAnalytics />
+                                                        <GA4Analytics />
+                                                        <AppContent />
+                                                        <CookieConsentUI />
+                                                    </>
+                                                )}
+                                            />
+                                        </Routes>
                                     </GiftProvider>
                                 </Router>
                             </NewsletterProvider>

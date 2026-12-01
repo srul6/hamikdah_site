@@ -1824,6 +1824,47 @@ class DatabaseController {
         return r.rowCount > 0;
     }
 
+    // ===== ADMIN CREDENTIALS (set from the admin panel; overrides ADMIN_USERNAME / ADMIN_PASSWORD_HASH) =====
+
+    async ensureAdminCredentialsSchema() {
+        await pool.query(`
+            CREATE TABLE IF NOT EXISTS admin_credentials (
+                id INTEGER PRIMARY KEY DEFAULT 1 CHECK (id = 1),
+                username TEXT NOT NULL,
+                password_hash TEXT NOT NULL,
+                updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+            )
+        `);
+    }
+
+    /**
+     * The single stored admin login, or null when the env-var login is in use.
+     * Read-only: the table is only created by the first saveAdminCredentials().
+     */
+    async getAdminCredentials() {
+        try {
+            const r = await pool.query('SELECT username, password_hash, updated_at FROM admin_credentials WHERE id = 1');
+            return r.rows[0] || null;
+        } catch (error) {
+            if (error.code === '42P01') return null; // table not created yet
+            throw error;
+        }
+    }
+
+    /** `changedAt` comes from the app server clock so it lines up with session token times. */
+    async saveAdminCredentials(username, passwordHash, changedAt = new Date()) {
+        await this.ensureAdminCredentialsSchema();
+        const r = await pool.query(
+            `INSERT INTO admin_credentials (id, username, password_hash, updated_at)
+             VALUES (1, $1, $2, $3)
+             ON CONFLICT (id) DO UPDATE SET username = EXCLUDED.username,
+                 password_hash = EXCLUDED.password_hash, updated_at = EXCLUDED.updated_at
+             RETURNING username, updated_at`,
+            [username, passwordHash, changedAt]
+        );
+        return r.rows[0];
+    }
+
     // ===== LOGIN ATTEMPTS BY IP (brute-force protection, server-side) =====
 
     async getLoginLockStatusByIp(ip) {

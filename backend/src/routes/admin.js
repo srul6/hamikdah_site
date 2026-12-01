@@ -2,7 +2,7 @@ const express = require('express');
 const rateLimit = require('express-rate-limit');
 const router = express.Router();
 const bcrypt = require('bcrypt');
-const { generateToken, setAuthCookie, clearAuthCookie, requireAuth } = require('../middleware/authMiddleware');
+const { generateToken, setAuthCookie, clearAuthCookie, requireAuth, setSessionsValidAfter } = require('../middleware/authMiddleware');
 const databaseController = require('../controllers/databaseController');
 
 // Admin credentials - MUST be hashed in production
@@ -15,6 +15,24 @@ const ADMIN_USERS = [
         passwordHash: process.env.ADMIN_PASSWORD_HASH ?? null
     }
 ];
+
+/**
+ * The login in force: the one saved from the admin panel (admin_credentials table) if any,
+ * otherwise ADMIN_USERNAME / ADMIN_PASSWORD_HASH from the environment.
+ * Recovery if the saved login is lost: delete the admin_credentials row → env login works again.
+ */
+async function getActiveAdmin() {
+    const stored = await databaseController.getAdminCredentials();
+    if (stored) {
+        return { username: stored.username, passwordHash: stored.password_hash, source: 'database' };
+    }
+    return { ...ADMIN_USERS[0], source: 'env' };
+}
+
+// Sessions issued before the last credentials change are invalid (signs out other devices)
+databaseController.getAdminCredentials()
+    .then((stored) => { if (stored?.updated_at) setSessionsValidAfter(stored.updated_at); })
+    .catch((err) => console.warn('admin credentials check:', err?.message || err));
 
 // Generic message for all login failures/lockouts (do not reveal if email exists)
 const LOGIN_ERROR_MESSAGE = 'Invalid credentials or account locked.';
@@ -78,7 +96,8 @@ router.post('/login', loginRateLimiter, async (req, res) => {
             });
         }
 
-        const admin = ADMIN_USERS.find(u => u.username === identifier);
+        const activeAdmin = await getActiveAdmin();
+        const admin = activeAdmin.username === identifier ? activeAdmin : null;
 
         if (!admin) {
             const ipResult = await databaseController.recordLoginFailureByIp(clientIp, MAX_LOGIN_ATTEMPTS, FIRST_LOCKOUT_MINUTES, SUBSEQUENT_LOCKOUT_MINUTES);
@@ -191,6 +210,96 @@ router.get('/verify', requireAuth, (req, res) => {
             role: req.admin.role
         }
     });
+});
+
+// ===== Change the admin login from the panel =====
+
+const credentialsRateLimiter = rateLimit({
+    windowMs: 15 * 60 * 1000,
+    max: 10,
+    message: { success: false, message: 'יותר מדי ניסיונות. נסו שוב מאוחר יותר.' },
+    standardHeaders: true,
+    legacyHeaders: false
+});
+
+const USERNAME_RE = /^[^\s]{3,64}$/;
+const MIN_PASSWORD_LENGTH = 10;
+const MAX_PASSWORD_BYTES = 72; // bcrypt ignores anything longer
+
+async function passwordMatches(admin, password) {
+    if (!admin?.passwordHash || typeof password !== 'string') return false;
+    if (admin.passwordHash.startsWith('$2')) return bcrypt.compare(password, admin.passwordHash);
+    // Plain env password (development only)
+    return process.env.NODE_ENV !== 'production' && password === admin.passwordHash;
+}
+
+router.get('/credentials', requireAuth, async (req, res) => {
+    try {
+        const admin = await getActiveAdmin();
+        res.json({ success: true, username: admin.username, source: admin.source });
+    } catch (error) {
+        console.error('❌ Get credentials error:', error);
+        res.status(500).json({ success: false, message: 'טעינת פרטי ההתחברות נכשלה' });
+    }
+});
+
+router.put('/credentials', requireAuth, credentialsRateLimiter, async (req, res) => {
+    try {
+        const { currentPassword, username, newPassword } = req.body || {};
+        const clientIp = getClientIp(req);
+
+        const ipLockStatus = await databaseController.getLoginLockStatusByIp(clientIp);
+        if (ipLockStatus.isLocked) {
+            return res.status(423).json({ success: false, message: 'יותר מדי ניסיונות שגויים. נסו שוב מאוחר יותר.' });
+        }
+
+        const admin = await getActiveAdmin();
+        if (!(await passwordMatches(admin, currentPassword))) {
+            await databaseController.recordLoginFailureByIp(clientIp, MAX_LOGIN_ATTEMPTS, FIRST_LOCKOUT_MINUTES, SUBSEQUENT_LOCKOUT_MINUTES);
+            return res.status(403).json({ success: false, message: 'הסיסמה הנוכחית שגויה' });
+        }
+
+        const nextUsername = String(username ?? admin.username).trim();
+        if (!USERNAME_RE.test(nextUsername)) {
+            return res.status(400).json({ success: false, message: 'שם המשתמש חייב להכיל 3–64 תווים, ללא רווחים' });
+        }
+
+        const wantsNewPassword = typeof newPassword === 'string' && newPassword.length > 0;
+        if (wantsNewPassword) {
+            if (newPassword.length < MIN_PASSWORD_LENGTH) {
+                return res.status(400).json({ success: false, message: `הסיסמה החדשה חייבת להכיל לפחות ${MIN_PASSWORD_LENGTH} תווים` });
+            }
+            if (Buffer.byteLength(newPassword, 'utf8') > MAX_PASSWORD_BYTES) {
+                return res.status(400).json({ success: false, message: 'הסיסמה החדשה ארוכה מדי' });
+            }
+        }
+
+        if (!wantsNewPassword && nextUsername === admin.username) {
+            return res.status(400).json({ success: false, message: 'לא בוצע שינוי' });
+        }
+
+        const passwordHash = wantsNewPassword
+            ? await bcrypt.hash(newPassword, 12)
+            : (admin.passwordHash.startsWith('$2') ? admin.passwordHash : await bcrypt.hash(currentPassword, 12));
+
+        const changedAt = new Date();
+        await databaseController.saveAdminCredentials(nextUsername, passwordHash, changedAt);
+        await databaseController.clearLoginAttemptsByIp(clientIp);
+
+        // Sign out every other session, then give this one a fresh token
+        setSessionsValidAfter(changedAt);
+        setAuthCookie(res, generateToken({
+            username: nextUsername,
+            role: 'admin',
+            loginTime: new Date().toISOString()
+        }));
+
+        console.log(`🔐 Admin credentials updated (username: ${nextUsername}${wantsNewPassword ? ', password changed' : ''})`);
+        res.json({ success: true, username: nextUsername, source: 'database' });
+    } catch (error) {
+        console.error('❌ Update credentials error:', error);
+        res.status(500).json({ success: false, message: 'עדכון פרטי ההתחברות נכשל' });
+    }
 });
 
 /**
