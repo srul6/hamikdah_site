@@ -70,7 +70,7 @@ export default function ProductDetail({
   // Words (with the spaces kept) for the blur-in reveal
   const descriptionWords = descriptionText.split(/(\s+)/);
   const wordCount = descriptionWords.filter((w) => w.trim()).length || 1;
-  // Word-by-word typewriter: about 2 seconds in total, whatever the length
+  // Word-by-word typewriter: about 4.5 seconds in total, whatever the length
   const [shownWords, setShownWords] = useState(0);
   useEffect(() => {
     setShownWords(0);
@@ -81,7 +81,7 @@ export default function ProductDetail({
       setShownWords(wordCount);
       return undefined;
     }
-    const delay = Math.min(140, Math.max(40, 2000 / wordCount));
+    const delay = Math.min(250, Math.max(90, 4500 / wordCount));
     const timer = window.setInterval(() => {
       setShownWords((n) => {
         if (n >= wordCount) {
@@ -787,7 +787,7 @@ export default function ProductDetail({
                     component="span"
                     sx={{
                       opacity: visible ? 1 : 0,
-                      transition: reducedMotion ? 'none' : 'opacity 0.12s ease-out',
+                      transition: reducedMotion ? 'none' : 'opacity 0.3s ease-out',
                       position: 'relative'
                     }}
                   >
