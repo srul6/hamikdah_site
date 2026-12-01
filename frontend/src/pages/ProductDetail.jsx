@@ -22,7 +22,7 @@ import { getProductPath, isMikdashProduct as checkIsMikdashProduct } from '../ut
 import ChildrenPlayingSection from '../components/ChildrenPlayingSection';
 import PriceDisplay from '../components/PriceDisplay';
 import { computeProductPricing } from '../utils/productPricing';
-import { buttonProps } from '../utils/a11y';
+import { buttonProps, visuallyHiddenSx } from '../utils/a11y';
 import { useReducedMotion } from '../contexts/AccessibilityContext';
 
 export default function ProductDetail({
@@ -45,7 +45,7 @@ export default function ProductDetail({
 
   const buttonTargetRef = useRef(null); // Reference to the target position
 
-  // Description entrance animation (desktop): fade + slide up when it scrolls into view
+  // Description typewriter (desktop): starts typing when it scrolls into view
   const reducedMotion = useReducedMotion();
   const descRef = useRef(null);
   const [descInView, setDescInView] = useState(false);
@@ -65,6 +65,32 @@ export default function ProductDetail({
     observer.observe(el);
     return () => observer.disconnect();
   });
+
+  const [typedCount, setTypedCount] = useState(0);
+  const descriptionText = product ? ((isHebrew ? product.description_he : product.description_en) || '') : '';
+  useEffect(() => {
+    setTypedCount(0);
+  }, [descriptionText]);
+  useEffect(() => {
+    if (!descInView || !descriptionText) return undefined;
+    if (reducedMotion) {
+      setTypedCount(descriptionText.length);
+      return undefined;
+    }
+    // About 2.5 seconds in total, whatever the length
+    const delay = Math.min(40, Math.max(12, 2500 / descriptionText.length));
+    const timer = window.setInterval(() => {
+      setTypedCount((count) => {
+        if (count >= descriptionText.length) {
+          window.clearInterval(timer);
+          return count;
+        }
+        return count + 1;
+      });
+    }, delay);
+    return () => window.clearInterval(timer);
+  }, [descInView, descriptionText, reducedMotion]);
+  const typingDone = typedCount >= descriptionText.length;
   // Desktop vertical gallery: scroll indicator state
   const galleryColumnRef = useRef(null);
   const [galleryScrollState, setGalleryScrollState] = useState({ scrollable: false, progress: 0, visible: 1 });
@@ -691,16 +717,7 @@ export default function ProductDetail({
             direction: isHebrew ? 'rtl' : 'ltr'
           }}
         >
-        <Box
-          ref={descRef}
-          sx={{
-            gridArea: 'desc',
-            // Desktop only; phones show it as before
-            opacity: { md: descInView ? 1 : 0 },
-            transform: { md: descInView ? 'translateY(0)' : 'translateY(40px)' },
-            transition: 'opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), transform 0.8s cubic-bezier(0.4, 0, 0.2, 1)'
-          }}
-        >
+        <Box ref={descRef} sx={{ gridArea: 'desc' }}>
         {/* A Bit About the Product Heading */}
         <Typography
           variant="h4"
@@ -747,7 +764,33 @@ export default function ProductDetail({
             }
           }}
         >
-          {productDescription}
+          {/* Phones: plain text */}
+          <Box component="span" sx={{ display: { xs: 'inline', md: 'none' } }}>
+            {productDescription}
+          </Box>
+          {/* Desktop: typewriter. The invisible full text keeps the frame at its final size. */}
+          <Box component="span" sx={{ display: { xs: 'none', md: 'block' }, position: 'relative' }}>
+            <Box component="span" sx={visuallyHiddenSx}>{productDescription}</Box>
+            <Box component="span" aria-hidden sx={{ visibility: 'hidden' }}>{productDescription}</Box>
+            <Box component="span" aria-hidden sx={{ position: 'absolute', inset: 0 }}>
+              {descriptionText.slice(0, typedCount)}
+              {!typingDone && (
+                <Box
+                  component="span"
+                  sx={{
+                    display: 'inline-block',
+                    width: '2px',
+                    height: '1em',
+                    ml: '2px',
+                    verticalAlign: '-0.1em',
+                    backgroundColor: '#c53c21',
+                    animation: 'typewriterCaret 0.8s steps(1) infinite',
+                    '@keyframes typewriterCaret': { '50%': { opacity: 0 } }
+                  }}
+                />
+              )}
+            </Box>
+          </Box>
         </Typography>
         </Box>
 
